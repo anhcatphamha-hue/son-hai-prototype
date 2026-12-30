@@ -1,0 +1,3198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sơn – Hải: Lộ Trình Tự Do (Laptop Edition)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>:root{--background:#f1f5f2;--card:#ffffff;--border:#cbd5e1;--foreground:#0f172a;--muted-foreground:#475569;--primary:#0f766e;--primary-foreground:#ffffff;--secondary:#e2e8f0;--success:#059669;--warning:#d97706;--error:#dc2626;}</style>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+    .panel {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    .soft-box {
+      background-color: color-mix(in srgb, var(--secondary) 55%, var(--card));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn-primary:hover:not(:disabled) { opacity: 0.92; transform: translateY(-1px); }
+    .btn-primary:active:not(:disabled) { transform: scale(0.985); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-choice {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+    }
+    .btn-choice:hover:not(:disabled) {
+      border-color: var(--primary);
+      background-color: color-mix(in srgb, var(--primary) 7%, var(--card));
+      transform: translateY(-1px);
+    }
+    .btn-choice:active:not(:disabled) { transform: scale(0.99); }
+    .tab-btn {
+      border: 1px solid transparent;
+      color: var(--muted-foreground);
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      font-weight: 600;
+    }
+    .tab-btn:not(.active):hover {
+      background-color: color-mix(in srgb, var(--secondary) 70%, var(--card));
+      color: var(--foreground);
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+    .nudge-dot {
+      width: 8px; height: 8px; border-radius: 9999px;
+      background-color: var(--warning);
+      display: inline-block;
+      animation: pulseDot 1.3s ease-in-out infinite;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-slide { animation: fadeSlide 0.22s ease-out; }
+    .kbd-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 22px; height: 22px; padding: 0 6px;
+      border-radius: 6px; font-size: 12px; font-weight: 700;
+      border: 1px solid var(--border);
+      background-color: color-mix(in srgb, var(--secondary) 80%, var(--card));
+      color: var(--muted-foreground);
+    }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background-color: var(--border);
+      border-radius: 9999px;
+    }
+    input[type="range"] { accent-color: var(--primary); }
+  </style>
+</head>
+<body class="p-3 sm:p-4 lg:p-5">
+
+  <!-- ==================== 1. SETUP & 18+ AGE GATE ==================== -->
+  <div id="setup-screen" class="max-w-3xl mx-auto my-4 sm:my-8 fade-slide">
+    <div class="panel p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[var(--border)]">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold border border-[var(--border)] mb-2"
+               style="background-color: color-mix(in srgb, var(--primary) 10%, var(--card)); color: var(--primary);">
+            <span>🏔️ SƠN – HẢI EDITION</span>
+            <span>•</span>
+            <span>DÀNH CHO 18+</span>
+            <span>•</span>
+            <span>MIỄN PHÍ 100%</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Sơn – Hải: Lộ Trình Tự Do</h1>
+          <p class="text-sm text-[var(--muted-foreground)] mt-1">
+            Đi lên từ hai bàn tay trắng giữa vòng xoáy <strong>Sơn Cư Hội</strong> &amp; <strong>Hải Triều Minh</strong>. Mọi lựa chọn đều để lại hậu quả thực.
+          </p>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)] soft-box px-3 py-2">
+          <div>💻 <strong>Bản Laptop 2 Cột</strong></div>
+          <div>⌨️ Hỗ trợ phím tắt <strong>1 / 2 / 3 / Enter</strong></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+        <!-- Left setup fields -->
+        <div class="space-y-4">
+          <div>
+            <label for="dob-input" class="block text-sm font-semibold mb-1.5">Ngày sinh của bạn (Xác minh 18+ &amp; Lập Lá Số)</label>
+            <input id="dob-input" type="date" value="1999-08-18"
+                   class="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-sm focus:outline-none focus:border-[var(--primary)]" />
+            <p id="dob-error" class="text-xs mt-1.5 hidden" style="color: var(--error);"></p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1">🔒 Zero-PII: Ngày sinh chỉ tính trong RAM để lập lá số, không gửi hay lưu máy chủ.</p>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold mb-1.5">Nhân vật chính</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" id="gender-male" onclick="selectGender('male')"
+                      class="btn-choice px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2">
+                <span>🧑</span> <span>Nam chính</span>
+              </button>
+              <button type="button" id="gender-female" onclick="selectGender('female')"
+                      class="btn-choice px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2">
+                <span>👩</span> <span>Nữ chính</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold mb-1.5">Chế độ trải nghiệm</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" id="diff-realistic" onclick="selectDifficulty('realistic')"
+                      class="btn-choice px-3.5 py-2.5 rounded-xl text-left">
+                <div class="text-sm font-bold">⚖️ Đời Thực</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Chu kỳ COVID, bẫy ngọt không dán nhãn, hậu quả rõ.</div>
+              </button>
+              <button type="button" id="diff-hardcore" onclick="selectDifficulty('hardcore')"
+                      class="btn-choice px-3.5 py-2.5 rounded-xl text-left">
+                <div class="text-sm font-bold">🔥 Khắc Nghiệt</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Phong tỏa giảm 45% lương, ẩn gợi ý trước lựa chọn.</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Horoscope Live Preview -->
+        <div class="soft-box p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">🔮 Bản Mệnh Khởi Hành</span>
+              <span id="preview-age" class="text-xs font-bold px-2.5 py-0.5 rounded-full"
+                    style="background-color: color-mix(in srgb, var(--success) 15%, var(--card)); color: var(--success);">27 tuổi • Đủ 18+</span>
+            </div>
+            <div id="preview-zodiac-title" class="text-lg font-extrabold mt-1">♌ Sư Tử • Mệnh Thổ</div>
+            <div id="preview-star" class="text-sm font-semibold mt-0.5" style="color: var(--primary);">★ Sao chiếu mệnh: Thái Dương</div>
+            <p id="preview-desc" class="text-xs text-[var(--muted-foreground)] mt-2 leading-relaxed">
+              Lá số chỉ tạo sắc thái vận niên tinh tế — kỷ luật tài chính và lựa chọn của bạn mới quyết định kết cục.
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-[var(--border)] space-y-1.5 text-xs text-[var(--muted-foreground)]">
+            <div class="flex justify-between"><span>Khởi điểm:</span><strong class="text-[var(--foreground)]">Tiền mặt 4,5 tr • Dự phòng 2 tr</strong></div>
+            <div class="flex justify-between"><span>Lương khởi điểm:</span><strong class="text-[var(--foreground)]">13,5 tr / tháng (thuế VN 2026)</strong></div>
+            <div class="flex justify-between"><span>Mục tiêu Tự do:</span><strong class="text-[var(--foreground)]">Thu nhập thụ động ≥ Chi phí sống</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <p class="text-xs text-[var(--muted-foreground)] max-w-md">
+          Mô phỏng giáo dục tài chính 100% hư cấu. Không thu thập dữ liệu, không khuyến nghị đầu tư thật.
+        </p>
+        <button id="start-btn" type="button" onclick="startGame()"
+                class="btn-primary px-6 py-3 rounded-xl font-bold text-sm flex items-center gap-2 cursor-pointer">
+          <span>Bắt đầu hành trình 72 tháng</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. MAIN LAPTOP WIDESCREEN GAME ==================== -->
+  <div id="game-screen" class="hidden max-w-6xl mx-auto fade-slide">
+
+    <!-- TOP BAR (Strictly 3 Core KPIs + Date/Act + Controls) -->
+    <header class="panel px-4 py-3 mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center font-extrabold text-sm"
+             style="background-color: color-mix(in srgb, var(--primary) 14%, var(--card)); color: var(--primary);">
+          ⛰️
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="hdr-month" class="text-sm font-extrabold">Tháng 1 / 72</span>
+            <span id="hdr-age" class="text-xs text-[var(--muted-foreground)]">• 27 tuổi</span>
+            <span id="hdr-act" class="text-xs font-semibold px-2 py-0.5 rounded-full border border-[var(--border)]"
+                  style="background-color: color-mix(in srgb, var(--secondary) 70%, var(--card));">Hồi 1: Hai Bàn Tay Trắng</span>
+          </div>
+          <div id="hdr-macro" class="text-xs text-[var(--muted-foreground)] mt-0.5">Kinh tế ổn định • Chế độ Đời Thực</div>
+        </div>
+      </div>
+
+      <!-- ONLY 3 CORE KPIs -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div class="soft-box px-3.5 py-1.5 min-w-[116px]">
+          <div class="text-xs text-[var(--muted-foreground)]">Tiền mặt</div>
+          <div id="kpi-cash" class="text-sm font-extrabold">4,5 tr</div>
+        </div>
+        <div class="soft-box px-3.5 py-1.5 min-w-[116px]">
+          <div class="text-xs text-[var(--muted-foreground)]">Dự phòng</div>
+          <div id="kpi-ef" class="text-sm font-extrabold">0,3 tháng</div>
+        </div>
+        <div class="soft-box px-3.5 py-1.5 min-w-[128px]">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs text-[var(--muted-foreground)]">Tự do</span>
+            <span id="kpi-fire" class="text-sm font-extrabold" style="color: var(--primary);">0,5%</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full mt-1 overflow-hidden" style="background-color: var(--border);">
+            <div id="kpi-fire-bar" class="h-full rounded-full transition-all duration-300" style="width: 1%; background-color: var(--primary);"></div>
+          </div>
+        </div>
+
+        <button type="button" id="sound-btn" onclick="toggleSound()" title="Bật/tắt âm thanh"
+                class="btn-choice w-9 h-9 rounded-xl flex items-center justify-center text-sm cursor-pointer">🔊</button>
+        <button type="button" onclick="confirmRestart()" title="Chơi lại từ đầu"
+                class="btn-choice w-9 h-9 rounded-xl flex items-center justify-center text-sm cursor-pointer">↺</button>
+      </div>
+    </header>
+
+    <!-- 2-COLUMN LAPTOP WORKSPACE (Left 7 cols = Layer 1 Core | Right 5 cols = Tools + Consequence Feed) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <!-- ==================== LEFT COLUMN (LAYER 1 FOCUS ARENA) ==================== -->
+      <main class="lg:col-span-7 space-y-3.5">
+
+        <!-- 1-Line Guided Compass -->
+        <div id="compass-bar" class="panel px-4 py-2.5 flex items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-sm shrink-0">🧭</span>
+            <span id="compass-text" class="font-medium truncate">Đọc tình huống bên dưới và chọn một bước đi — mọi quyết định đều định hình tương lai.</span>
+          </div>
+          <span id="compass-badge" class="shrink-0 text-xs font-semibold px-2 py-0.5 rounded-full hidden"
+                style="background-color: color-mix(in srgb, var(--warning) 18%, var(--card)); color: var(--warning);"></span>
+        </div>
+
+        <!-- 2D Animated Canvas Stage -->
+        <div class="panel p-2.5 relative overflow-hidden">
+          <canvas id="scene-canvas" class="w-full rounded-xl block" style="height: 248px;"></canvas>
+          <div class="absolute top-4 left-4 flex items-center gap-2">
+            <span id="scene-loc-badge" class="px-2.5 py-1 rounded-full text-xs font-bold shadow-sm border border-[var(--border)]"
+                  style="background-color: color-mix(in srgb, var(--card) 88%, transparent); backdrop-filter: blur(6px);">
+              🌧️ Phòng trọ nhỏ ven sông
+            </span>
+            <span id="scene-status-pill" class="px-2.5 py-1 rounded-full text-xs font-semibold border border-[var(--border)] hidden"
+                  style="background-color: color-mix(in srgb, var(--card) 88%, transparent); backdrop-filter: blur(6px);">
+            </span>
+          </div>
+          <div class="absolute bottom-4 right-4 px-3 py-1.5 rounded-xl text-xs border border-[var(--border)] text-right"
+               style="background-color: color-mix(in srgb, var(--card) 90%, transparent); backdrop-filter: blur(6px);">
+            <div id="scene-char-name" class="font-bold">Bạn • Khởi hành</div>
+            <div id="scene-char-mood" class="text-[var(--muted-foreground)]">Bình tĩnh • Sức khỏe 85</div>
+          </div>
+        </div>
+
+        <!-- Story Decision Card OR Reaction Card -->
+        <section id="story-card" class="panel p-5 fade-slide">
+          <!-- Populated dynamically -->
+        </section>
+
+        <!-- Subtle Keyboard Hint Strip for Laptop -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[var(--muted-foreground)]">
+          <div class="flex items-center gap-2">
+            <span>⌨️ Phím tắt:</span>
+            <span class="kbd-badge">1</span>
+            <span class="kbd-badge">2</span>
+            <span class="kbd-badge">3</span>
+            <span>chọn nhanh</span>
+            <span>•</span>
+            <span class="kbd-badge">Enter</span>
+            <span>sang tháng tiếp</span>
+          </div>
+          <div id="quick-vitals" class="flex items-center gap-3 font-medium">
+            <span id="vital-hp">❤️ 85</span>
+            <span id="vital-wb">🧠 80</span>
+            <span id="vital-int">⚖️ 60</span>
+            <span id="vital-sh">🏔️ 10 | 🌊 10</span>
+          </div>
+        </div>
+      </main>
+
+      <!-- ==================== RIGHT COLUMN (PROGRESSIVE TOOLS + CONSEQUENCE FEED) ==================== -->
+      <aside class="lg:col-span-5 space-y-3.5">
+
+        <!-- Contextual Inspector Panel -->
+        <section class="panel p-4">
+          <!-- Month 1 Calm Starter Notebook (Zero overwhelming tabs!) -->
+          <div id="m1-notebook" class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-extrabold">📖 Sổ Tay Khởi Hành</h2>
+              <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">Tháng đầu tiên</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Bạn vừa đặt chân lên thành phố với <strong>4,5 tr tiền mặt</strong> và <strong>2 tr dự phòng</strong>. Trước khi tính chuyện lớn, hãy sống trọn tháng đầu tiên đã — các công cụ quản trị sẽ lần lượt mở ra theo đúng nhịp đời thực.
+            </p>
+            <div id="m1-horoscope-box" class="soft-box p-3 text-xs space-y-1"></div>
+            <div class="soft-box p-3 text-xs space-y-1.5">
+              <div class="font-bold">Ghi chú ban đầu:</div>
+              <div class="flex justify-between text-[var(--muted-foreground)]"><span>Lương tháng dự kiến:</span><strong class="text-[var(--foreground)]">13,5 tr (sau thuế ~12,1 tr)</strong></div>
+              <div class="flex justify-between text-[var(--muted-foreground)]"><span>Chi phí tối thiểu:</span><strong class="text-[var(--foreground)]">7,2 tr / tháng</strong></div>
+              <div class="flex justify-between text-[var(--muted-foreground)]"><span>Nhịp chơi:</span><strong class="text-[var(--foreground)]">Chỉ 1 quyết định mỗi tháng</strong></div>
+            </div>
+          </div>
+
+          <!-- Month 2+ Progressive Tab Strip & Active Tool View -->
+          <div id="tools-container" class="hidden">
+            <div id="tab-strip" class="flex flex-wrap gap-1.5 pb-3 mb-3 border-b border-[var(--border)]">
+              <!-- Rendered dynamically as tabs unlock M2 -> M5 -->
+            </div>
+            <div id="tool-body" class="space-y-3 max-h-[430px] overflow-y-auto pr-1 custom-scroll">
+              <!-- Active tab Layer 1 + optional Layer 2 rendered dynamically -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Live Consequence Feed ("Dòng Hậu Quả") -->
+        <section class="panel p-4">
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">📜 Dòng Hậu Quả (Nhân → Quả)</h3>
+            <span id="feed-count" class="text-xs text-[var(--muted-foreground)]">0 sự kiện</span>
+          </div>
+          <div id="consequence-feed" class="space-y-2 max-h-[210px] overflow-y-auto pr-1 custom-scroll">
+            <div class="text-xs text-[var(--muted-foreground)] italic py-2">
+              Mỗi lựa chọn về lối sống, đầu tư, tình cảm hay tử vi sẽ ghi dấu hậu quả trực tiếp tại đây.
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ==================== 3. GRAND ENDING MODAL ==================== -->
+  <div id="ending-screen" class="hidden max-w-3xl mx-auto my-6 fade-slide">
+    <div id="ending-content" class="panel p-6 sm:p-8 space-y-5"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. ZERO-FLOAT BIGINT ARITHMETIC & VN 2026 TAX ENGINE
+    // =========================================================================
+    const M = 1_000_000n;
+    const K = 1_000n;
+
+    function divRound(num, den) {
+      if (den === 0n) return 0n;
+      const neg = (num < 0n) !== (den < 0n);
+      const a = num < 0n ? -num : num;
+      const b = den < 0n ? -den : den;
+      const q = (a + b / 2n) / b;
+      return neg ? -q : q;
+    }
+
+    function pct(val, bps) {
+      return divRound(val * BigInt(bps), 10000n);
+    }
+
+    function maxB(a, b) { return a > b ? a : b; }
+    function minB(a, b) { return a < b ? a : b; }
+    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+    function fmtVnd(v) {
+      const n = BigInt(v);
+      const neg = n < 0n;
+      const s = (neg ? -n : n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return (neg ? '-' : '') + s + ' ₫';
+    }
+
+    function fmtShort(v) {
+      const n = BigInt(v);
+      const neg = n < 0n;
+      const a = neg ? -n : n;
+      const sign = neg ? '-' : '';
+      if (a >= 1_000_000_000n) {
+        const tenths = divRound(a * 100n, 1_000_000_000n);
+        const w = tenths / 100n;
+        const d = (tenths % 100n).toString().padStart(2, '0');
+        return `${sign}${w},${d} tỷ`;
+      }
+      if (a >= 1_000_000n) {
+        const tenths = divRound(a * 10n, 1_000_000n);
+        const w = tenths / 10n;
+        const d = tenths % 10n;
+        return d === 0n ? `${sign}${w} tr` : `${sign}${w},${d} tr`;
+      }
+      if (a >= 1_000n) {
+        return `${sign}${divRound(a, 1_000n)}k`;
+      }
+      return `${sign}${a} ₫`;
+    }
+
+    // VN 2026 Statutory Tax Calculator (Luật 109/2025/QH15 + NĐ 161/2026 + NĐ 293/2025)
+    function calcVn2026NetSalary(gross, taxOptimized) {
+      const bhxhBase = minB(gross, 50_600_000n);
+      const bhtnBase = minB(gross, 106_200_000n);
+      const insurance = pct(bhxhBase, 950) + pct(bhtnBase, 100); // 9.5% + 1%
+      const selfDeduction = 15_500_000n + (taxOptimized ? 6_200_000n : 0n);
+      const taxable = maxB(0n, gross - insurance - selfDeduction);
+      let pit = 0n;
+      const brackets = [
+        [10_000_000n, 500],
+        [20_000_000n, 1000],
+        [30_000_000n, 2000],
+        [40_000_000n, 3000],
+        [999_999_000_000n, 3500],
+      ];
+      let rem = taxable;
+      for (const [width, rate] of brackets) {
+        if (rem <= 0n) break;
+        const slice = minB(rem, width);
+        pit += pct(slice, rate);
+        rem -= slice;
+      }
+      return {
+        gross,
+        insurance,
+        pit,
+        net: maxB(0n, gross - insurance - pit),
+      };
+    }
+
+    // Deterministic seeded PRNG (Mulberry32)
+    function createRng(seed) {
+      let s = seed >>> 0;
+      return function next() {
+        s = (s + 0x6D2B79F5) >>> 0;
+        let t = Math.imul(s ^ (s >>> 15), 1 | s);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // =========================================================================
+    // 2. SOUND SYNTHESIS (Web Audio API — zero external assets)
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+    function playTone(kind) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (kind === 'click') {
+          osc.type = 'sine'; osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(660, now + 0.06);
+          gain.gain.setValueAtTime(0.05, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now); osc.stop(now + 0.09);
+        } else if (kind === 'good') {
+          osc.type = 'triangle'; osc.frequency.setValueAtTime(523, now);
+          osc.frequency.setValueAtTime(659, now + 0.07);
+          osc.frequency.setValueAtTime(784, now + 0.14);
+          gain.gain.setValueAtTime(0.06, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now); osc.stop(now + 0.26);
+        } else if (kind === 'warn') {
+          osc.type = 'sawtooth'; osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(175, now + 0.22);
+          gain.gain.setValueAtTime(0.05, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now); osc.stop(now + 0.27);
+        } else if (kind === 'unlock') {
+          osc.type = 'sine'; osc.frequency.setValueAtTime(440, now);
+          osc.frequency.setValueAtTime(554, now + 0.08);
+          osc.frequency.setValueAtTime(880, now + 0.16);
+          gain.gain.setValueAtTime(0.07, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.start(now); osc.stop(now + 0.35);
+        }
+      } catch (_) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-btn').textContent = soundEnabled ? '🔊' : '🔇';
+    }
+
+    // =========================================================================
+    // 3. HOROSCOPE & TỬ VI 4 CUNG (IN-MEMORY ZERO-PII)
+    // =========================================================================
+    const ZODIACS = [
+      { name: 'Ma Kết', icon: '♑', m1: 12, d1: 22, m2: 1, d2: 19, trait: 'Bền bỉ, kỷ luật tích lũy' },
+      { name: 'Bảo Bình', icon: '♒', m1: 1, d1: 20, m2: 2, d2: 18, trait: 'Nhạy bén công nghệ Hải Triều' },
+      { name: 'Song Ngư', icon: '♓', m1: 2, d1: 19, m2: 3, d2: 20, trait: 'Giàu cảm xúc, coi trọng tình thân' },
+      { name: 'Bạch Dương', icon: '♈', m1: 3, d1: 21, m2: 4, d2: 19, trait: 'Quyết đoán, dám xông pha' },
+      { name: 'Kim Ngưu', icon: '♉', m1: 4, d1: 20, m2: 5, d2: 20, trait: 'Chắc chắn, thích tài sản hữu hình' },
+      { name: 'Song Tử', icon: '♊', m1: 5, d1: 21, m2: 6, d2: 20, trait: 'Linh hoạt, giỏi ngoại giao hai phe' },
+      { name: 'Cự Giải', icon: '♋', m1: 6, d1: 21, m2: 7, d2: 22, trait: 'Đặt gia đình & quỹ dự phòng lên đầu' },
+      { name: 'Sư Tử', icon: '♌', m1: 7, d1: 23, m2: 8, d2: 22, trait: 'Khí chất thủ lĩnh, dễ hút giới VIP' },
+      { name: 'Xử Nữ', icon: '♍', m1: 8, d1: 23, m2: 9, d2: 22, trait: 'Tỉ mỉ sổ sách, khó bị lừa số liệu' },
+      { name: 'Thiên Bình', icon: '♎', m1: 9, d1: 23, m2: 10, d2: 22, trait: 'Cân bằng Sơn – Hải bẩm sinh' },
+      { name: 'Bọ Cạp', icon: '♏', m1: 10, d1: 23, m2: 11, d2: 21, trait: 'Sắc sảo, đọc vị mưu đồ ngầm' },
+      { name: 'Nhân Mã', icon: '♐', m1: 11, d1: 22, m2: 12, d2: 21, trait: 'Ưa tự do, nhìn xa trông rộng' },
+    ];
+    const ELEMENTS = ['Kim', 'Mộc', 'Thủy', 'Hỏa', 'Thổ'];
+    const STARS = [
+      { name: 'Tử Vi', note: 'Uy tín lãnh đạo, thuận hòa giải Sơn – Hải' },
+      { name: 'Thiên Cơ', note: 'Mưu trí xoay chuyển, hợp đầu tư chu kỳ' },
+      { name: 'Thái Dương', note: 'Rạng rỡ quan lộ, thu hút đối tác lớn' },
+      { name: 'Vũ Khúc', note: 'Thực tế tài bạch, kỷ luật tiền mặt tốt' },
+      { name: 'Thiên Phủ', note: 'Kho lẫm vững vàng, giỏi giữ quỹ dự phòng' },
+      { name: 'Tham Lang', note: 'Đào hoa & nhiều cám dỗ — cần giữ tỉnh táo' },
+    ];
+
+    function computeHoroscope(dobStr) {
+      const d = new Date(dobStr + 'T00:00:00');
+      if (isNaN(d.getTime())) return null;
+      const today = new Date('2026-12-30T00:00:00');
+      let age = today.getFullYear() - d.getFullYear();
+      const md = (today.getMonth() + 1) * 100 + today.getDate();
+      const bmd = (d.getMonth() + 1) * 100 + d.getDate();
+      if (md < bmd) age--;
+
+      const mo = d.getMonth() + 1;
+      const da = d.getDate();
+      let zodiac = ZODIACS[0];
+      for (const z of ZODIACS) {
+        if (z.m1 === 12) {
+          if ((mo === 12 && da >= z.d1) || (mo === 1 && da <= z.d2)) { zodiac = z; break; }
+        } else if ((mo === z.m1 && da >= z.d1) || (mo === z.m2 && da <= z.d2)) {
+          zodiac = z; break;
+        }
+      }
+      const element = ELEMENTS[(d.getFullYear() + mo) % ELEMENTS.length];
+      const star = STARS[(d.getFullYear() + da) % STARS.length];
+      const seed = (d.getFullYear() * 10000 + mo * 100 + da) ^ 0x5A3C91;
+      return { age, zodiac, element, star, seed };
+    }
+
+    function computeAnnualFortune(yearIdx, horoscope) {
+      const cycle = (yearIdx + horoscope.seed) % 3;
+      const luck = cycle === 0
+        ? { id: 'prosper', label: 'Tam Hợp (Thuận)', tone: 'success', hint: 'Cơ hội mở rộng, nhưng đừng chủ quan vay nóng.' }
+        : cycle === 1
+          ? { id: 'neutral', label: 'Bình Hòa (Ổn định)', tone: 'primary', hint: 'Nhịp vừa phải, lý tưởng để tích lũy & củng cố nền.' }
+          : { id: 'adversity', label: 'Thái Tuế (Hạn)', tone: 'warning', hint: 'Dễ phát sinh biến cố y tế/tài chính — giữ bảo hiểm & quỹ dự phòng!' };
+
+      const houses = [
+        {
+          id: 'tai_bach', name: 'Tài Bạch', icon: '💰',
+          status: cycle === 0 ? 'Vượng' : cycle === 1 ? 'Bình' : 'Biến động',
+          detail: cycle === 0 ? 'Thuận lợi tích sản định kỳ.' : cycle === 1 ? 'Giữ tỷ lệ tiết kiệm ổn định.' : 'Tránh Margin cao và kèo lãi suất ảo.'
+        },
+        {
+          id: 'quan_loc', name: 'Quan Lộc', icon: '🏛️',
+          status: (yearIdx + 1) % 3 === 0 ? 'Thăng hoa' : 'Tích lũy',
+          detail: (yearIdx + 1) % 3 === 0 ? 'Dễ được trọng dụng hoặc tăng thu nhập.' : 'Giữ phong độ, tránh quá tải canh bảng điện.'
+        },
+        {
+          id: 'phu_the', name: 'Phu Thê', icon: '💞',
+          status: (yearIdx + 2) % 3 === 0 ? 'Đào hoa' : 'Thử thách',
+          detail: (yearIdx + 2) % 3 === 0 ? 'Dễ tiến triển sâu nếu sống minh bạch.' : 'Tránh mập mờ hai người kẻo vỡ niềm tin.'
+        },
+        {
+          id: 'tat_ach', name: 'Tật Ách', icon: '🩺',
+          status: cycle === 2 ? 'Cảnh báo' : 'An khang',
+          detail: cycle === 2 ? 'Bảo hiểm sức khỏe & nghỉ ngơi là lá chắn tốt nhất.' : 'Duy trì nhịp sinh hoạt điều độ.'
+        }
+      ];
+      return { luck, houses };
+    }
+
+    // =========================================================================
+    // 4. LIFESTYLE TIERS, ASSETS, CHARACTERS, MACRO PHASES
+    // =========================================================================
+    const LIFESTYLES = {
+      frugal: {
+        id: 'frugal', name: 'Khắc khổ', deltaCost: -2_000_000n,
+        hpDelta: -3, wbDelta: -4, sonDelta: 0, haiDelta: 0,
+        badge: 'Tiết kiệm -2 tr/thg',
+        desc: 'Cắt mạnh hưởng thụ. Nhanh gom tiền nhưng mòn sức khỏe, Bảo Ngọc chán nản, dễ suy nhược nhập viện.'
+      },
+      standard: {
+        id: 'standard', name: 'Kỷ luật chuẩn', deltaCost: 0n,
+        hpDelta: 0, wbDelta: 1, sonDelta: 0, haiDelta: 0,
+        badge: 'Chuẩn cân bằng',
+        desc: 'Ổn định dòng tiền & tinh thần. Mỗi quý kích hoạt "Tâm Tĩnh Trí Sáng" (+2 Liêm chính).'
+      },
+      comfortable: {
+        id: 'comfortable', name: 'Thoải mái', deltaCost: 2_500_000n,
+        hpDelta: 2, wbDelta: 3, sonDelta: 0, haiDelta: 0,
+        badge: '+2,5 tr/thg',
+        desc: 'Hồi sức khỏe & tinh thần nhanh, dễ tăng lương nhờ phong độ cao — nhưng mục tiêu FIRE tăng thêm ~850 tr.'
+      },
+      luxury: {
+        id: 'luxury', name: 'Thượng lưu', deltaCost: 6_500_000n,
+        hpDelta: 1, wbDelta: 2, sonDelta: 3, haiDelta: 3,
+        badge: '+6,5 tr/thg • VIP',
+        desc: 'Tự động +3 Sơn, +3 Hải, +4 Bảo Ngọc mỗi tháng. Cẩn thận: khi phải hạ bậc sẽ bị sốc Lifestyle Ratchet (-12 Tinh thần)!'
+      }
+    };
+
+    const BUDGET_PRESETS = {
+      safe:     { id: 'safe',     name: '🛡️ An toàn',    efPct: 25, invPct: 15, note: 'Ưu tiên xây 6 tháng dự phòng' },
+      balanced: { id: 'balanced', name: '⚖️ Cân bằng',   efPct: 15, invPct: 25, note: 'Song song dự phòng & đầu tư' },
+      growth:   { id: 'growth',   name: '🚀 Tăng tốc',   efPct: 8,  invPct: 37, note: 'Dồn mạnh vào tài sản sinh lời' },
+    };
+
+    function getMacroPhase(month) {
+      if (month <= 12) return { id: 'start', act: 'Hồi 1: Hai Bàn Tay Trắng', label: 'Kinh tế ổn định', salaryMulBps: 10000, etfBps: 75, bondBps: 50, goldBps: 45, sonReBps: 55, haiTechBps: 95, scene: 'rent_rain' };
+      if (month <= 24) return { id: 'lockdown', act: 'Hồi 2A: Mùa Phong Tỏa', label: '⚠️ Phong tỏa dịch bệnh • Thu nhập sụt giảm', salaryMulBps: 7000, etfBps: -110, bondBps: 48, goldBps: 135, sonReBps: -35, haiTechBps: -160, scene: 'lockdown' };
+      if (month <= 36) return { id: 'boom', act: 'Hồi 2B: Cơn Sốt Tiền Rẻ', label: '📈 Bơm tiền giá rẻ • Tài sản tăng nóng', salaryMulBps: 10800, etfBps: 185, bondBps: 42, goldBps: 70, sonReBps: 165, haiTechBps: 270, scene: 'hai_tower' };
+      if (month <= 48) return { id: 'freeze', act: 'Hồi 3: Đóng Băng Tín Dụng', label: '❄️ Siết lãi suất • Thanh khoản cạn kiệt', salaryMulBps: 9400, etfBps: -135, bondBps: 62, goldBps: 110, sonReBps: -155, haiTechBps: -255, scene: 'son_hall' };
+      if (month <= 60) return { id: 'temptation', act: 'Hồi 4: Cám Dỗ Thượng Lưu', label: '🥂 Phục hồi phân hóa • Cuộc chiến Sơn – Hải', salaryMulBps: 11200, etfBps: 115, bondBps: 55, goldBps: 60, sonReBps: 110, haiTechBps: 145, scene: 'cafe' };
+      return { id: 'showdown', act: 'Hồi 5: Long – Tiên Hợp Nhất', label: '🌅 Chặng nước rút Tự Do Tài Chính', salaryMulBps: 11800, etfBps: 105, bondBps: 55, goldBps: 55, sonReBps: 95, haiTechBps: 130, scene: 'freedom' };
+    }
+
+    function createInitialCharacters() {
+      return {
+        khue: {
+          id: 'khue', name: 'Minh Khuê', role: 'Nhà báo điều tra', icon: '📰', gender: 'female',
+          faction: 'Trung lập / Minh bạch', aff: 24, broken: false, perkCooldown: 0,
+          dateCost: 800_000n,
+          likes: 'Kỷ luật, minh bạch sổ sách, thiện nguyện',
+          perkName: 'Giảm 10% phí sống & soi bẫy Hồ sơ đen',
+          favorDesc: 'Hỏi tin điều tra nội bộ (+5 Liêm chính & cảnh báo bẫy)'
+        },
+        ngoc: {
+          id: 'ngoc', name: 'Bảo Ngọc', role: 'Cháu ngoại gia tộc Sơn Cư', icon: '🏔️', gender: 'female',
+          faction: 'Sơn Cư Hội', aff: 18, broken: false, perkCooldown: 0,
+          dateCost: 2_500_000n,
+          likes: 'Phong thái Thượng lưu, Địa ốc Sơn Cư, uy tín phe Sơn',
+          perkName: 'Miễn phạt bán gấp Địa ốc & +3 Sơn/thg',
+          favorDesc: 'Mở cửa deal sạch Sơn Cư (+6 Sơn, +3 tr hoa hồng)'
+        },
+        huy: {
+          id: 'huy', name: 'Gia Huy', role: 'Giám đốc Fintech Hải Triều', icon: '🌊', gender: 'male',
+          faction: 'Hải Triều Minh', aff: 18, broken: false, perkCooldown: 0,
+          dateCost: 1_800_000n,
+          likes: 'Đầu tư tăng trưởng, Cổ phiếu Hải Triều, tư duy hiện đại',
+          perkName: '+8% thưởng năng lực lương & +3 Hải/thg',
+          favorDesc: 'Giới thiệu dự án tư vấn (+6 Hải, +4% lương gốc)'
+        },
+        an: {
+          id: 'an', name: 'Thiên Ân', role: 'Bác sĩ nội trú', icon: '🩺', gender: 'male',
+          faction: 'Trung lập / Nhân văn', aff: 22, broken: false, perkCooldown: 0,
+          dateCost: 600_000n,
+          likes: 'Sức khỏe, bảo hiểm đầy đủ, sống tử tế thiện nguyện',
+          perkName: 'Hồi +10 Sức khỏe mỗi quý & giảm 50% viện phí',
+          favorDesc: 'Khám sức khỏe tổng quát miễn phí (+15 HP, +8 Tinh thần)'
+        }
+      };
+    }
+
+    // =========================================================================
+    // 5. STORY DECK (5-MONTH INVISIBLE ONBOARDING + 5-ACT SAGA + HONEY TRAPS)
+    // =========================================================================
+    function getStoryEvent(s) {
+      const m = s.month;
+      // --- NATURAL 5-MONTH INVISIBLE ONBOARDING (never says "Tutorial") ---
+      if (m === 1) return {
+        id: 'm1_arrival', tag: 'Khởi hành', scene: 'rent_rain',
+        title: 'Đêm mưa đầu tiên ở phòng trọ ven sông',
+        body: 'Bạn mở chiếc ba lô cũ với 4,5 tr tiền mặt. Phòng trọ 4 triệu/tháng nhưng chủ nhà hỏi có muốn ở ghép chia đôi hay thuê riêng yên tĩnh để cày thêm việc tối.',
+        choices: [
+          {
+            label: 'Thuê riêng căn nhỏ, tối học nâng cấp kỹ năng',
+            hint: 'Giữ không gian tập trung, +5 Tinh thần, +4% lương tương lai',
+            apply: (st) => {
+              st.wb = clamp(st.wb + 5, 0, 100);
+              st.baseSalary = pct(st.baseSalary, 10400);
+              logConsequence(st, '📒', 'Đầu tư không gian yên tĩnh giúp bạn nâng năng suất (+4% lương gốc).', 'good');
+              return 'Bạn kê chiếc bàn cũ sát cửa sổ, tự nhủ 6 năm tới sẽ thay đổi hoàn toàn cuộc đời mình.';
+            }
+          },
+          {
+            label: 'Ở ghép tạm 6 tháng để gom quỹ phòng thân',
+            hint: '+1,5 tr vào Quỹ Dự phòng ngay, hơi ồn (-2 Tinh thần)',
+            apply: (st) => {
+              st.ef += 1_500_000n;
+              st.wb = clamp(st.wb - 2, 0, 100);
+              logConsequence(st, '🛡️', 'Ở ghép giúp Quỹ Dự phòng nhảy vọt ngay tháng đầu (+1,5 tr).', 'good');
+              return 'Phòng hơi chật nhưng nhìn Quỹ Dự phòng dày thêm, bạn ngủ ngon hơn hẳn.';
+            }
+          }
+        ]
+      };
+
+      if (m === 2) return {
+        id: 'm2_first_paycheck', tag: 'Tháng lương đầu', scene: 'cafe',
+        title: 'Ting ting! Tháng lương đầu tiên đã về tài khoản',
+        body: 'Đồng nghiệp rủ đi "rửa lương" ở nhà hàng sang trọng gần quận trung tâm. Cùng lúc, hóa đơn tiền nhà và điện nước cũng vừa gửi tới.',
+        nudge: '💡 Sổ Ngân sách bên phải vừa mở — bạn có thể chia sẵn phần Dự phòng trước khi tiêu!',
+        choices: [
+          {
+            label: 'Đi ăn mừng vừa phải rồi về cất phần tiết kiệm',
+            hint: '-600k tiền mặt, +4 Tinh thần, giữ trọn kỷ luật',
+            apply: (st) => {
+              st.cash -= 600_000n;
+              st.wb = clamp(st.wb + 4, 0, 100);
+              st.integrity = clamp(st.integrity + 2, 0, 100);
+              logConsequence(st, '📒', 'Trả cho bản thân trước (Pay Yourself First) giúp giữ kỷ luật ngay tháng 2.', 'good');
+              return 'Bữa tối vui vẻ không quá đà. Bạn về nhà và thấy tài khoản vẫn rủng rỉnh đúng kế hoạch.';
+            }
+          },
+          {
+            label: 'Bao cả nhóm tăng hai để lấy số với sếp & đồng nghiệp',
+            hint: '-2,5 tr tiền mặt, +5 Sơn, +5 Hải nhưng hụt ví',
+            apply: (st) => {
+              st.cash -= 2_500_000n;
+              st.son = clamp(st.son + 5, 0, 100);
+              st.hai = clamp(st.hai + 5, 0, 100);
+              st.wb = clamp(st.wb + 5, 0, 100);
+              logConsequence(st, '🤝', 'Tiệc rửa lương mở rộng quan hệ (+5 Sơn/Hải) nhưng ngốn 2,5 tr tiền mặt.', 'warn');
+              return 'Mọi người vỗ vai khen bạn hào phóng, nhưng sáng hôm sau nhìn số dư bạn thoáng giật mình.';
+            }
+          }
+        ]
+      };
+
+      if (m === 3) return {
+        id: 'm3_coffee_inflation', tag: 'Góc nhìn mới', scene: 'cafe',
+        title: 'Cuộc trò chuyện bên ly cà phê sữa đá với Minh Khuê',
+        body: 'Minh Khuê chỉ tờ báo giá tô phở tăng từ 35k lên 55k: "Để tiền nằm im trong tài khoản thanh toán là mỗi năm tự bốc hơi. Tập mua vài triệu Quỹ chỉ số ETF cho quen đi."',
+        nudge: '💡 Bảng Đầu tư bên phải vừa mở — thử rót một khoản nhỏ vào Dự phòng hoặc ETF!',
+        choices: [
+          {
+            label: 'Nghe lời Khuê, trích ngay 1,5 tr mua chứng chỉ ETF đầu tiên',
+            hint: '-1,5 tr mặt → +1,5 tr ETF, +6 tim Minh Khuê',
+            apply: (st) => {
+              const amt = minB(maxB(st.cash, 0n), 1_500_000n);
+              if (amt > 0n) { st.cash -= amt; st.assets.etf += amt; }
+              st.chars.khue.aff = clamp(st.chars.khue.aff + 6, 0, 100);
+              logConsequence(st, '📈', `Đặt viên gạch đầu tiên vào ETF (${fmtShort(amt)}) — lãi kép bắt đầu chạy!`, 'good');
+              return 'Khoản đầu tư nhỏ đầu tiên giúp bạn lần đầu hiểu cảm giác sở hữu tài sản sinh lời.';
+            }
+          },
+          {
+            label: 'Chưa vội đầu tư, dồn thêm 1,5 tr vào Quỹ Dự phòng trước',
+            hint: 'An toàn tối đa, +4 tim Thiên Ân',
+            apply: (st) => {
+              const amt = minB(maxB(st.cash, 0n), 1_500_000n);
+              if (amt > 0n) { st.cash -= amt; st.ef += amt; }
+              st.chars.an.aff = clamp(st.chars.an.aff + 4, 0, 100);
+              logConsequence(st, '🛡️', `Ưu tiên xây lớp đệm Dự phòng (${fmtShort(amt)}) trước khi ra khơi.`, 'good');
+              return 'Bạn chọn chắc chân trước. Có lớp đệm an toàn, tâm trí bạn sẽ không hoảng loạn khi thị trường rung lắc.';
+            }
+          }
+        ]
+      };
+
+      if (m === 4) return {
+        id: 'm4_son_hai_intro', tag: 'Hai thế lực', scene: 'son_hall',
+        title: 'Hai tấm danh thiếp trong cùng một buổi tối',
+        body: 'Tại hội thảo kinh tế trẻ, Bảo Ngọc mời bạn dự trà chiều cùng gia tộc Sơn Cư (địa ốc, sản xuất), còn Gia Huy rủ ghé văn phòng Hải Triều (công nghệ, vốn ngoại).',
+        nudge: '💡 Bảng Quan hệ & Sơn – Hải bên phải vừa mở — ghé xem ai đang đồng hành cùng bạn!',
+        choices: [
+          {
+            label: 'Nhận lời trà chiều cùng Bảo Ngọc (Sơn Cư Hội)',
+            hint: '+8 Sơn, +7 tim Bảo Ngọc, -600k quà lịch sự',
+            apply: (st) => {
+              st.cash -= 600_000n;
+              st.son = clamp(st.son + 8, 0, 100);
+              st.chars.ngoc.aff = clamp(st.chars.ngoc.aff + 7, 0, 100);
+              logConsequence(st, '🏔️', 'Bước đầu tiếp xúc Sơn Cư Hội (+8 Sơn, +7 Bảo Ngọc).', 'neutral');
+              return 'Không gian trà đạo cổ kính của Sơn Cư khiến bạn cảm nhận rõ sức nặng của đất đai và gia tộc.';
+            }
+          },
+          {
+            label: 'Ghé văn phòng kính trên cao của Gia Huy (Hải Triều Minh)',
+            hint: '+8 Hải, +7 tim Gia Huy, +3% cơ hội tăng lương',
+            apply: (st) => {
+              st.hai = clamp(st.hai + 8, 0, 100);
+              st.chars.huy.aff = clamp(st.chars.huy.aff + 7, 0, 100);
+              st.baseSalary = pct(st.baseSalary, 10300);
+              logConsequence(st, '🌊', 'Mở mạng lưới công nghệ Hải Triều (+8 Hải, +7 Gia Huy, +3% lương).', 'neutral');
+              return 'Bảng dữ liệu chạy liên tục trên tầng 42. Gia Huy nói: "Tiền tương lai thuộc về người hiểu tốc độ."';
+            }
+          },
+          {
+            label: 'Lịch sự hẹn cả hai vào dịp chuyên môn minh bạch',
+            hint: '+4 Sơn, +4 Hải, +4 Liêm chính (Giữ thế cân bằng)',
+            apply: (st) => {
+              st.son = clamp(st.son + 4, 0, 100);
+              st.hai = clamp(st.hai + 4, 0, 100);
+              st.integrity = clamp(st.integrity + 4, 0, 100);
+              logConsequence(st, '⚖️', 'Giữ thái độ độc lập chuyên môn — cả Sơn lẫn Hải đều nể trọng.', 'good');
+              return 'Bạn không vội nghiêng về bên nào. Sự điềm tĩnh của người đứng giữa tạo ấn tượng khó quên.';
+            }
+          }
+        ]
+      };
+
+      if (m === 5) return {
+        id: 'm5_old_quarter', tag: 'Lá số đầu năm', scene: 'cafe',
+        title: 'Chiều phố cổ & Ông đồ bên gốc đa',
+        body: 'Trời chuyển gió, bạn tình cờ đi ngang bàn mực tàu của một ông đồ già. Ông nhìn bạn cười: "Mệnh có số đi đường dài, muốn xem một quẻ miễn phí đầu năm không?"',
+        nudge: '💡 Bảng Lá Số & Sổ Cái bên phải vừa mở trọn vẹn — bạn đã làm chủ toàn bộ 4 hệ thống!',
+        choices: [
+          {
+            label: 'Ngồi xuống nghe quẻ đầu năm (0 ₫) rồi đối chiếu sổ sách',
+            hint: 'Mở góc nhìn Tử Vi 4 Cung, +4 Tinh thần',
+            apply: (st) => {
+              st.wb = clamp(st.wb + 4, 0, 100);
+              st.freeOracleUsed = true;
+              logConsequence(st, '🔮', 'Nghe quẻ phố cổ miễn phí — nhắc bạn luôn giữ Quỹ Dự phòng trước bão.', 'good');
+              return 'Ông đồ viết 4 chữ "Tích Cốc Phòng Cơ" (tích lúa phòng đói) rồi dặn: "Đừng tin ai hứa giàu nhanh."';
+            }
+          },
+          {
+            label: 'Cảm ơn ông, ghé quầy sách mua cuốn quản trị tài chính',
+            hint: '-300k, +4 Liêm chính, +3% lương dài hạn',
+            apply: (st) => {
+              st.cash -= 300_000n;
+              st.integrity = clamp(st.integrity + 4, 0, 100);
+              st.baseSalary = pct(st.baseSalary, 10300);
+              logConsequence(st, '📘', 'Chọn tri thức thực tế thay vì bói toán (+4 Liêm chính, +3% lương).', 'good');
+              return 'Bạn tin vào dữ liệu và kỷ luật bản thân. Cuốn sổ tay tài chính bắt đầu có những dòng ghi chép sắc bén.';
+            }
+          }
+        ]
+      };
+
+      // --- SCRIPTED MAJOR EVENTS ACROSS ACTS 1–5 ---
+      if (m === 13) return {
+        id: 'm13_lockdown_begins', tag: '⚡ Biến cố vĩ mô', scene: 'lockdown',
+        title: 'Lệnh giãn cách toàn thành phố — Cơn bão ập tới!',
+        body: `Dịch bệnh bùng phát bất ngờ. Công ty thông báo cắt giảm ${s.difficulty === 'hardcore' ? '45%' : '30%'} thu nhập trong giai đoạn phong tỏa. Phố xá vắng lặng, nhiều người bắt đầu bán tháo tài sản.`,
+        choices: [
+          {
+            label: 'Kích hoạt chế độ phòng thủ, bám Quỹ Dự phòng & không bán đáy',
+            hint: 'Giữ nguyên danh mục ETF, +5 Liêm chính, +4 tim Minh Khuê',
+            apply: (st) => {
+              st.integrity = clamp(st.integrity + 5, 0, 100);
+              st.chars.khue.aff = clamp(st.chars.khue.aff + 4, 0, 100);
+              logConsequence(st, '🛡️', 'Giữ vững tâm lý giữa ngày phong tỏa — không bán tháo đúng đáy!', 'good');
+              return 'Những tháng tích lũy kỷ luật trước đó giờ trở thành chiếc phao cứu sinh quý giá nhất.';
+            }
+          },
+          {
+            label: 'Nhận làm thêm trực tuyến ca đêm bù phần lương hụt',
+            hint: '+4 tr tiền mặt nhưng tụt -10 Sức khỏe',
+            apply: (st) => {
+              st.cash += 4_000_000n;
+              st.hp = clamp(st.hp - 10, 0, 100);
+              logConsequence(st, '🩺', 'Cày ca đêm kiếm +4 tr vượt dịch nhưng Sức khỏe giảm mạnh (-10 HP).', 'warn');
+              return 'Tiền mặt ổn hơn, nhưng đôi mắt thâm quầng báo hiệu bạn cần chăm lo sức khỏe kẻo trả giá bằng viện phí.';
+            }
+          }
+        ]
+      };
+
+      if (m === 19) return {
+        id: 'm19_medical_shock', tag: '🩺 Thử thách sức khỏe', scene: 'lockdown',
+        title: 'Cơn sốt cao lúc nửa đêm & Hóa đơn bệnh viện',
+        body: 'Căng thẳng kéo dài khiến bạn phải nhập viện điều trị 5 ngày. Đây là lúc chính sách Bảo hiểm sức khỏe trong mục Ngân sách chứng minh giá trị thực.',
+        choices: [
+          {
+            label: 'Thanh toán viện phí và nghỉ ngơi hồi phục hẳn',
+            hint: s.healthInsured ? 'Có Bảo hiểm bổ sung: chỉ tốn 2,5 tr (giảm 75%!)' : 'KHÔNG có Bảo hiểm bổ sung: hóa đơn 12,5 tr!',
+            apply: (st) => {
+              let bill = st.healthInsured ? 2_500_000n : 12_500_000n;
+              if (st.committedId === 'an') bill = divRound(bill, 2n);
+              if (st.meritShieldMonths > 0 && st.annualFortune.luck.id === 'adversity') bill = divRound(bill, 2n);
+              st.cash -= bill;
+              st.hp = clamp(st.hp + 12, 0, 100);
+              logConsequence(st, '🩺', st.healthInsured
+                ? `Bảo hiểm sức khỏe cứu nguy! Viện phí giảm mạnh chỉ còn ${fmtShort(bill)}.`
+                : `Chưa mua Bảo hiểm bổ sung nên phải gánh viện phí ${fmtShort(bill)}!`, st.healthInsured ? 'good' : 'bad');
+              return st.healthInsured
+                ? `Thật may bạn đã đóng 400k/thg Bảo hiểm bổ sung — bạn chỉ phải chi ${fmtShort(bill)} và hồi phục hoàn toàn.`
+                : `Hóa đơn ${fmtShort(bill)} khiến dòng tiền chao đảo. Một bài học đắt giá về quản trị rủi ro y tế.`;
+            }
+          },
+          {
+            label: 'Xin xuất viện sớm tự mua thuốc uống cho đỡ tốn',
+            hint: 'Chỉ tốn 2 tr nhưng -14 Sức khỏe, -6 Tinh thần',
+            apply: (st) => {
+              st.cash -= 2_000_000n;
+              st.hp = clamp(st.hp - 14, 0, 100);
+              st.wb = clamp(st.wb - 6, 0, 100);
+              st.chars.an.aff = clamp(st.chars.an.aff - 6, 0, 100);
+              logConsequence(st, '🩺', 'Tiết kiệm viện phí sai cách khiến sức khỏe suy kiệt (-14 HP).', 'bad');
+              return 'Thiên Ân lắc đầu lo lắng: "Tiền kiếm lại được, nhưng để bệnh mãn tính thì tốn gấp mười."';
+            }
+          }
+        ]
+      };
+
+      // --- TWO-STAGE HONEY TRAP #1 (NO SCAM LABEL!) ---
+      if (m === 27) return {
+        id: 'm27_honey_trap_land', tag: 'Cơ hội nóng', scene: 'son_hall',
+        title: 'Lời mời góp vốn "Đô Thị Vệ Tinh Sinh Lời 28%/năm"',
+        body: 'Giữa cơn sốt tiền rẻ, một người quen cũ ở bàn tiệc Sơn Cư đưa bản hợp đồng góp vốn đất nền ven đô: "Góp 18 triệu suất nội bộ, tháng sau chia ngay đợt lãi đầu tiên, không ai thua trong mùa này!"',
+        choices: [
+          {
+            label: 'Góp ngay 18 tr đón sóng sớm',
+            hint: 'Kỳ vọng lợi nhuận cao giữa mùa bơm tiền',
+            apply: (st) => {
+              const amt = minB(maxB(st.cash, 0n), 18_000_000n);
+              st.cash -= amt;
+              st.traps.landInvested = amt;
+              st.temptation = clamp(st.temptation + 12, 0, 100);
+              logConsequence(st, '📈', `Đã góp ${fmtShort(amt)} vào suất nội bộ Đô thị Vệ tinh — chờ kết quả những tháng tới.`, 'neutral');
+              return 'Bạn ký hợp đồng trong không khí hồ hởi. Mọi người nâng ly chúc mừng thương vụ "đổi đời".';
+            }
+          },
+          {
+            label: 'Từ chối — kiểm tra pháp lý thấy dự án chưa có sổ đỏ',
+            hint: 'Giữ nguyên tiền mặt, +6 Liêm chính, +5 tim Minh Khuê',
+            apply: (st) => {
+              st.integrity = clamp(st.integrity + 6, 0, 100);
+              st.chars.khue.aff = clamp(st.chars.khue.aff + 5, 0, 100);
+              logConsequence(st, '⚖️', 'Kiên quyết nói không với cam kết lãi 28%/năm thiếu pháp lý (+6 Liêm chính).', 'good');
+              return 'Người quen cười nhạt bảo bạn "nhát gan bỏ lỡ cơ hội nghìn năm". Nhưng bạn ngủ rất ngon.';
+            }
+          }
+        ]
+      };
+
+      if (m === 30 && s.traps.landInvested > 0n) return {
+        id: 'm30_trap_bait_pay', tag: 'Tin vui bất ngờ', scene: 'hai_tower',
+        title: 'Suất nội bộ Đô Thị Vệ Tinh trả lãi đợt 1!',
+        body: 'Tài khoản bất ngờ nhận được 2,5 tr tiền "chiết khấu lợi nhuận đợt 1"! Người môi giới gọi ngay: "Thấy chưa, uy tín tuyệt đối! Đóng thêm 25 tr nâng hạng VIP để nhân đôi suất không?"',
+        choices: [
+          {
+            label: 'Thấy trả tiền thật, nạp thêm 25 tr lên hạng VIP!',
+            hint: 'Nhận 2,5 tr rồi đóng thêm 25 tr',
+            apply: (st) => {
+              st.cash += 2_500_000n;
+              const extra = minB(maxB(st.cash, 0n), 25_000_000n);
+              st.cash -= extra;
+              st.traps.landInvested += extra;
+              st.temptation = clamp(st.temptation + 15, 0, 100);
+              logConsequence(st, '⚠️', `Tin vào đợt lãi mồi 2,5 tr, bạn nạp thêm ${fmtShort(extra)} vào dự án ven đô.`, 'warn');
+              return 'Bạn tin rằng lần này mình đã nắm đúng mạch vàng của thị trường...';
+            }
+          },
+          {
+            label: 'Nhận 2,5 tr nhưng dừng lại — không nạp thêm đồng nào',
+            hint: 'Giới hạn rủi ro, +3 Liêm chính',
+            apply: (st) => {
+              st.cash += 2_500_000n;
+              st.integrity = clamp(st.integrity + 3, 0, 100);
+              logConsequence(st, '⚖️', 'Cảnh giác trước lời dụ nạp thêm tiền — giữ giới hạn rủi ro.', 'good');
+              return 'Bạn cảm ơn nhưng từ chối góp thêm. Trực giác mách bảo dòng tiền này tăng quá bất thường.';
+            }
+          }
+        ]
+      };
+
+      if (m === 39 && s.traps.landInvested > 0n) return {
+        id: 'm39_trap_collapse', tag: '🚨 Hậu quả vỡ trận', scene: 'lockdown',
+        title: 'Dự án Đô Thị Vệ Tinh đóng cửa văn phòng giữa mùa siết tín dụng!',
+        body: `Khi lãi suất tăng vọt ở Hồi 3, chủ dự án tuyên bố mất thanh khoản và cắt liên lạc. Khoản ${fmtShort(s.traps.landInvested)} bạn góp vào bị đóng băng vô thời hạn!`,
+        choices: [
+          {
+            label: 'Ghi nhận mất trắng, rút bài học xương máu về "lãi mồi"',
+            hint: `Mất ${fmtShort(s.traps.landInvested)} vốn góp, -12 Tinh thần, +10 bản lĩnh chống bẫy`,
+            apply: (st) => {
+              const lost = st.traps.landInvested;
+              st.traps.landInvested = 0n;
+              st.wb = clamp(st.wb - 12, 0, 100);
+              st.integrity = clamp(st.integrity + 4, 0, 100);
+              logConsequence(st, '🚨', `BẪY NGỌT VỠ TRẬN: Mất ${fmtShort(lost)} vì tin "cam kết 28%/năm" và đợt lãi mồi!`, 'bad');
+              return 'Lần đầu bạn thấm thía: bẫy tài chính đời thực luôn trả lãi nhỏ đợt đầu để câu khoản tiền lớn hơn.';
+            }
+          }
+        ]
+      };
+
+      if (m === 42) return {
+        id: 'm42_credit_freeze', tag: '❄️ Đóng băng tín dụng', scene: 'son_hall',
+        title: 'Sóng gió thanh khoản: Sơn Cư và Hải Triều cùng rơi vào thế kẹt',
+        body: 'Lãi suất ngân hàng tăng dựng đứng. Sơn Cư kẹt dòng tiền đất đai, còn cổ phiếu công nghệ Hải Triều lao dốc. Cả hai phe đều tìm người giữ tiền mặt sạch để cùng vực dậy.',
+        choices: [
+          {
+            label: 'Dùng tiền mặt nhàn rỗi mua gom ETF & tài sản tốt giá chiết khấu',
+            hint: 'Chuyển 8 tr mặt → ETF giá rẻ, +5 Liêm chính',
+            apply: (st) => {
+              const buy = minB(maxB(st.cash, 0n), 8_000_000n);
+              if (buy > 0n) { st.cash -= buy; st.assets.etf += pct(buy, 11200); }
+              st.integrity = clamp(st.integrity + 5, 0, 100);
+              logConsequence(st, '📈', `Mua tài sản tốt khi thị trường hoảng loạn (${fmtShort(buy)} được chiết khấu +12% giá trị)!`, 'good');
+              return 'Người giữ được tiền mặt và không bị Margin Call giờ trở thành người cầm chuôi.';
+            }
+          },
+          {
+            label: 'Đứng ra tổ chức cuộc gặp minh bạch giúp đối tác hai bên tái cấu trúc',
+            hint: '+8 Sơn, +8 Hải, +6 Liêm chính, +1 Dấu ấn Hòa Giải',
+            apply: (st) => {
+              st.son = clamp(st.son + 8, 0, 100);
+              st.hai = clamp(st.hai + 8, 0, 100);
+              st.integrity = clamp(st.integrity + 6, 0, 100);
+              st.peacePacts += 1;
+              logConsequence(st, '🤝', 'Tạo cầu nối tái cấu trúc minh bạch giữa Sơn Cư và Hải Triều (+1 Dấu ấn Hòa Giải)!', 'good');
+              return 'Lần đầu tiên hai thế lực nhận ra cạnh tranh hủy diệt chỉ khiến cả hai cùng chìm.';
+            }
+          }
+        ]
+      };
+
+      if (m === 54 && s.blackmail > 0) return {
+        id: 'm54_blackmail_reckoning', tag: '🕵️ Hồ sơ đen bùng nổ', scene: 'son_hall',
+        title: 'Chiếc phong bì không tên đặt trước cửa nhà',
+        body: `Những kèo ngầm đặc quyền bạn từng nhận trước đây đã bị chụp ảnh lưu hồ sơ (${s.blackmail} hồ sơ đen). Một kẻ trung gian đòi 25 tr tiền "im lặng", nếu không sẽ gửi thẳng cho báo chí và đối tác.`,
+        choices: [
+          {
+            label: 'Chủ động công khai khắc phục & trả lại phần lợi bất chính',
+            hint: '-18 tr tiền mặt, xóa sạch Hồ sơ đen, +10 Liêm chính',
+            apply: (st) => {
+              st.cash -= 18_000_000n;
+              st.blackmail = 0;
+              st.integrity = clamp(st.integrity + 10, 0, 100);
+              st.wb = clamp(st.wb + 6, 0, 100);
+              logConsequence(st, '⚖️', 'Dũng cảm cắt đứt Hồ sơ đen bằng minh bạch (-18 tr nhưng mở lại đường sáng)!', 'good');
+              return 'Đau ví nhưng nhẹ lòng. Minh Khuê nhìn bạn khẽ gật đầu: "Sai mà dám sửa mới là bản lĩnh."';
+            }
+          },
+          {
+            label: 'Trả 25 tr bịt miệng để giữ hình ảnh hào nhoáng',
+            hint: '-25 tr tiền mặt, +1 Hồ sơ đen mới, -15 Liêm chính',
+            apply: (st) => {
+              st.cash -= 25_000_000n;
+              st.blackmail += 1;
+              st.integrity = clamp(st.integrity - 15, 0, 100);
+              st.wb = clamp(st.wb - 12, 0, 100);
+              logConsequence(st, '🚨', 'Trả tiền bịt miệng (-25 tr) chỉ khiến Hồ sơ đen phình to thêm và khóa True Ending!', 'bad');
+              return 'Bạn giữ được vỏ bọc hôm nay, nhưng sợi dây thòng lọng vẫn treo lơ lửng phía trên.';
+            }
+          }
+        ]
+      };
+
+      if (m === 66) return {
+        id: 'm66_summit_choice', tag: '⛰️🌊 Cao trào Hồi 5', scene: 'freedom',
+        title: 'Hội nghị Long – Tiên: Định hình tương lai 10 năm tới',
+        body: 'Hai đại gia tộc Sơn Cư và Hải Triều cùng ngồi vào bàn đàm phán dự án hạ tầng xanh quốc gia. Họ cần một nhân vật đủ tài chính độc lập và uy tín để dẫn dắt.',
+        choices: [
+          {
+            label: 'Đề xuất liên minh minh bạch Sơn × Hải — cùng chia sẻ lợi ích dài hạn',
+            hint: '+10 Sơn, +10 Hải, +8 Liêm chính, +1 Dấu ấn Hòa Giải',
+            apply: (st) => {
+              st.son = clamp(st.son + 10, 0, 100);
+              st.hai = clamp(st.hai + 10, 0, 100);
+              st.integrity = clamp(st.integrity + 8, 0, 100);
+              st.peacePacts += 1;
+              logConsequence(st, '🌟', 'Cầm trịch liên minh minh bạch Sơn × Hải (+1 Dấu ấn Hòa Giải)!', 'good');
+              return 'Cả khán phòng đứng dậy vỗ tay. Bạn đã chứng minh không cần bán rẻ nguyên tắc vẫn có thể đứng trên đỉnh cao.';
+            }
+          },
+          {
+            label: 'Nhận ghế Phó Chủ tịch phe mạnh hơn để chốt thưởng lớn',
+            hint: '+30 tr tiền mặt, +15 điểm phe đang dẫn đầu',
+            apply: (st) => {
+              st.cash += 30_000_000n;
+              if (st.son >= st.hai) st.son = clamp(st.son + 15, 0, 100);
+              else st.hai = clamp(st.hai + 15, 0, 100);
+              logConsequence(st, '💼', 'Chốt ghế lãnh đạo phe mạnh hơn (+30 tr thưởng nóng).', 'neutral');
+              return 'Khoản thưởng lớn đưa tài sản bạn tiến sát vạch đích, dù sự chia rẽ hai phe vẫn âm ỉ.';
+            }
+          }
+        ]
+      };
+
+      // --- DYNAMIC RECURRING POOL (TAILORED TO CURRENT STATE & CONSEQUENCES) ---
+      return pickDynamicEvent(s);
+    }
+
+    function pickDynamicEvent(s) {
+      const pool = [];
+
+      // Conditional event: Frugal Exhaustion consequence!
+      if (s.lifestyle === 'frugal' && s.hp < 60) {
+        pool.push({
+          id: 'dyn_frugal_burnout', tag: '⚠️ Hậu quả Khắc khổ', scene: 'lockdown',
+          title: 'Cơ thể đình công vì chuỗi ngày sống quá khắc khổ',
+          body: 'Ăn uống qua loa và cắt sạch thời gian nghỉ ngơi để gom tiền khiến bạn choáng váng ngay giữa giờ làm việc.',
+          choices: [
+            {
+              label: 'Khám bác sĩ & nâng lên Lối sống Kỷ luật chuẩn ngay',
+              hint: s.healthInsured ? '-1,5 tr (có BH), +14 HP, chuyển Kỷ luật chuẩn' : '-5 tr (không BH), +14 HP, chuyển Kỷ luật chuẩn',
+              apply: (st) => {
+                const cost = st.healthInsured ? 1_500_000n : 5_000_000n;
+                st.cash -= cost;
+                st.hp = clamp(st.hp + 14, 0, 100);
+                st.wb = clamp(st.wb + 8, 0, 100);
+                st.lifestyle = 'standard';
+                logConsequence(st, '🩺', `Sống khắc khổ gây suy nhược (-${fmtShort(cost)}). Đã chuyển về Lối sống Kỷ luật chuẩn.`, 'warn');
+                return 'Bạn nhận ra tiết kiệm cực đoan không phải con đường bền vững để tới Tự do.';
+              }
+            },
+            {
+              label: 'Cố chịu đựng uống nước đường làm tiếp',
+              hint: 'Không tốn tiền ngay nhưng -12 HP, -8 Tinh thần',
+              apply: (st) => {
+                st.hp = clamp(st.hp - 12, 0, 100);
+                st.wb = clamp(st.wb - 8, 0, 100);
+                logConsequence(st, '🚨', 'Cố gồng khi cơ thể cảnh báo (-12 HP, -8 Tinh thần).', 'bad');
+                return 'Bạn cố bám bàn làm việc nhưng đầu óc quay cuồng, năng suất tụt dốc.';
+              }
+            }
+          ]
+        });
+      }
+
+      // Conditional event: Superstition consequence if fell for VIP fortune trap!
+      if (s.superstition > 0 && s.month % 5 === 0) {
+        pool.push({
+          id: 'dyn_superstition_upsell', tag: '🔮 Hệ lụy Mê tín', scene: 'cafe',
+          title: 'Tin nhắn từ "Hội Phong Thủy Cao Cấp" mời mua vòng đá đổi vận',
+          body: 'Vì lần trước bạn từng chi tiền giải hạn VIP, thông tin của bạn lọt vào danh sách khách "dễ chốt". Họ chào vật phẩm khai vận 8 tr.',
+          choices: [
+            {
+              label: 'Chặn số ngay — tỉnh ngộ khỏi vòng xoáy mê tín',
+              hint: '+6 Liêm chính, giảm chỉ số Mê tín',
+              apply: (st) => {
+                st.superstition = Math.max(0, st.superstition - 1);
+                st.integrity = clamp(st.integrity + 6, 0, 100);
+                logConsequence(st, '🔮', 'Tỉnh táo chặn lời mời mua vật phẩm "đổi vận" (+6 Liêm chính).', 'good');
+                return 'Bạn mỉm cười tắt máy. Vận mệnh tốt nhất nằm ở bảng cân đối tài sản minh bạch.';
+              }
+            },
+            {
+              label: 'Mua thử 8 tr cho yên tâm',
+              hint: '-8 tr tiền mặt, +1 Mê tín',
+              apply: (st) => {
+                st.cash -= 8_000_000n;
+                st.superstition += 1;
+                logConsequence(st, '🚨', 'Tốn thêm 8 tr cho bẫy tâm lý phong thủy mà dòng tiền không hề tăng!', 'bad');
+                return 'Chiếc vòng trông đẹp mắt, nhưng ví tiền lại mỏng đi thêm một khúc lớn.';
+              }
+            }
+          ]
+        });
+      }
+
+      // Standard rich monthly situations
+      pool.push(
+        {
+          id: 'dyn_skill_upgrade', tag: 'Sự nghiệp', scene: 'hai_tower',
+          title: 'Khóa chuyên sâu quản trị dữ liệu & đàm phán cuối tuần',
+          body: 'Một mentor uy tín mở lớp thực chiến 4 tuần với học phí 3,5 tr. Hoàn thành tốt sẽ giúp bạn đàm phán mức lương cao hơn hẳn.',
+          choices: [
+            {
+              label: 'Đầu tư vào bản thân (-3,5 tr)',
+              hint: '+7% lương gốc vĩnh viễn, +4 Hải',
+              apply: (st) => {
+                st.cash -= 3_500_000n;
+                st.baseSalary = pct(st.baseSalary, 10700);
+                st.hai = clamp(st.hai + 4, 0, 100);
+                logConsequence(st, '💼', 'Nâng cấp năng lực giúp lương gốc tăng +7% vĩnh viễn!', 'good');
+                return 'Khoản đầu tư sinh lời cao nhất ở tuổi trẻ vẫn luôn là năng lực tạo ra dòng tiền.';
+              }
+            },
+            {
+              label: 'Tự học tài liệu miễn phí, giữ 3,5 tr gửi tiết kiệm',
+              hint: '0 ₫, +2% lương gốc, giữ nguyên tiền mặt',
+              apply: (st) => {
+                st.baseSalary = pct(st.baseSalary, 10200);
+                logConsequence(st, '📘', 'Tự học kỷ luật tăng nhẹ +2% lương mà không hao hụt tiền mặt.', 'good');
+                return 'Chậm hơn một chút nhưng bạn vẫn giữ trọn dòng tiền an toàn.';
+              }
+            }
+          ]
+        },
+        {
+          id: 'dyn_credit_trap', tag: 'Cám dỗ tiêu dùng', scene: 'cafe',
+          title: 'Ưu đãi "Trả góp 0% — Mua trước hưởng thụ sau"',
+          body: 'Cửa hàng điện tử quảng cáo mẫu máy tính & điện thoại đời mới giá 22 tr, chỉ cần quẹt thẻ tín dụng trả góp 0% (kèm phí chuyển đổi 5%).',
+          choices: [
+            {
+              label: 'Dùng tiếp máy cũ — chỉ nâng cấp khi có quỹ riêng',
+              hint: '0 ₫ nợ, +4 Liêm chính, +3 tim Minh Khuê',
+              apply: (st) => {
+                st.integrity = clamp(st.integrity + 4, 0, 100);
+                st.chars.khue.aff = clamp(st.chars.khue.aff + 3, 0, 100);
+                logConsequence(st, '📒', 'Tránh bẫy tiêu dùng trả góp, giữ sạch bảng nợ cá nhân.', 'good');
+                return 'Bạn mỉm cười lướt qua quảng cáo. Chiếc máy hiện tại vẫn chạy mượt cho công việc.';
+              }
+            },
+            {
+              label: 'Quẹt thẻ mua ngay cho bằng bạn bằng bè',
+              hint: '+12 tr nợ thẻ tín dụng (33%/năm nếu chậm trả!), +6 Tinh thần',
+              apply: (st) => {
+                st.ccDebt += 12_000_000n;
+                st.wb = clamp(st.wb + 6, 0, 100);
+                st.chars.ngoc.aff = clamp(st.chars.ngoc.aff + 3, 0, 100);
+                logConsequence(st, '💳', 'Quẹt thẻ 12 tr — nếu không trả hết sẽ dính lãi 33%/năm và tụt CIC!', 'warn');
+                return 'Cảm giác đập hộp rất thích, nhưng hóa đơn sao kê tháng sau đang chờ bạn.';
+              }
+            }
+          ]
+        },
+        {
+          id: 'dyn_family_support', tag: 'Gia đình', scene: 'rent_rain',
+          title: 'Cuộc gọi từ quê: Mái nhà bố mẹ bị dột mùa mưa',
+          body: 'Bố mẹ ngại không muốn xin tiền, chỉ kể vu vơ mái tôn bị gió tốc cần sửa khoảng 6 tr.',
+          choices: [
+            {
+              label: 'Gửi ngay 6 tr về sửa mái nhà thật chắc chắn',
+              hint: '-6 tr tiền mặt, +10 Tinh thần, +5 Liêm chính, +5 Sơn',
+              apply: (st) => {
+                st.cash -= 6_000_000n;
+                st.wb = clamp(st.wb + 10, 0, 100);
+                st.integrity = clamp(st.integrity + 5, 0, 100);
+                st.son = clamp(st.son + 5, 0, 100);
+                logConsequence(st, '🏡', 'Lo trọn vẹn cho bố mẹ (-6 tr) — gốc rễ vững vàng (+10 Tinh thần, +5 Sơn).', 'good');
+                return 'Giọng mẹ rưng rưng qua điện thoại. Tự do tài chính có ý nghĩa nhất khi bảo vệ được người thân.';
+              }
+            },
+            {
+              label: 'Gửi trước 2,5 tr và hứa tháng sau thu xếp thêm',
+              hint: '-2,5 tr tiền mặt, +3 Tinh thần',
+              apply: (st) => {
+                st.cash -= 2_500_000n;
+                st.wb = clamp(st.wb + 3, 0, 100);
+                logConsequence(st, '🏡', 'Hỗ trợ gia đình trong khả năng dòng tiền (-2,5 tr).', 'neutral');
+                return 'Bạn cân đối giữa hiếu đạo và quỹ dự phòng để không tự đẩy mình vào nợ.';
+              }
+            }
+          ]
+        },
+        {
+          id: 'dyn_freelance_gig', tag: 'Thu nhập phụ', scene: 'hai_tower',
+          title: 'Dự án tư vấn ngoài giờ từ đối tác Hải Triều',
+          body: 'Gia Huy giới thiệu một dự án phân tích tài chính ngắn hạn thù lao 7,5 tr, nhưng phải làm xuyên hai cuối tuần liên tiếp.',
+          choices: [
+            {
+              label: 'Nhận dự án để tăng tốc tích sản',
+              hint: '+7,5 tr tiền mặt, +4 Hải, -6 Sức khỏe',
+              apply: (st) => {
+                st.cash += 7_500_000n;
+                st.hai = clamp(st.hai + 4, 0, 100);
+                st.hp = clamp(st.hp - 6, 0, 100);
+                logConsequence(st, '🌊', 'Dự án ngoài giờ mang về +7,5 tr tiền mặt (-6 Sức khỏe).', 'good');
+                return 'Bạn hoàn thành đúng hạn và nhận trọn khoản thù lao đáng giá.';
+              }
+            },
+            {
+              label: 'Từ chối khéo để nghỉ ngơi & chăm sóc sức khỏe',
+              hint: '+8 Sức khỏe, +6 Tinh thần, +3 tim Thiên Ân',
+              apply: (st) => {
+                st.hp = clamp(st.hp + 8, 0, 100);
+                st.wb = clamp(st.wb + 6, 0, 100);
+                st.chars.an.aff = clamp(st.chars.an.aff + 3, 0, 100);
+                logConsequence(st, '🩺', 'Biết nói không đúng lúc giúp phục hồi thể lực (+8 HP, +6 Tinh thần).', 'good');
+                return 'Cuối tuần thảnh thơi giúp bạn nạp đầy năng lượng cho chặng đường dài.';
+              }
+            }
+          ]
+        },
+        {
+          id: 'dyn_son_contract', tag: 'Bàn cờ Sơn – Hải', scene: 'son_hall',
+          title: 'Đề nghị "lót tay nhẹ" để trúng gói thầu cung ứng Sơn Cư',
+          body: 'Một quản lý cấp trung của Sơn Cư rỉ tai: "Chỉ cần ký khống hóa đơn chênh lệch, cậu bỏ túi ngay 14 tr tiền hoa hồng, không ai biết đâu."',
+          choices: [
+            {
+              label: 'Từ chối thẳng — báo cáo minh bạch quy trình',
+              hint: '+8 Liêm chính, +4 tim Minh Khuê, -3 Sơn ngắn hạn',
+              apply: (st) => {
+                st.integrity = clamp(st.integrity + 8, 0, 100);
+                st.chars.khue.aff = clamp(st.chars.khue.aff + 4, 0, 100);
+                st.son = clamp(st.son - 3, 0, 100);
+                logConsequence(st, '⚖️', 'Giữ sạch bàn tay trước kèo hóa đơn khống (+8 Liêm chính).', 'good');
+                return 'Gã quản lý hậm hực bỏ đi, nhưng người đứng đầu Sơn Cư âm thầm ghi nhận sự ngay thẳng của bạn.';
+              }
+            },
+            {
+              label: 'Nhận 14 tr — ai cũng làm thế trong giới này',
+              hint: '+14 tr tiền mặt, +6 Sơn, -12 Liêm chính, +1 Hồ sơ đen!',
+              apply: (st) => {
+                st.cash += 14_000_000n;
+                st.son = clamp(st.son + 6, 0, 100);
+                st.integrity = clamp(st.integrity - 12, 0, 100);
+                st.temptation = clamp(st.temptation + 18, 0, 100);
+                st.blackmail += 1;
+                logConsequence(st, '🚨', 'Nhận 14 tr kèo ngầm tạo ra +1 HỒ SƠ ĐEN — mầm họa tống tiền ở Hồi 4–5!', 'bad');
+                return 'Tiền vào tài khoản rất nhanh, nhưng bạn cảm thấy có ánh mắt vừa kịp chụp lại biên nhận.';
+              }
+            }
+          ]
+        }
+      );
+
+      const idx = Math.floor(s.rng() * pool.length);
+      return pool[idx];
+    }
+
+    // =========================================================================
+    // 6. GLOBAL GAME STATE
+    // =========================================================================
+    let setupGender = 'male';
+    let setupDifficulty = 'realistic';
+    let S = null; // Active game state
+
+    function logConsequence(st, icon, text, tone) {
+      st.consequences.unshift({ month: st.month, icon, text, tone: tone || 'neutral' });
+      if (st.consequences.length > 30) st.consequences.pop();
+    }
+
+    function selectGender(g) {
+      setupGender = g;
+      document.getElementById('gender-male').style.borderColor = g === 'male' ? 'var(--primary)' : 'var(--border)';
+      document.getElementById('gender-female').style.borderColor = g === 'female' ? 'var(--primary)' : 'var(--border)';
+      document.getElementById('gender-male').style.backgroundColor = g === 'male' ? 'color-mix(in srgb, var(--primary) 10%, var(--card))' : 'var(--card)';
+      document.getElementById('gender-female').style.backgroundColor = g === 'female' ? 'color-mix(in srgb, var(--primary) 10%, var(--card))' : 'var(--card)';
+    }
+
+    function selectDifficulty(d) {
+      setupDifficulty = d;
+      document.getElementById('diff-realistic').style.borderColor = d === 'realistic' ? 'var(--primary)' : 'var(--border)';
+      document.getElementById('diff-hardcore').style.borderColor = d === 'hardcore' ? 'var(--primary)' : 'var(--border)';
+      document.getElementById('diff-realistic').style.backgroundColor = d === 'realistic' ? 'color-mix(in srgb, var(--primary) 10%, var(--card))' : 'var(--card)';
+      document.getElementById('diff-hardcore').style.backgroundColor = d === 'hardcore' ? 'color-mix(in srgb, var(--primary) 10%, var(--card))' : 'var(--card)';
+    }
+
+    function updateSetupPreview() {
+      const dob = document.getElementById('dob-input').value;
+      const errEl = document.getElementById('dob-error');
+      const startBtn = document.getElementById('start-btn');
+      const h = computeHoroscope(dob);
+      if (!h) {
+        errEl.textContent = 'Vui lòng chọn ngày sinh hợp lệ.';
+        errEl.classList.remove('hidden');
+        startBtn.disabled = true;
+        return;
+      }
+      if (h.age < 18) {
+        errEl.textContent = `Bạn hiện ${h.age} tuổi. Trò chơi tài chính & câu chuyện này chỉ dành cho người từ 18 tuổi trở lên.`;
+        errEl.classList.remove('hidden');
+        document.getElementById('preview-age').textContent = `${h.age} tuổi • Chưa đủ 18+`;
+        document.getElementById('preview-age').style.color = 'var(--error)';
+        startBtn.disabled = true;
+        return;
+      }
+      errEl.classList.add('hidden');
+      startBtn.disabled = false;
+      document.getElementById('preview-age').textContent = `${h.age} tuổi • Đủ 18+`;
+      document.getElementById('preview-age').style.color = 'var(--success)';
+      document.getElementById('preview-zodiac-title').textContent = `${h.zodiac.icon} ${h.zodiac.name} • Mệnh ${h.element}`;
+      document.getElementById('preview-star').textContent = `★ Sao chiếu mệnh: ${h.star.name}`;
+      document.getElementById('preview-desc').textContent = `${h.zodiac.trait}. ${h.star.note}.`;
+    }
+
+    function startGame() {
+      const dob = document.getElementById('dob-input').value;
+      const h = computeHoroscope(dob);
+      if (!h || h.age < 18) return;
+      playTone('unlock');
+
+      S = {
+        month: 1,
+        maxMonths: 72,
+        startAge: h.age,
+        gender: setupGender,
+        difficulty: setupDifficulty,
+        horoscope: h,
+        rng: createRng(h.seed),
+        // Core finances (100% BigInt VND)
+        cash: 4_500_000n,
+        ef: 2_000_000n,
+        baseSalary: 13_500_000n,
+        baseFixedCost: 7_200_000n,
+        assets: { etf: 0n, bond: 0n, gold: 0n, sonRe: 0n, haiTech: 0n },
+        marginDebt: 0n,
+        ccDebt: 0n,
+        cic: 710,
+        // Function 1: Budget & Lifestyle depth
+        budgetPreset: 'balanced',
+        efPct: 15,
+        invPct: 25,
+        lifestyle: 'standard',
+        healthInsured: false,
+        taxOptimized: false,
+        standardStreak: 0,
+        // Function 2: Investing depth
+        tradesThisMonth: 0,
+        overtradePenaltyMonths: 0,
+        // Function 3: Romance & Sơn–Hải depth
+        son: 10,
+        hai: 10,
+        integrity: 60,
+        temptation: 0,
+        blackmail: 0,
+        peacePacts: 0,
+        roundtableCooldown: 0,
+        chars: createInitialCharacters(),
+        committedId: null,
+        jealousyWarned: false,
+        // Function 4: Horoscope & Tử Vi depth
+        annualFortune: computeAnnualFortune(0, h),
+        freeOracleUsed: false,
+        oracleResult: null,
+        vipTrapOffer: false,
+        superstition: 0,
+        deskCooldown: 0,
+        charityCooldown: 0,
+        meritShieldMonths: 0,
+        // Vitals & Narrative
+        hp: 85,
+        wb: 80,
+        traps: { landInvested: 0n },
+        // UI state
+        activeTab: 'budget',
+        layer2Open: { budget: false, invest: false, social: false, fate: false, ledger: false },
+        nudges: { budget: false, invest: false, social: false, fate: false },
+        phase: 'decision', // 'decision' | 'reaction' | 'ended'
+        currentEvent: null,
+        lastReaction: null,
+        history: [],
+        consequences: [],
+      };
+
+      S.currentEvent = getStoryEvent(S);
+      logConsequence(S, '🌅', `Khởi hành từ hai bàn tay trắng (${h.zodiac.name} • Mệnh ${h.element}).`, 'neutral');
+
+      document.getElementById('setup-screen').classList.add('hidden');
+      document.getElementById('ending-screen').classList.add('hidden');
+      document.getElementById('game-screen').classList.remove('hidden');
+
+      renderAll();
+      startCanvasLoop();
+    }
+
+    function confirmRestart() {
+      if (S && S.month > 1 && S.phase !== 'ended') {
+        if (!window.confirm('Quay lại màn hình tạo nhân vật để chơi ván mới?')) return;
+      }
+      document.getElementById('game-screen').classList.add('hidden');
+      document.getElementById('ending-screen').classList.add('hidden');
+      document.getElementById('setup-screen').classList.remove('hidden');
+      S = null;
+    }
+
+    // =========================================================================
+    // 7. FINANCIAL HELPERS & METRICS
+    // =========================================================================
+    function totalInvested(st) {
+      return st.assets.etf + st.assets.bond + st.assets.gold + st.assets.sonRe + st.assets.haiTech;
+    }
+
+    function monthlyLivingCost(st) {
+      const life = LIFESTYLES[st.lifestyle];
+      let cost = st.baseFixedCost + life.deltaCost;
+      if (st.committedId) cost = pct(cost, 8000); // -20% shared home synergy
+      if (st.committedId === 'khue') cost = pct(cost, 9000); // Minh Khuê perk -10%
+      if (st.healthInsured) cost += 400_000n;
+      return maxB(3_500_000n, cost);
+    }
+
+    function monthlyPassiveIncome(st) {
+      // Safe withdrawal / yield estimate: ETF 5.5%, Bond 6.2%, Gold 2%, SonRe 5.8%, HaiTech 4.5%
+      const annual =
+        pct(st.assets.etf, 550) +
+        pct(st.assets.bond, 620) +
+        pct(st.assets.gold, 200) +
+        pct(st.assets.sonRe, 580) +
+        pct(st.assets.haiTech, 450) +
+        pct(st.ef, 420);
+      return divRound(annual, 12n);
+    }
+
+    function fireProgressBps(st) {
+      const cost = monthlyLivingCost(st);
+      if (cost <= 0n) return 0;
+      const pass = monthlyPassiveIncome(st);
+      const bps = Number(divRound(pass * 10000n, cost));
+      return clamp(bps, 0, 15000);
+    }
+
+    function netWorth(st) {
+      return st.cash + st.ef + totalInvested(st) - st.marginDebt - st.ccDebt;
+    }
+
+    function efMonths(st) {
+      const cost = monthlyLivingCost(st);
+      if (cost <= 0n) return 0;
+      return Number(divRound(st.ef * 10n, cost)) / 10;
+    }
+
+    // =========================================================================
+    // 8. DEEP FUNCTION ACTIONS (ALL WITH LOGICAL INTERCONNECTED CONSEQUENCES!)
+    // =========================================================================
+
+    // --- FUNCTION 1: BUDGET, LIFESTYLE & TAX ---
+    function setBudgetPreset(id) {
+      const p = BUDGET_PRESETS[id];
+      if (!p || !S) return;
+      S.budgetPreset = id;
+      S.efPct = p.efPct;
+      S.invPct = p.invPct;
+      S.nudges.budget = false;
+      playTone('click');
+      logConsequence(S, '📒', `Chuyển gói ngân sách ${p.name} (Dự phòng ${p.efPct}% • Đầu tư ${p.invPct}%).`, 'neutral');
+      renderAll();
+    }
+
+    function updateCustomBudget(which, val) {
+      if (!S) return;
+      const v = clamp(parseInt(val, 10) || 0, 0, 50);
+      S.budgetPreset = 'custom';
+      if (which === 'ef') S.efPct = v;
+      else S.invPct = v;
+      if (S.efPct + S.invPct > 60) {
+        if (which === 'ef') S.invPct = 60 - S.efPct;
+        else S.efPct = 60 - S.invPct;
+      }
+      renderToolPanel();
+    }
+
+    function setLifestyle(id) {
+      if (!S || S.lifestyle === id) return;
+      const order = { frugal: 0, standard: 1, comfortable: 2, luxury: 3 };
+      const prev = S.lifestyle;
+      S.lifestyle = id;
+      S.nudges.budget = false;
+      // Lifestyle Ratchet Consequence!
+      if (prev === 'luxury' && order[id] < 3) {
+        S.wb = clamp(S.wb - 12, 0, 100);
+        playTone('warn');
+        logConsequence(S, '⚠️', `HIỆU ỨNG LIFESTYLE RATCHET: Hạ từ Thượng lưu xuống ${LIFESTYLES[id].name} gây sốc hụt hẫng (-12 Tinh thần)!`, 'bad');
+      } else if (prev === 'comfortable' && id === 'frugal') {
+        S.wb = clamp(S.wb - 7, 0, 100);
+        playTone('warn');
+        logConsequence(S, '⚠️', 'Thắt lưng buộc bụng đột ngột từ Thoải mái về Khắc khổ (-7 Tinh thần).', 'warn');
+      } else {
+        playTone('click');
+        logConsequence(S, '📒', `Đổi bậc lối sống sang "${LIFESTYLES[id].name}" (${LIFESTYLES[id].badge}).`, id === 'standard' ? 'good' : 'neutral');
+      }
+      renderAll();
+    }
+
+    function toggleHealthInsurance() {
+      if (!S) return;
+      S.healthInsured = !S.healthInsured;
+      playTone(S.healthInsured ? 'good' : 'warn');
+      logConsequence(S, '🩺', S.healthInsured
+        ? 'Đã bật Bảo hiểm Sức khỏe bổ sung (+400k/thg) — giảm 75% sốc viện phí!'
+        : 'Đã tắt Bảo hiểm bổ sung — tiết kiệm 400k/thg nhưng tự gánh 100% rủi ro y tế!', S.healthInsured ? 'good' : 'warn');
+      renderAll();
+    }
+
+    function activateTaxOptimizer() {
+      if (!S || S.taxOptimized) return;
+      S.taxOptimized = true;
+      S.integrity = clamp(S.integrity + 3, 0, 100);
+      playTone('good');
+      logConsequence(S, '📑', 'Hoàn tất kê khai giảm trừ & quỹ hưu trí hợp pháp: giảm thuế TNCN hàng tháng +3 Liêm chính!', 'good');
+      renderAll();
+    }
+
+    // --- FUNCTION 2: INVESTING, 5 ASSETS, MARGIN 1:2 & OVERTRADING ---
+    function trackTrade(st) {
+      st.tradesThisMonth += 1;
+      if (st.tradesThisMonth === 4) {
+        st.hp = clamp(st.hp - 4, 0, 100);
+        st.wb = clamp(st.wb - 4, 0, 100);
+        st.overtradePenaltyMonths = Math.max(st.overtradePenaltyMonths, 2);
+        playTone('warn');
+        logConsequence(st, '📉', 'OVERTRADING (>3 lệnh/thg): Canh bảng điện gây stress (-4 HP, -4 WB) & giảm 4% hiệu suất lương 2 tháng!', 'bad');
+      }
+    }
+
+    function quickTopUpEf(amount) {
+      if (!S) return;
+      const amt = BigInt(amount);
+      if (S.cash < amt) { playTone('warn'); return; }
+      S.cash -= amt;
+      S.ef += amt;
+      S.nudges.invest = false;
+      playTone('good');
+      logConsequence(S, '🛡️', `Bơm nhanh ${fmtShort(amt)} vào Quỹ Dự phòng (hiện đạt ${efMonths(S).toFixed(1)} tháng).`, 'good');
+      renderAll();
+    }
+
+    function buyAsset(key, amount) {
+      if (!S) return;
+      const amt = BigInt(amount);
+      if (S.cash < amt) { playTone('warn'); return; }
+      const feeBps = key === 'etf' ? 15 : key === 'bond' ? 10 : key === 'gold' ? 120 : key === 'sonRe' ? 150 : 25;
+      const fee = pct(amt, feeBps);
+      S.cash -= amt;
+      S.assets[key] += (amt - fee);
+      S.nudges.invest = false;
+      if (key === 'sonRe' && amt >= 4_000_000n) {
+        S.son = clamp(S.son + 2, 0, 100);
+        logConsequence(S, '🏔️', `Mua Địa ốc Sơn Cư ${fmtShort(amt)} (+2 Sơn, lưu ý thanh khoản bán gấp bị trừ 15%).`, 'neutral');
+      } else if (key === 'haiTech' && amt >= 4_000_000n) {
+        S.hai = clamp(S.hai + 2, 0, 100);
+        logConsequence(S, '🌊', `Mua Cổ phiếu Hải Triều ${fmtShort(amt)} (+2 Hải, biên độ tăng/giảm rất mạnh).`, 'neutral');
+      } else {
+        const names = { etf: 'Quỹ ETF', bond: 'Trái phiếu', gold: 'Vàng vật chất', sonRe: 'Địa ốc Sơn Cư', haiTech: 'CP Hải Triều' };
+        logConsequence(S, '📈', `Mua ${names[key]} ${fmtShort(amt)} (phí/chênh lệch ${fmtShort(fee)}).`, 'good');
+      }
+      playTone('click');
+      trackTrade(S);
+      renderAll();
+    }
+
+    function sellAsset(key, amount) {
+      if (!S || S.assets[key] <= 0n) return;
+      const amt = minB(S.assets[key], BigInt(amount));
+      let spreadBps = key === 'gold' ? 360 : key === 'sonRe' ? 1500 : 15;
+      if (key === 'sonRe' && S.committedId === 'ngoc') spreadBps = 200; // Bảo Ngọc perk saves fire-sale loss!
+      const haircut = pct(amt, spreadBps);
+      S.assets[key] -= amt;
+      S.cash += (amt - haircut);
+      playTone(spreadBps >= 360 ? 'warn' : 'click');
+      if (key === 'sonRe' && spreadBps === 1500) {
+        logConsequence(S, '⚠️', `Bán gấp Địa ốc Sơn Cư chịu chiết khấu thanh khoản -15% (mất ${fmtShort(haircut)})!`, 'warn');
+      } else if (key === 'gold') {
+        logConsequence(S, '🪙', `Bán Vàng ${fmtShort(amt)} — chịu chênh lệch mua/bán 3,6% (-${fmtShort(haircut)}).`, 'neutral');
+      } else {
+        logConsequence(S, '💵', `Chốt bán ${fmtShort(amt)} thu về tiền mặt ${fmtShort(amt - haircut)}.`, 'neutral');
+      }
+      trackTrade(S);
+      renderAll();
+    }
+
+    function borrowMargin(amount) {
+      if (!S) return;
+      const maxLoan = totalInvested(S); // Up to 1:2 leverage (debt <= equity)
+      const room = maxB(0n, maxLoan - S.marginDebt);
+      const amt = minB(BigInt(amount), room);
+      if (amt <= 0n) { playTone('warn'); return; }
+      S.marginDebt += amt;
+      S.assets.haiTech += amt;
+      playTone('warn');
+      logConsequence(S, '⚡', `Bật đòn bẩy Margin +${fmtShort(amt)} (lãi 13%/năm) vào CP Hải Triều — cẩn thận MARGIN CALL khi thị trường đảo chiều!`, 'warn');
+      renderAll();
+    }
+
+    function repayMargin(amount) {
+      if (!S || S.marginDebt <= 0n) return;
+      const amt = minB(minB(S.cash, S.marginDebt), BigInt(amount));
+      if (amt <= 0n) { playTone('warn'); return; }
+      S.cash -= amt;
+      S.marginDebt -= amt;
+      playTone('good');
+      logConsequence(S, '🛡️', `Trả bớt nợ Margin ${fmtShort(amt)} — giảm áp lực giải chấp!`, 'good');
+      renderAll();
+    }
+
+    function rebalancePortfolio() {
+      if (!S) return;
+      const hot = S.assets.haiTech + S.assets.sonRe;
+      if (hot < 4_000_000n) { playTone('warn'); return; }
+      const moveHai = pct(S.assets.haiTech, 2500);
+      const moveSon = pct(S.assets.sonRe, 2000);
+      S.assets.haiTech -= moveHai;
+      S.assets.sonRe -= moveSon;
+      const totalMove = moveHai + moveSon;
+      const toBond = divRound(totalMove, 2n);
+      S.assets.bond += toBond;
+      S.ef += (totalMove - toBond);
+      S.integrity = clamp(S.integrity + 2, 0, 100);
+      playTone('good');
+      logConsequence(S, '⚖️', `Tái cân bằng danh mục: chuyển ${fmtShort(totalMove)} tài sản nóng sang Trái phiếu & Dự phòng (+2 Liêm chính).`, 'good');
+      renderAll();
+    }
+
+    function payCreditCard() {
+      if (!S || S.ccDebt <= 0n) return;
+      const pay = minB(S.cash, S.ccDebt);
+      if (pay <= 0n) { playTone('warn'); return; }
+      S.cash -= pay;
+      S.ccDebt -= pay;
+      if (S.ccDebt === 0n) S.cic = clamp(S.cic + 15, 300, 850);
+      playTone('good');
+      logConsequence(S, '💳', `Thanh toán nợ thẻ tín dụng ${fmtShort(pay)} (tránh lãi phạt 33%/năm).`, 'good');
+      renderAll();
+    }
+
+    // --- FUNCTION 3: ROMANCE, JEALOUSY, COMMITMENT & SƠN–HẢI OPS ---
+    function checkJealousyScandal(st) {
+      if (st.committedId) return;
+      const closeOnes = Object.values(st.chars).filter(c => !c.broken && c.aff >= 45);
+      if (closeOnes.length >= 2) {
+        if (!st.jealousyWarned) {
+          st.jealousyWarned = true;
+          playTone('warn');
+          logConsequence(st, '💔', `CẢNH BÁO GHEN TUÔNG: Tin đồn bạn hẹn hò song song ${closeOnes.map(c => c.name).join(' & ')} đang lan truyền!`, 'warn');
+        } else {
+          // SCANDAL EXPLODES!
+          closeOnes[0].aff = clamp(closeOnes[0].aff - 25, 0, 100);
+          closeOnes[1].aff = clamp(closeOnes[1].aff - 28, 0, 100);
+          closeOnes[1].broken = true;
+          st.integrity = clamp(st.integrity - 15, 0, 100);
+          st.wb = clamp(st.wb - 15, 0, 100);
+          st.jealousyWarned = false;
+          playTone('warn');
+          logConsequence(st, '💥', `VỠ LỞ "BẮT CÁ HAI TAY": ${closeOnes[1].name} chấm dứt liên lạc, ${closeOnes[0].name} mất niềm tin (-25 tim, -15 Liêm chính, -15 WB)!`, 'bad');
+        }
+      }
+    }
+
+    function dateCharacter(id) {
+      if (!S) return;
+      const c = S.chars[id];
+      if (!c || c.broken) return;
+      if (S.cash < c.dateCost) { playTone('warn'); return; }
+      S.cash -= c.dateCost;
+      c.aff = clamp(c.aff + 8, 0, 100);
+      S.wb = clamp(S.wb + 4, 0, 100);
+      S.nudges.social = false;
+      playTone('good');
+      logConsequence(S, '💞', `Hẹn hò cùng ${c.name} (-${fmtShort(c.dateCost)}): +8 thiện cảm, +4 Tinh thần.`, 'good');
+      checkJealousyScandal(S);
+      renderAll();
+    }
+
+    function openBooksWithCharacter(id) {
+      if (!S) return;
+      const c = S.chars[id];
+      if (!c || c.broken) return;
+      S.nudges.social = false;
+      // If player has blackmail or high temptation, Minh Khuê or Thiên Ân catches the lie!
+      if ((id === 'khue' || id === 'an') && (S.blackmail > 0 || S.temptation > 40)) {
+        c.aff = clamp(c.aff - 12, 0, 100);
+        S.wb = clamp(S.wb - 6, 0, 100);
+        playTone('warn');
+        logConsequence(S, '🔍', `${c.name} phát hiện khoản tiền mập mờ / Hồ sơ đen khi mở sổ minh bạch (-12 tim)!`, 'bad');
+      } else {
+        c.aff = clamp(c.aff + 9, 0, 100);
+        S.integrity = clamp(S.integrity + 3, 0, 100);
+        playTone('good');
+        logConsequence(S, '📖', `Tâm sự & mở sổ tài chính minh bạch (0 ₫) cùng ${c.name}: +9 tim, +3 Liêm chính!`, 'good');
+        checkJealousyScandal(S);
+      }
+      renderAll();
+    }
+
+    function askCharacterFavor(id) {
+      if (!S) return;
+      const c = S.chars[id];
+      if (!c || c.broken || c.aff < 45 || c.perkCooldown > 0) return;
+      c.perkCooldown = 3;
+      playTone('good');
+      if (id === 'khue') {
+        S.integrity = clamp(S.integrity + 5, 0, 100);
+        S.temptation = clamp(S.temptation - 10, 0, 100);
+        logConsequence(S, '📰', 'Minh Khuê chia sẻ tin điều tra nội bộ: +5 Liêm chính, giảm -10 Cám dỗ!', 'good');
+      } else if (id === 'ngoc') {
+        S.son = clamp(S.son + 6, 0, 100);
+        S.cash += 3_000_000n;
+        logConsequence(S, '🏔️', 'Bảo Ngọc kết nối deal sạch Sơn Cư: +6 Sơn, +3 tr hoa hồng minh bạch!', 'good');
+      } else if (id === 'huy') {
+        S.hai = clamp(S.hai + 6, 0, 100);
+        S.baseSalary = pct(S.baseSalary, 10400);
+        logConsequence(S, '🌊', 'Gia Huy giới thiệu cơ hội thăng tiến Hải Triều: +6 Hải, +4% lương gốc!', 'good');
+      } else if (id === 'an') {
+        S.hp = clamp(S.hp + 15, 0, 100);
+        S.wb = clamp(S.wb + 8, 0, 100);
+        logConsequence(S, '🩺', 'Thiên Ân khám & lên thực đơn phục hồi miễn phí: +15 Sức khỏe, +8 Tinh thần!', 'good');
+      }
+      renderAll();
+    }
+
+    function commitCharacter(id) {
+      if (!S || S.committedId) return;
+      const c = S.chars[id];
+      if (!c || c.broken || c.aff < 70 || S.cash < 5_000_000n) { playTone('warn'); return; }
+      S.cash -= 5_000_000n;
+      S.committedId = id;
+      S.jealousyWarned = false;
+      S.wb = clamp(S.wb + 15, 0, 100);
+      playTone('unlock');
+      logConsequence(S, '💍', `LỜI HẸN ƯỚC CÙNG ${c.name.toUpperCase()}: Giảm 20% chi phí cố định hàng tháng & kích hoạt đặc quyền "${c.perkName}"!`, 'good');
+      renderAll();
+    }
+
+    function runShadyFactionDeal(side) {
+      if (!S) return;
+      S.cash += 15_000_000n;
+      if (side === 'son') S.son = clamp(S.son + 12, 0, 100);
+      else S.hai = clamp(S.hai + 12, 0, 100);
+      S.integrity = clamp(S.integrity - 10, 0, 100);
+      S.temptation = clamp(S.temptation + 15, 0, 100);
+      S.blackmail += 1;
+      playTone('warn');
+      logConsequence(S, '🕶️', `Kèo ngầm VIP phe ${side === 'son' ? 'Sơn Cư' : 'Hải Triều'}: +15 tr & +12 điểm phe, nhưng dính +1 HỒ SƠ ĐEN & -10 Liêm chính!`, 'bad');
+      renderAll();
+    }
+
+    function runTransparentRoundtable() {
+      if (!S || S.roundtableCooldown > 0) return;
+      if (S.son < 35 || S.hai < 35 || S.integrity < 65 || S.cash < 3_000_000n) { playTone('warn'); return; }
+      S.cash -= 3_000_000n;
+      S.son = clamp(S.son + 6, 0, 100);
+      S.hai = clamp(S.hai + 6, 0, 100);
+      S.integrity = clamp(S.integrity + 4, 0, 100);
+      S.peacePacts += 1;
+      S.roundtableCooldown = 4;
+      playTone('unlock');
+      logConsequence(S, '🕊️', `Tổ chức Bàn Tròn Minh Bạch Sơn × Hải (-3 tr): +6 Sơn, +6 Hải, đạt ${S.peacePacts}/3 Dấu ấn Hòa Giải!`, 'good');
+      renderAll();
+    }
+
+    // --- FUNCTION 4: HOROSCOPE, TỬ VI 4 CUNG & SPIRITUALITY ---
+    function consultOldScholar() {
+      if (!S) return;
+      const cost = S.freeOracleUsed ? 500_000n : 0n;
+      if (S.cash < cost) { playTone('warn'); return; }
+      S.cash -= cost;
+      S.freeOracleUsed = true;
+      S.nudges.fate = false;
+      const accurate = S.rng() < 0.62;
+      const nextPhase = getMacroPhase(S.month + 4);
+      if (accurate) {
+        S.oracleResult = {
+          source: 'Ông đồ phố cổ',
+          verse: `"Gió đổi chiều sang ${nextPhase.act} — giữ vững cung ${S.annualFortune.luck.id === 'adversity' ? 'Tật Ách & Tài Bạch' : 'Quan Lộc'}, đừng ham lãi ảo."`,
+          reliable: true
+        };
+      } else {
+        S.oracleResult = {
+          source: 'Ông đồ phố cổ',
+          verse: '"Mây mù che đỉnh núi, sóng lặng ẩn dòng ngầm — số trời khó đoán, cứ lấy sổ sách làm chuẩn."',
+          reliable: false
+        };
+      }
+      playTone('click');
+      logConsequence(S, '📜', `Gieo quẻ Ông đồ (${cost === 0n ? 'Miễn phí' : '500k'}): nhận lời khuyên để tự kiểm chứng bằng số liệu.`, 'neutral');
+      renderAll();
+    }
+
+    function consultVipMaster() {
+      if (!S || S.cash < 6_000_000n) { playTone('warn'); return; }
+      S.cash -= 6_000_000n;
+      S.son = clamp(S.son + 4, 0, 100);
+      S.nudges.fate = false;
+      const triggerTrap = S.rng() < 0.45 || S.superstition > 0;
+      if (triggerTrap) {
+        S.vipTrapOffer = true;
+        playTone('warn');
+        S.oracleResult = {
+          source: 'Thầy Phong Thủy VIP',
+          verse: '"Nguy to! Cung Tài Bạch của bạn phạm Đại Sát — phải làm lễ Giải Hạn VIP 25 triệu ngay kẻo tán gia bại sản!"',
+          reliable: false
+        };
+        logConsequence(S, '🔮', 'Thầy Phong Thủy VIP (+4 Sơn) dọa "Đại Sát" gạ gói cúng giải hạn 25 tr!', 'warn');
+      } else {
+        S.wb = clamp(S.wb + 4, 0, 100);
+        playTone('click');
+        S.oracleResult = {
+          source: 'Thầy Phong Thủy VIP',
+          verse: '"Thế đất năm nay ưa tĩnh hơn động. Giữ uy tín Sơn Cư và tránh đòn bẩy quá đà."',
+          reliable: true
+        };
+        logConsequence(S, '🔮', 'Mời Thầy Phong Thủy VIP (-6 tr): +4 Sơn, +4 Tinh thần.', 'neutral');
+      }
+      renderAll();
+    }
+
+    function resolveVipTrap(pay) {
+      if (!S || !S.vipTrapOffer) return;
+      S.vipTrapOffer = false;
+      if (pay) {
+        const amt = minB(maxB(S.cash, 0n), 25_000_000n);
+        S.cash -= amt;
+        S.superstition += 1;
+        playTone('warn');
+        logConsequence(S, '🚨', `MẮC BẪY GIẢI HẠN VIP: Mất ${fmtShort(amt)}, tăng Mê tín (+1) — chu kỳ kinh tế KHÔNG hề đổi!`, 'bad');
+      } else {
+        S.integrity = clamp(S.integrity + 4, 0, 100);
+        playTone('good');
+        logConsequence(S, '⚖️', 'Từ chối lễ Giải Hạn VIP 25 tr — bảo vệ 25 tr tiền mặt & +4 Liêm chính!', 'good');
+      }
+      renderAll();
+    }
+
+    function tidyWorkspace() {
+      if (!S || S.deskCooldown > 0 || S.cash < 1_500_000n) { playTone('warn'); return; }
+      S.cash -= 1_500_000n;
+      S.wb = clamp(S.wb + 6, 0, 100);
+      S.hp = clamp(S.hp + 2, 0, 100);
+      S.deskCooldown = 6;
+      playTone('good');
+      logConsequence(S, '🪴', 'Bày trí góc làm việc gọn gàng (-1,5 tr): hiệu ứng tâm lý tích cực +6 Tinh thần, +2 Sức khỏe.', 'good');
+      renderAll();
+    }
+
+    function doCharityMerit() {
+      if (!S || S.charityCooldown > 0 || S.cash < 3_000_000n) { playTone('warn'); return; }
+      S.cash -= 3_000_000n;
+      S.integrity = clamp(S.integrity + 8, 0, 100);
+      S.wb = clamp(S.wb + 8, 0, 100);
+      S.chars.khue.aff = clamp(S.chars.khue.aff + 6, 0, 100);
+      S.chars.an.aff = clamp(S.chars.an.aff + 6, 0, 100);
+      S.meritShieldMonths = 12;
+      S.charityCooldown = 3;
+      playTone('good');
+      logConsequence(S, '💛', 'Thiện nguyện minh bạch (-3 tr): +8 Liêm chính, +8 WB, +6 Khuê & Ân, giảm 50% thiệt hại năm Hạn Thái Tuế!', 'good');
+      renderAll();
+    }
+
+    // =========================================================================
+    // 9. MONTHLY TICK PIPELINE (1-TAP CHOICE → FULL CONSEQUENCES → REACTION)
+    // =========================================================================
+    function chooseOption(idx) {
+      if (!S || S.phase !== 'decision') return;
+      const ev = S.currentEvent;
+      if (!ev || !ev.choices[idx]) return;
+
+      const choice = ev.choices[idx];
+      const beforeCash = S.cash;
+      const beforeNw = netWorth(S);
+
+      // 1. Apply Story Choice
+      const narrativeReply = choice.apply(S);
+
+      // 2. Run Monthly Economic & Consequence Tick
+      const tickNotes = runMonthlyTick(S);
+
+      const deltaCash = S.cash - beforeCash;
+      const deltaNw = netWorth(S) - beforeNw;
+
+      S.lastReaction = {
+        title: choice.label,
+        narrative: narrativeReply,
+        deltaCash,
+        deltaNw,
+        tickNotes,
+        monthDone: S.month
+      };
+      S.phase = 'reaction';
+      playTone(deltaNw >= 0n ? 'good' : 'click');
+      renderAll();
+    }
+
+    function runMonthlyTick(st) {
+      const notes = [];
+      const macro = getMacroPhase(st.month);
+
+      // Salary calculation with macro, difficulty, lifestyle, overtrading & partner perks
+      let salMul = macro.salaryMulBps;
+      if (macro.id === 'lockdown' && st.difficulty === 'hardcore') salMul = 5500; // -45% Hardcore!
+      if (st.overtradePenaltyMonths > 0) { salMul -= 400; st.overtradePenaltyMonths--; }
+      if (st.committedId === 'huy') salMul += 800; // Gia Huy perk +8%
+      const gross = pct(st.baseSalary, salMul);
+      const taxRes = calcVn2026NetSalary(gross, st.taxOptimized);
+
+      // Living expenses
+      const living = monthlyLivingCost(st);
+      const netFlow = taxRes.net - living;
+      st.cash += netFlow;
+
+      // Auto-allocation when surplus exists (from Month 2 onward)
+      if (st.month >= 2 && netFlow > 0n) {
+        const toEf = divRound(netFlow * BigInt(st.efPct), 100n);
+        const toInv = divRound(netFlow * BigInt(st.invPct), 100n);
+        const actualEf = minB(maxB(st.cash, 0n), toEf);
+        st.cash -= actualEf; st.ef += actualEf;
+        const actualInv = minB(maxB(st.cash, 0n), toInv);
+        st.cash -= actualInv; st.assets.etf += actualInv;
+      }
+
+      // Lifestyle recurring consequences
+      const life = LIFESTYLES[st.lifestyle];
+      st.hp = clamp(st.hp + life.hpDelta + (st.healthInsured ? 1 : 0), 0, 100);
+      st.wb = clamp(st.wb + life.wbDelta, 0, 100);
+      if (life.sonDelta > 0) st.son = clamp(st.son + life.sonDelta, 0, 100);
+      if (life.haiDelta > 0) st.hai = clamp(st.hai + life.haiDelta, 0, 100);
+      if (st.lifestyle === 'frugal') {
+        st.chars.ngoc.aff = clamp(st.chars.ngoc.aff - 4, 0, 100);
+        st.standardStreak = 0;
+      } else if (st.lifestyle === 'luxury') {
+        st.chars.ngoc.aff = clamp(st.chars.ngoc.aff + 4, 0, 100);
+        st.standardStreak = 0;
+      } else if (st.lifestyle === 'comfortable') {
+        if (st.month % 6 === 0) {
+          st.baseSalary = pct(st.baseSalary, 10300);
+          notes.push('✨ Phong độ cao từ lối sống Thoải mái giúp tăng +3% lương gốc.');
+        }
+        st.standardStreak = 0;
+      } else {
+        st.standardStreak += 1;
+        if (st.standardStreak % 3 === 0) {
+          st.integrity = clamp(st.integrity + 2, 0, 100);
+          st.chars.khue.aff = clamp(st.chars.khue.aff + 2, 0, 100);
+          st.chars.an.aff = clamp(st.chars.an.aff + 2, 0, 100);
+          notes.push('🧘 Tâm Tĩnh Trí Sáng (3 tháng Kỷ luật chuẩn): +2 Liêm chính, +2 tim Khuê & Ân.');
+        }
+      }
+
+      // Partner commitment ongoing perks
+      if (st.committedId === 'ngoc') st.son = clamp(st.son + 3, 0, 100);
+      if (st.committedId === 'huy') st.hai = clamp(st.hai + 3, 0, 100);
+      if (st.committedId === 'an' && st.month % 3 === 0) st.hp = clamp(st.hp + 10, 0, 100);
+
+      // Emergency Fund interest (4.2%/yr = 35 bps/mo)
+      const efInt = pct(st.ef, 35);
+      st.ef += efInt;
+
+      // Asset market returns (Macro + slight deterministic jitter + subtle luck tint)
+      const jitter = Math.round((st.rng() - 0.5) * 80);
+      const luckTint = st.annualFortune.luck.id === 'prosper' ? 18 : st.annualFortune.luck.id === 'adversity' ? -18 : 0;
+      st.assets.etf = maxB(0n, st.assets.etf + pct(st.assets.etf, macro.etfBps + jitter + luckTint));
+      st.assets.bond = maxB(0n, st.assets.bond + pct(st.assets.bond, macro.bondBps));
+      st.assets.gold = maxB(0n, st.assets.gold + pct(st.assets.gold, macro.goldBps + Math.round(jitter / 2)));
+      // Sơn Cư real estate + 3.8%/yr rental cashflow!
+      const rentIncome = pct(st.assets.sonRe, 32);
+      st.cash += rentIncome;
+      st.assets.sonRe = maxB(0n, st.assets.sonRe + pct(st.assets.sonRe, macro.sonReBps + Math.round(jitter / 2)));
+      st.assets.haiTech = maxB(0n, st.assets.haiTech + pct(st.assets.haiTech, macro.haiTechBps + jitter * 2 + luckTint));
+
+      // Margin 1:2 Interest (13%/yr ≈ 108 bps/mo) + MARGIN CALL check!
+      if (st.marginDebt > 0n) {
+        const mInt = pct(st.marginDebt, 108);
+        st.cash -= mInt;
+        const portVal = totalInvested(st);
+        // Trigger Margin Call if debt exceeds 72% of total portfolio
+        if (portVal === 0n || st.marginDebt * 100n > portVal * 72n) {
+          const sellNeed = minB(portVal, st.marginDebt);
+          // Liquidate HaiTech -> ETF -> Bond -> Gold -> SonRe
+          let rem = sellNeed;
+          for (const k of ['haiTech', 'etf', 'bond', 'gold', 'sonRe']) {
+            if (rem <= 0n) break;
+            const take = minB(st.assets[k], rem);
+            st.assets[k] -= take;
+            rem -= take;
+          }
+          st.marginDebt = maxB(0n, st.marginDebt - (sellNeed - rem));
+          st.wb = clamp(st.wb - 15, 0, 100);
+          st.cic = clamp(st.cic - 40, 300, 850);
+          const msg = `🚨 MARGIN CALL CƯỠNG BỨC: Danh mục sụt sâu — hệ thống bán tháo ${fmtShort(sellNeed)} trả nợ Margin (-15 WB, -40 CIC)!`;
+          notes.push(msg);
+          logConsequence(st, '🚨', msg, 'bad');
+        }
+      }
+
+      // Credit Card Interest (33%/yr = 275 bps/mo)
+      if (st.ccDebt > 0n) {
+        const ccInt = pct(st.ccDebt, 275);
+        st.ccDebt += ccInt;
+        st.cic = clamp(st.cic - 8, 300, 850);
+        notes.push(`💳 Lãi thẻ tín dụng 33%/năm cộng thêm ${fmtShort(ccInt)} vào dư nợ.`);
+      }
+
+      // Liquidity Deficit Waterfall (Checking < 0 -> Draw EF -> Charge CC)
+      if (st.cash < 0n) {
+        const deficit = -st.cash;
+        const fromEf = minB(st.ef, deficit);
+        st.ef -= fromEf;
+        st.cash += fromEf;
+        if (st.cash < 0n) {
+          const ccDraw = -st.cash;
+          st.ccDebt += ccDraw;
+          st.cash = 0n;
+          st.cic = clamp(st.cic - 15, 300, 850);
+          const msg = `⚠️ Hụt tiền mặt & cạn Dự phòng: tự động quẹt thẻ tín dụng ${fmtShort(ccDraw)} (33%/năm)!`;
+          notes.push(msg);
+          logConsequence(st, '💳', msg, 'bad');
+        } else if (fromEf > 0n) {
+          notes.push(`🛡️ Rút ${fmtShort(fromEf)} từ Quỹ Dự phòng bù thiếu hụt tháng này (không phải vay nóng).`);
+        }
+      }
+
+      // Record monthly snapshot for Ledger & What-If
+      st.history.push({
+        month: st.month,
+        netSalary: taxRes.net,
+        pit: taxRes.pit,
+        living,
+        netWorth: netWorth(st),
+        firePct: fireProgressBps(st) / 100
+      });
+
+      // Reset monthly counters & tick cooldowns
+      st.tradesThisMonth = 0;
+      if (st.roundtableCooldown > 0) st.roundtableCooldown--;
+      if (st.deskCooldown > 0) st.deskCooldown--;
+      if (st.charityCooldown > 0) st.charityCooldown--;
+      if (st.meritShieldMonths > 0) st.meritShieldMonths--;
+      for (const c of Object.values(st.chars)) {
+        if (c.perkCooldown > 0) c.perkCooldown--;
+      }
+
+      return notes;
+    }
+
+    function advanceNextMonth() {
+      if (!S || S.phase !== 'reaction') return;
+      if (S.month >= S.maxMonths) {
+        showGrandEnding();
+        return;
+      }
+      S.month += 1;
+
+      // New year annual fortune update
+      if ((S.month - 1) % 12 === 0) {
+        const yr = Math.floor((S.month - 1) / 12);
+        S.annualFortune = computeAnnualFortune(yr, S.horoscope);
+        logConsequence(S, '📅', `Bước sang Năm ${yr + 1} (${S.startAge + yr} tuổi) — Vận niên: ${S.annualFortune.luck.label}.`, 'neutral');
+      }
+
+      // Natural Progressive Unlock Nudges (Months 2, 3, 4, 5)
+      if (S.month === 2) { S.nudges.budget = true; S.activeTab = 'budget'; playTone('unlock'); }
+      else if (S.month === 3) { S.nudges.invest = true; S.activeTab = 'invest'; playTone('unlock'); }
+      else if (S.month === 4) { S.nudges.social = true; S.activeTab = 'social'; playTone('unlock'); }
+      else if (S.month === 5) { S.nudges.fate = true; S.activeTab = 'fate'; playTone('unlock'); }
+      else { playTone('click'); }
+
+      S.currentEvent = getStoryEvent(S);
+      S.phase = 'decision';
+      renderAll();
+    }
+
+    // =========================================================================
+    // 10. GRAND ENDING EVALUATION (6 ENDINGS + CAUSAL SUMMARY)
+    // =========================================================================
+    function showGrandEnding() {
+      S.phase = 'ended';
+      const firePct = fireProgressBps(S) / 100;
+      const nw = netWorth(S);
+      let ending;
+      if (firePct >= 95 && S.son >= 50 && S.hai >= 50 && S.integrity >= 70 && S.blackmail === 0 && S.peacePacts >= 2) {
+        ending = {
+          badge: '🌟 TRUE SECRET ENDING',
+          title: 'Long – Tiên Hợp Nhất: Kỷ Nguyên Vươn Mình',
+          tone: 'success',
+          story: 'Từ hai bàn tay trắng, bạn không chỉ đạt Tự do Tài chính bền vững mà còn giữ trọn bàn tay sạch để hợp nhất sức mạnh đất đai Sơn Cư và công nghệ Hải Triều, đưa đất nước bước vào chu kỳ thịnh vượng mới.'
+        };
+      } else if (S.blackmail >= 2 || (nw >= 600_000_000n && (S.wb < 38 || S.hp < 38))) {
+        ending = {
+          badge: '🥀 KẾT CỤC CẢNH TỈNH',
+          title: S.blackmail >= 2 ? 'Vết Nhơ Quyền Lực' : 'Kẻ Giàu Cô Độc',
+          tone: 'error',
+          story: S.blackmail >= 2
+            ? 'Tài khoản dày thêm nhưng những Hồ sơ đen và kèo ngầm khiến bạn mãi sống trong thấp thỏm. Tự do thực sự không thể xây bằng sự thỏa hiệp nguyên tắc.'
+            : 'Bạn tích lũy được khoản tài sản lớn, nhưng lối sống khắc khổ kéo dài hoặc những đổ vỡ tình cảm khiến niềm vui sống cạn kiệt. Tiền là công cụ, không phải mục đích cuối cùng.'
+        };
+      } else if (firePct >= 75 && S.son >= S.hai + 15) {
+        ending = {
+          badge: '🏔️ KẾT CỤC SƠN CƯ',
+          title: 'Đại Trụ Sơn Cư Hội',
+          tone: 'primary',
+          story: 'Bạn trở thành trụ cột của mạng lưới Sơn Cư — nắm giữ dòng tiền cho thuê vững chắc và uy tín bền chặt với giới địa ốc, sản xuất.'
+        };
+      } else if (firePct >= 75 && S.hai >= S.son + 15) {
+        ending = {
+          badge: '🌊 KẾT CỤC HẢI TRIỀU',
+          title: 'Thuyền Trưởng Hải Triều Minh',
+          tone: 'primary',
+          story: 'Tư duy toàn cầu và kỷ luật vượt qua bão đóng băng tín dụng giúp bạn vươn lên dẫn dắt hệ sinh thái công nghệ & vốn Hải Triều.'
+        };
+      } else if (firePct >= 95 && S.blackmail === 0) {
+        ending = {
+          badge: '🕊️ TỰ DO THANH THẢN',
+          title: 'Tự Do Tài Chính Sạch Nợ (Clean FIRE)',
+          tone: 'success',
+          story: 'Thu nhập thụ động đã vượt chi phí sống hàng tháng. Bạn tự do lựa chọn công việc mình yêu thích mà không bao giờ phải bán mình vì tiền.'
+        };
+      } else {
+        ending = {
+          badge: '🧭 HÀNH TRÌNH TRƯỞNG THÀNH',
+          title: 'Người Vững Vàng Sau 6 Năm Sóng Gió',
+          tone: 'warning',
+          story: 'Chặng đường 72 tháng khép lại với nhiều bài học đắt giá về chu kỳ kinh tế, bảo hiểm, đòn bẩy và quan hệ. Chơi lại một ván mới để thử chinh phục True Secret Ending!'
+        };
+      }
+
+      const partner = S.committedId ? S.chars[S.committedId].name : 'Độc thân tự do';
+      const topCauses = S.consequences.slice(0, 6).map(c =>
+        `<li class="text-xs flex items-start gap-2"><span class="shrink-0">${c.icon}</span><span><strong>Thg ${c.month}:</strong> ${c.text}</span></li>`
+      ).join('');
+
+      document.getElementById('game-screen').classList.add('hidden');
+      const endEl = document.getElementById('ending-screen');
+      endEl.classList.remove('hidden');
+      document.getElementById('ending-content').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold"
+                style="background-color: color-mix(in srgb, var(--${ending.tone}) 16%, var(--card)); color: var(--${ending.tone});">
+            ${ending.badge}
+          </span>
+          <span class="text-xs text-[var(--muted-foreground)]">Hoàn thành 72 tháng • ${S.startAge + 6} tuổi</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">${ending.title}</h2>
+        <p class="text-sm leading-relaxed text-[var(--muted-foreground)]">${ending.story}</p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="soft-box p-3"><div class="text-xs text-[var(--muted-foreground)]">Tài sản ròng</div><div class="text-base font-extrabold mt-0.5">${fmtShort(nw)}</div></div>
+          <div class="soft-box p-3"><div class="text-xs text-[var(--muted-foreground)]">Mức Tự do FIRE</div><div class="text-base font-extrabold mt-0.5" style="color: var(--primary);">${firePct.toFixed(1)}%</div></div>
+          <div class="soft-box p-3"><div class="text-xs text-[var(--muted-foreground)]">Sơn / Hải / Liêm</div><div class="text-base font-extrabold mt-0.5">${S.son} / ${S.hai} / ${S.integrity}</div></div>
+          <div class="soft-box p-3"><div class="text-xs text-[var(--muted-foreground)]">Bạn đời đồng hành</div><div class="text-sm font-extrabold mt-1">${partner}</div></div>
+        </div>
+
+        <div class="soft-box p-4 space-y-2">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">📜 Dấu ấn Nhân → Quả nổi bật của ván chơi</div>
+          <ul class="space-y-1.5">${topCauses}</ul>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="button" onclick="confirmRestart()" class="btn-primary px-6 py-3 rounded-xl font-bold text-sm cursor-pointer">
+            ↺ Chơi lại để khám phá nhánh hậu quả khác
+          </button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 11. RENDERING (LAYER 1 + PROGRESSIVE TABS + LAYER 2 DEPTH + FEED)
+    // =========================================================================
+    function renderAll() {
+      if (!S) return;
+      renderTopBar();
+      renderCompass();
+      renderStoryOrReaction();
+      renderRightInspector();
+      renderConsequenceFeed();
+      drawSceneFrame(performance.now());
+    }
+
+    function renderTopBar() {
+      const macro = getMacroPhase(S.month);
+      const curAge = S.startAge + Math.floor((S.month - 1) / 12);
+      document.getElementById('hdr-month').textContent = `Tháng ${S.month} / ${S.maxMonths}`;
+      document.getElementById('hdr-age').textContent = `• ${curAge} tuổi`;
+      document.getElementById('hdr-act').textContent = macro.act;
+      document.getElementById('hdr-macro').textContent = `${macro.label} • ${S.difficulty === 'hardcore' ? 'Khắc Nghiệt' : 'Đời Thực'}`;
+
+      document.getElementById('kpi-cash').textContent = fmtShort(S.cash);
+      document.getElementById('kpi-cash').style.color = S.cash < 2_000_000n ? 'var(--warning)' : 'var(--foreground)';
+
+      const efM = efMonths(S);
+      document.getElementById('kpi-ef').textContent = `${efM.toFixed(1)} tháng`;
+      document.getElementById('kpi-ef').style.color = efM >= 6 ? 'var(--success)' : efM < 2 ? 'var(--warning)' : 'var(--foreground)';
+
+      const fPct = fireProgressBps(S) / 100;
+      document.getElementById('kpi-fire').textContent = `${fPct.toFixed(1)}%`;
+      document.getElementById('kpi-fire-bar').style.width = `${Math.min(100, Math.max(2, fPct))}%`;
+
+      document.getElementById('vital-hp').textContent = `❤️ ${S.hp}`;
+      document.getElementById('vital-wb').textContent = `🧠 ${S.wb}`;
+      document.getElementById('vital-int').textContent = `⚖️ ${S.integrity}`;
+      document.getElementById('vital-sh').textContent = `🏔️ ${S.son} | 🌊 ${S.hai}`;
+    }
+
+    function renderCompass() {
+      const textEl = document.getElementById('compass-text');
+      const badgeEl = document.getElementById('compass-badge');
+      badgeEl.classList.add('hidden');
+
+      if (S.ccDebt > 0n) {
+        textEl.textContent = `Đang có nợ thẻ tín dụng ${fmtShort(S.ccDebt)} (33%/năm) — mở Đầu tư để trả sớm nhất có thể!`;
+        badgeEl.textContent = 'Cảnh báo nợ';
+        badgeEl.classList.remove('hidden');
+      } else if (S.marginDebt > 0n && (getMacroPhase(S.month).id === 'freeze' || getMacroPhase(S.month).id === 'lockdown')) {
+        textEl.textContent = `Đang dùng Margin ${fmtShort(S.marginDebt)} trong thị trường xấu — coi chừng bị Margin Call!`;
+        badgeEl.textContent = 'Rủi ro Margin';
+        badgeEl.classList.remove('hidden');
+      } else if (S.currentEvent && S.currentEvent.nudge && S.phase === 'decision') {
+        textEl.textContent = S.currentEvent.nudge;
+        badgeEl.textContent = 'Mới mở khóa';
+        badgeEl.classList.remove('hidden');
+      } else if (S.phase === 'reaction') {
+        textEl.textContent = 'Xem kết quả tháng vừa rồi — nhấn Enter hoặc nút "Sang tháng tiếp" khi bạn đã sẵn sàng.';
+      } else if (efMonths(S) < 3) {
+        textEl.textContent = 'Mục tiêu ưu tiên: xây Quỹ Dự phòng đạt 3–6 tháng chi phí trước khi cơn bão vĩ mô tới.';
+      } else {
+        textEl.textContent = 'Quỹ Dự phòng đã vững — mở rộng tài sản sinh lời, giữ chữ Tín và chọn đồng minh Sơn–Hải khôn ngoan.';
+      }
+    }
+
+    function renderStoryOrReaction() {
+      const el = document.getElementById('story-card');
+      if (S.phase === 'decision') {
+        const ev = S.currentEvent;
+        const hideHints = S.difficulty === 'hardcore' && S.month > 5;
+        const choicesHtml = ev.choices.map((ch, idx) => `
+          <button type="button" onclick="chooseOption(${idx})"
+                  class="btn-choice w-full text-left px-4 py-3 rounded-xl flex items-start gap-3 cursor-pointer">
+            <span class="kbd-badge mt-0.5 shrink-0">${idx + 1}</span>
+            <div class="min-w-0">
+              <div class="text-sm font-bold leading-snug">${ch.label}</div>
+              ${(!hideHints && ch.hint) ? `<div class="text-xs text-[var(--muted-foreground)] mt-0.5">${ch.hint}</div>` : ''}
+            </div>
+          </button>
+        `).join('');
+
+        el.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full"
+                  style="background-color: color-mix(in srgb, var(--primary) 12%, var(--card)); color: var(--primary);">
+              ${ev.tag}
+            </span>
+            <span class="text-xs text-[var(--muted-foreground)]">Quyết định tháng ${S.month}</span>
+          </div>
+          <h2 class="text-lg font-extrabold leading-snug">${ev.title}</h2>
+          <p class="text-sm text-[var(--muted-foreground)] mt-1.5 leading-relaxed">${ev.body}</p>
+          <div class="mt-4 space-y-2.5">${choicesHtml}</div>
+        `;
+      } else {
+        const r = S.lastReaction;
+        const signC = r.deltaCash >= 0n ? '+' : '';
+        const signN = r.deltaNw >= 0n ? '+' : '';
+        const notesHtml = r.tickNotes.length
+          ? `<ul class="space-y-1.5 pt-2 border-t border-[var(--border)]">${r.tickNotes.map(n => `<li class="text-xs leading-snug">${n}</li>`).join('')}</ul>`
+          : '';
+        el.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full"
+                  style="background-color: color-mix(in srgb, var(--success) 15%, var(--card)); color: var(--success);">
+              ✓ Kết quả Tháng ${r.monthDone}
+            </span>
+            <span class="text-xs font-bold" style="color: ${r.deltaNw >= 0n ? 'var(--success)' : 'var(--error)'};">
+              Tài sản ròng ${signN}${fmtShort(r.deltaNw)}
+            </span>
+          </div>
+          <h2 class="text-base font-extrabold">${r.title}</h2>
+          <p class="text-sm text-[var(--muted-foreground)] mt-1.5 leading-relaxed">${r.narrative}</p>
+          <div class="soft-box p-3 mt-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span>Biến động Tiền mặt tháng này:</span>
+              <strong style="color: ${r.deltaCash >= 0n ? 'var(--success)' : 'var(--warning)'};">${signC}${fmtShort(r.deltaCash)}</strong>
+            </div>
+            ${notesHtml}
+          </div>
+          <div class="mt-4 flex items-center justify-between gap-3">
+            <span class="text-xs text-[var(--muted-foreground)]">Bạn có thể thao tác thêm bên cột phải trước khi đi tiếp.</span>
+            <button type="button" onclick="advanceNextMonth()"
+                    class="btn-primary px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 shrink-0 cursor-pointer">
+              <span>${S.month >= S.maxMonths ? 'Xem Kết Cục Cuối Cùng' : `Sang Tháng ${S.month + 1}`}</span>
+              <span>↵</span>
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function selectTab(tab) {
+      if (!S) return;
+      S.activeTab = tab;
+      if (S.nudges[tab]) S.nudges[tab] = false;
+      playTone('click');
+      renderRightInspector();
+    }
+
+    function toggleLayer2(tab) {
+      if (!S) return;
+      S.layer2Open[tab] = !S.layer2Open[tab];
+      playTone('click');
+      renderToolPanel();
+    }
+
+    function renderRightInspector() {
+      const m1Box = document.getElementById('m1-notebook');
+      const toolsBox = document.getElementById('tools-container');
+
+      if (S.month === 1) {
+        m1Box.classList.remove('hidden');
+        toolsBox.classList.add('hidden');
+        const h = S.horoscope;
+        document.getElementById('m1-horoscope-box').innerHTML = `
+          <div class="font-bold">${h.zodiac.icon} ${h.zodiac.name} • Mệnh ${h.element} • ★ ${h.star.name}</div>
+          <div class="text-[var(--muted-foreground)]">${h.zodiac.trait}. ${h.star.note}.</div>
+        `;
+        return;
+      }
+
+      m1Box.classList.add('hidden');
+      toolsBox.classList.remove('hidden');
+
+      // Progressive Unlock: M2 Budget, M3 Invest, M4 Social, M5 Fate + Ledger
+      const tabs = [];
+      if (S.month >= 2) tabs.push({ id: 'budget', label: '📒 Ngân sách' });
+      if (S.month >= 3) tabs.push({ id: 'invest', label: '📈 Đầu tư' });
+      if (S.month >= 4) tabs.push({ id: 'social', label: '🤝 Quan hệ' });
+      if (S.month >= 5) tabs.push({ id: 'fate', label: '🔮 Lá số' });
+      if (S.month >= 5) tabs.push({ id: 'ledger', label: '📊 Sổ cái' });
+
+      if (!tabs.some(t => t.id === S.activeTab)) S.activeTab = tabs[0].id;
+
+      document.getElementById('tab-strip').innerHTML = tabs.map(t => `
+        <button type="button" onclick="selectTab('${t.id}')"
+                class="tab-btn px-3 py-1.5 rounded-xl text-xs flex items-center gap-1.5 cursor-pointer ${S.activeTab === t.id ? 'active' : ''}">
+          <span>${t.label}</span>
+          ${S.nudges[t.id] ? '<span class="nudge-dot"></span>' : ''}
+        </button>
+      `).join('');
+
+      renderToolPanel();
+    }
+
+    function renderToolPanel() {
+      const el = document.getElementById('tool-body');
+      const tab = S.activeTab;
+
+      // ---------- TAB 1: NGÂN SÁCH, LỐI SỐNG & THUẾ ----------
+      if (tab === 'budget') {
+        const macro = getMacroPhase(S.month);
+        const salMul = (macro.id === 'lockdown' && S.difficulty === 'hardcore') ? 5500 : macro.salaryMulBps;
+        const taxRes = calcVn2026NetSalary(pct(S.baseSalary, salMul), S.taxOptimized);
+        const living = monthlyLivingCost(S);
+        const surplus = taxRes.net - living;
+        const l2 = S.layer2Open.budget;
+
+        el.innerHTML = `
+          <!-- LAYER 1: 3 Simple Auto-Budget Presets -->
+          <div class="soft-box p-3 text-xs space-y-1">
+            <div class="flex justify-between"><span>Lương thực nhận (sau thuế VN 2026):</span><strong>${fmtShort(taxRes.net)}</strong></div>
+            <div class="flex justify-between"><span>Chi phí sống (${LIFESTYLES[S.lifestyle].name}${S.committedId ? ' • -20% ở chung' : ''}):</span><strong>${fmtShort(living)}</strong></div>
+            <div class="flex justify-between pt-1 border-t border-[var(--border)]">
+              <span>Dư ròng dự kiến/tháng:</span>
+              <strong style="color: ${surplus >= 0n ? 'var(--success)' : 'var(--error)'};">${surplus >= 0n ? '+' : ''}${fmtShort(surplus)}</strong>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs font-bold mb-1.5">Tự động trích phần dư mỗi tháng (Layer 1)</div>
+            <div class="grid grid-cols-3 gap-2">
+              ${Object.values(BUDGET_PRESETS).map(p => `
+                <button type="button" onclick="setBudgetPreset('${p.id}')"
+                        class="btn-choice p-2 rounded-xl text-left cursor-pointer"
+                        style="border-color: ${S.budgetPreset === p.id ? 'var(--primary)' : 'var(--border)'}; background-color: ${S.budgetPreset === p.id ? 'color-mix(in srgb, var(--primary) 10%, var(--card))' : 'var(--card)'};">
+                  <div class="text-xs font-bold">${p.name}</div>
+                  <div class="text-xs text-[var(--muted-foreground)] mt-0.5">DP ${p.efPct}% • ĐT ${p.invPct}%</div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- LAYER 2 EXPANDER -->
+          <button type="button" onclick="toggleLayer2('budget')"
+                  class="w-full py-2 px-3 rounded-xl text-xs font-bold border border-[var(--border)] flex items-center justify-between cursor-pointer hover:border-[var(--primary)]">
+            <span>${l2 ? '▴ Thu gọn chiều sâu Lối sống & Thuế' : '▾ Đào sâu: 4 Bậc Lối Sống, Bảo Hiểm & Tối Ưu Thuế (Layer 2)'}</span>
+            <span class="text-[var(--muted-foreground)]">Layer 2</span>
+          </button>
+
+          ${l2 ? `
+            <div class="space-y-3 pt-1 fade-slide">
+              <!-- 4 Lifestyle Tiers -->
+              <div class="space-y-1.5">
+                <div class="text-xs font-bold">🏡 4 Bậc Lối Sống (Ảnh hưởng Sức khỏe, Sơn–Hải & Ratchet)</div>
+                <div class="grid grid-cols-2 gap-2">
+                  ${Object.values(LIFESTYLES).map(lf => `
+                    <button type="button" onclick="setLifestyle('${lf.id}')"
+                            class="btn-choice p-2.5 rounded-xl text-left cursor-pointer"
+                            style="border-color: ${S.lifestyle === lf.id ? 'var(--primary)' : 'var(--border)'}; background-color: ${S.lifestyle === lf.id ? 'color-mix(in srgb, var(--primary) 10%, var(--card))' : 'var(--card)'};">
+                      <div class="flex items-center justify-between gap-1">
+                        <span class="text-xs font-extrabold">${lf.name}</span>
+                        <span class="text-xs text-[var(--muted-foreground)]">${lf.badge}</span>
+                      </div>
+                      <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-snug">${lf.desc}</p>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Health Insurance & Tax Optimizer -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div class="soft-box p-3 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold">🩺 Bảo hiểm sức khỏe</span>
+                    <span class="text-xs font-bold" style="color: ${S.healthInsured ? 'var(--success)' : 'var(--warning)'};">${S.healthInsured ? 'ĐANG BẬT' : 'CHƯA MUA'}</span>
+                  </div>
+                  <p class="text-xs text-[var(--muted-foreground)]">400k/thg. Giảm 75% viện phí khi ốm đau; bỏ qua sẽ chịu hóa đơn gấp 2,5×!</p>
+                  <button type="button" onclick="toggleHealthInsurance()" class="btn-choice w-full py-1.5 rounded-lg text-xs font-bold cursor-pointer">
+                    ${S.healthInsured ? 'Tắt bảo hiểm (-400k phí)' : 'Mua ngay (+400k/thg)'}
+                  </button>
+                </div>
+
+                <div class="soft-box p-3 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold">📑 Tối ưu Thuế 2026</span>
+                    <span class="text-xs font-bold" style="color: ${S.taxOptimized ? 'var(--success)' : 'var(--muted-foreground)'};">${S.taxOptimized ? 'ĐÃ TỐI ƯU' : 'CHƯA LÀM'}</span>
+                  </div>
+                  <p class="text-xs text-[var(--muted-foreground)]">Thuế TNCN hiện tại: <strong>${fmtShort(taxRes.pit)}/thg</strong>. Kê khai giảm trừ hợp pháp giúp giảm trực tiếp thuế.</p>
+                  <button type="button" onclick="activateTaxOptimizer()" ${S.taxOptimized ? 'disabled' : ''} class="btn-primary w-full py-1.5 rounded-lg text-xs font-bold cursor-pointer">
+                    ${S.taxOptimized ? '✓ Đang hưởng giảm trừ' : 'Kê khai hợp pháp (0 ₫)'}
+                  </button>
+                </div>
+              </div>
+
+              <!-- Custom Sliders -->
+              <div class="soft-box p-3 space-y-2">
+                <div class="text-xs font-bold">🎚️ Chỉnh tay tỷ lệ trích tự động (khóa tổng ≤ 60%)</div>
+                <div class="space-y-1">
+                  <div class="flex justify-between text-xs"><span>Quỹ Dự phòng:</span><strong>${S.efPct}%</strong></div>
+                  <input type="range" min="0" max="50" value="${S.efPct}" oninput="updateCustomBudget('ef', this.value)" class="w-full" />
+                </div>
+                <div class="space-y-1">
+                  <div class="flex justify-between text-xs"><span>Đầu tư ETF tự động:</span><strong>${S.invPct}%</strong></div>
+                  <input type="range" min="0" max="50" value="${S.invPct}" oninput="updateCustomBudget('inv', this.value)" class="w-full" />
+                </div>
+              </div>
+            </div>
+          ` : ''}
+        `;
+      }
+
+      // ---------- TAB 2: ĐẦU TƯ, 5 LỚP TÀI SẢN & MARGIN 1:2 ----------
+      else if (tab === 'invest') {
+        const port = totalInvested(S);
+        const l2 = S.layer2Open.invest;
+        const ltv = port > 0n ? Number(divRound(S.marginDebt * 100n, port)) : 0;
+
+        el.innerHTML = `
+          <!-- LAYER 1: 2 Fast Buttons + Debt Alert -->
+          <div class="soft-box p-3 text-xs space-y-1">
+            <div class="flex justify-between"><span>Tổng danh mục đầu tư:</span><strong>${fmtShort(port)}</strong></div>
+            <div class="flex justify-between"><span>Thu nhập thụ động ước tính:</span><strong style="color: var(--success);">${fmtShort(monthlyPassiveIncome(S))}/thg</strong></div>
+            ${S.ccDebt > 0n ? `
+              <div class="flex items-center justify-between pt-1.5 mt-1 border-t border-[var(--border)]">
+                <span style="color: var(--error);">💳 Nợ thẻ tín dụng (33%/năm): <strong>${fmtShort(S.ccDebt)}</strong></span>
+                <button type="button" onclick="payCreditCard()" class="btn-primary px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer">Trả ngay</button>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="quickTopUpEf(2000000)" ${S.cash < 2_000_000n ? 'disabled' : ''}
+                    class="btn-choice py-2.5 px-3 rounded-xl text-xs font-bold cursor-pointer">
+              🛡️ +2 tr Quỹ Dự phòng
+            </button>
+            <button type="button" onclick="buyAsset('etf', 2000000)" ${S.cash < 2_000_000n ? 'disabled' : ''}
+                    class="btn-primary py-2.5 px-3 rounded-xl text-xs font-bold cursor-pointer">
+              📈 +2 tr Quỹ ETF
+            </button>
+          </div>
+
+          <button type="button" onclick="toggleLayer2('invest')"
+                  class="w-full py-2 px-3 rounded-xl text-xs font-bold border border-[var(--border)] flex items-center justify-between cursor-pointer hover:border-[var(--primary)]">
+            <span>${l2 ? '▴ Thu gọn sàn giao dịch & Margin' : '▾ Đào sâu: 5 Lớp Tài Sản, Margin 1:2 & Tái Cân Bằng (Layer 2)'}</span>
+            <span class="text-[var(--muted-foreground)]">Layer 2</span>
+          </button>
+
+          ${l2 ? `
+            <div class="space-y-3 pt-1 fade-slide">
+              <!-- Overtrading Meter -->
+              <div class="flex items-center justify-between text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)]"
+                   style="background-color: ${S.tradesThisMonth >= 3 ? 'color-mix(in srgb, var(--warning) 14%, var(--card))' : 'transparent'};">
+                <span>Nhịp giao dịch tháng này: <strong>${S.tradesThisMonth}/3 lệnh an toàn</strong></span>
+                <span class="text-[var(--muted-foreground)]">${S.tradesThisMonth >= 4 ? '⚠️ Đang Overtrading!' : '>3 lệnh sẽ tụt HP & lương'}</span>
+              </div>
+
+              <!-- 5 Asset Classes -->
+              <div class="space-y-2">
+                ${[
+                  { k: 'etf', name: '📊 Quỹ ETF Chỉ số', tag: 'Phí 0,15% • Bền bỉ', step: 3_000_000n },
+                  { k: 'bond', name: '🏛️ Trái phiếu Chính phủ', tag: 'Ổn định 6%/năm', step: 3_000_000n },
+                  { k: 'gold', name: '🪙 Vàng vật chất', tag: 'Trú ẩn • Spread 3,6%', step: 4_000_000n },
+                  { k: 'sonRe', name: '🏔️ Địa ốc Sơn Cư', tag: '+2 Sơn • Bán gấp -15%', step: 5_000_000n },
+                  { k: 'haiTech', name: '🌊 CP Công nghệ Hải Triều', tag: '+2 Hải • Sóng cực mạnh', step: 4_000_000n },
+                ].map(a => `
+                  <div class="soft-box p-2.5 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold">${a.name}: <span style="color: var(--primary);">${fmtShort(S.assets[a.k])}</span></div>
+                      <div class="text-xs text-[var(--muted-foreground)]">${a.tag}</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" onclick="buyAsset('${a.k}', ${a.step})" ${S.cash < a.step ? 'disabled' : ''}
+                              class="btn-choice px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer">+${fmtShort(a.step)}</button>
+                      <button type="button" onclick="sellAsset('${a.k}', ${a.step})" ${S.assets[a.k] <= 0n ? 'disabled' : ''}
+                              class="btn-choice px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer">Bán</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- Margin 1:2 & Rebalance -->
+              <div class="soft-box p-3 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold">⚡ Đòn bẩy Margin 1:2 (Lãi 13%/năm)</span>
+                  <span class="text-xs font-bold" style="color: ${ltv >= 55 ? 'var(--error)' : 'var(--muted-foreground)'};">Nợ: ${fmtShort(S.marginDebt)} (LTV ${ltv}%)</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)]">Vay mua CP Hải Triều để nhân tốc độ mùa tiền rẻ. Nếu LTV &gt; 72% khi thị trường rơi → <strong>MARGIN CALL cưỡng bức!</strong></p>
+                <div class="grid grid-cols-3 gap-2">
+                  <button type="button" onclick="borrowMargin(5000000)" ${port <= S.marginDebt ? 'disabled' : ''}
+                          class="btn-choice py-1.5 rounded-lg text-xs font-bold cursor-pointer">Vay +5 tr</button>
+                  <button type="button" onclick="repayMargin(5000000)" ${S.marginDebt <= 0n || S.cash <= 0n ? 'disabled' : ''}
+                          class="btn-choice py-1.5 rounded-lg text-xs font-bold cursor-pointer">Trả Margin</button>
+                  <button type="button" onclick="rebalancePortfolio()" ${(S.assets.haiTech + S.assets.sonRe) < 4_000_000n ? 'disabled' : ''}
+                          class="btn-primary py-1.5 rounded-lg text-xs font-bold cursor-pointer">⚖️ Tái cân bằng</button>
+                </div>
+              </div>
+            </div>
+          ` : ''}
+        `;
+      }
+
+      // ---------- TAB 3: QUAN HỆ, TÌNH CẢM & BÀN CỜ SƠN – HẢI ----------
+      else if (tab === 'social') {
+        const l2 = S.layer2Open.social;
+        const sortedChars = Object.values(S.chars).sort((a, b) => b.aff - a.aff);
+        const topChar = sortedChars[0];
+        const closeCount = sortedChars.filter(c => !c.broken && c.aff >= 45).length;
+
+        el.innerHTML = `
+          <!-- LAYER 1: Sơn - Hải - Integrity Scale + Closest Person -->
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="soft-box p-2"><div class="text-xs text-[var(--muted-foreground)]">🏔️ Sơn Cư</div><div class="text-sm font-extrabold">${S.son}</div></div>
+            <div class="soft-box p-2"><div class="text-xs text-[var(--muted-foreground)]">🌊 Hải Triều</div><div class="text-sm font-extrabold">${S.hai}</div></div>
+            <div class="soft-box p-2"><div class="text-xs text-[var(--muted-foreground)]">⚖️ Liêm chính</div><div class="text-sm font-extrabold">${S.integrity}</div></div>
+          </div>
+
+          ${S.blackmail > 0 ? `
+            <div class="p-2.5 rounded-xl text-xs font-semibold border" style="border-color: var(--error); background-color: color-mix(in srgb, var(--error) 10%, var(--card)); color: var(--error);">
+              🕵️ Đang có ${S.blackmail} Hồ sơ đen! Mở sổ minh bạch với Khuê/Ân sẽ bị phát hiện và dễ bị tống tiền Hồi 4–5.
+            </div>
+          ` : ''}
+          ${(closeCount >= 2 && !S.committedId) ? `
+            <div class="p-2.5 rounded-xl text-xs font-semibold border" style="border-color: var(--warning); background-color: color-mix(in srgb, var(--warning) 12%, var(--card)); color: var(--warning);">
+              💔 Cảnh báo: Bạn đang thân thiết cùng lúc ${closeCount} người (≥45 tim) — coi chừng nổ scandal Bắt cá hai tay!
+            </div>
+          ` : ''}
+
+          <div class="soft-box p-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold">${topChar.icon} Gần gũi nhất: ${topChar.name} (${topChar.aff}/100 ❤️)</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${topChar.role} ${S.committedId === topChar.id ? '• 💍 Đã hẹn ước' : ''}</div>
+            </div>
+            <button type="button" onclick="openBooksWithCharacter('${topChar.id}')" ${topChar.broken ? 'disabled' : ''}
+                    class="btn-choice px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 cursor-pointer">
+              📖 Tâm sự (0 ₫)
+            </button>
+          </div>
+
+          <button type="button" onclick="toggleLayer2('social')"
+                  class="w-full py-2 px-3 rounded-xl text-xs font-bold border border-[var(--border)] flex items-center justify-between cursor-pointer hover:border-[var(--primary)]">
+            <span>${l2 ? '▴ Thu gọn 4 Nhân vật & Nước cờ Sơn–Hải' : '▾ Đào sâu: 4 Nhân Vật, Cam Kết & Bàn Tròn Sơn–Hải (Layer 2)'}</span>
+            <span class="text-[var(--muted-foreground)]">Layer 2</span>
+          </button>
+
+          ${l2 ? `
+            <div class="space-y-3 pt-1 fade-slide">
+              <!-- 4 Romance Characters with 3 Deep Actions + Commitment -->
+              <div class="space-y-2">
+                ${sortedChars.map(c => `
+                  <div class="soft-box p-3 space-y-2" style="opacity: ${c.broken ? '0.55' : '1'};">
+                    <div class="flex items-center justify-between gap-2">
+                      <div>
+                        <div class="text-xs font-extrabold">${c.icon} ${c.name} ${S.committedId === c.id ? '💍' : ''} ${c.broken ? '(Đã chia tay)' : ''}</div>
+                        <div class="text-xs text-[var(--muted-foreground)]">${c.role} • ${c.faction}</div>
+                      </div>
+                      <span class="text-xs font-extrabold" style="color: var(--primary);">❤️ ${c.aff}/100</span>
+                    </div>
+                    <div class="text-xs text-[var(--muted-foreground)]">Thích: ${c.likes}. Đặc quyền hẹn ước: <strong>${c.perkName}</strong>.</div>
+                    ${!c.broken ? `
+                      <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="dateCharacter('${c.id}')" ${S.cash < c.dateCost ? 'disabled' : ''}
+                                class="btn-choice px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer">
+                          ☕ Hẹn hò (-${fmtShort(c.dateCost)})
+                        </button>
+                        <button type="button" onclick="openBooksWithCharacter('${c.id}')"
+                                class="btn-choice px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer">
+                          📖 Mở sổ (0 ₫)
+                        </button>
+                        <button type="button" onclick="askCharacterFavor('${c.id}')" ${(c.aff < 45 || c.perkCooldown > 0) ? 'disabled' : ''}
+                                class="btn-choice px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer" title="${c.favorDesc}">
+                          🤝 ${c.perkCooldown > 0 ? `Chờ ${c.perkCooldown} thg` : c.aff < 45 ? 'Đặc quyền (45❤️)' : 'Nhờ kết nối'}
+                        </button>
+                        ${(!S.committedId && c.aff >= 70) ? `
+                          <button type="button" onclick="commitCharacter('${c.id}')" ${S.cash < 5_000_000n ? 'disabled' : ''}
+                                  class="btn-primary px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer">
+                            💍 Hẹn ước (-5 tr)
+                          </button>
+                        ` : ''}
+                      </div>
+                    ` : ''}
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- Faction Ops: Shady VIP Deal vs Transparent Sơn × Hải Roundtable -->
+              <div class="soft-box p-3 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold">♟️ Nước cờ Sơn – Hải</span>
+                  <span class="text-xs font-bold" style="color: var(--success);">Dấu ấn Hòa Giải: ${S.peacePacts}/3</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="runShadyFactionDeal('son')"
+                          class="btn-choice p-2 rounded-lg text-left text-xs cursor-pointer">
+                    <div class="font-bold">🕶️ Kèo ngầm Sơn</div>
+                    <div class="text-[var(--muted-foreground)]">+15 tr, +12 Sơn, +1 Hồ sơ đen</div>
+                  </button>
+                  <button type="button" onclick="runShadyFactionDeal('hai')"
+                          class="btn-choice p-2 rounded-lg text-left text-xs cursor-pointer">
+                    <div class="font-bold">🕶️ Kèo ngầm Hải</div>
+                    <div class="text-[var(--muted-foreground)]">+15 tr, +12 Hải, +1 Hồ sơ đen</div>
+                  </button>
+                </div>
+                <button type="button" onclick="runTransparentRoundtable()"
+                        ${(S.son < 35 || S.hai < 35 || S.integrity < 65 || S.cash < 3_000_000n || S.roundtableCooldown > 0) ? 'disabled' : ''}
+                        class="btn-primary w-full py-2 px-3 rounded-lg text-xs font-bold cursor-pointer">
+                  🕊️ Bàn Tròn Minh Bạch Sơn × Hải (-3 tr • Cần Sơn≥35, Hải≥35, Liêm≥65) ${S.roundtableCooldown > 0 ? `[Chờ ${S.roundtableCooldown} thg]` : ''}
+                </button>
+              </div>
+            </div>
+          ` : ''}
+        `;
+      }
+
+      // ---------- TAB 4: LÁ SỐ, TỬ VI 4 CUNG & THIỆN NGUYỆN ----------
+      else if (tab === 'fate') {
+        const h = S.horoscope;
+        const af = S.annualFortune;
+        const l2 = S.layer2Open.fate;
+
+        el.innerHTML = `
+          <!-- LAYER 1: 1-Line Horoscope + Fast Scholar Button -->
+          <div class="soft-box p-3 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold">${h.zodiac.icon} ${h.zodiac.name} • Mệnh ${h.element} • ★ ${h.star.name}</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full"
+                    style="background-color: color-mix(in srgb, var(--${af.luck.tone}) 16%, var(--card)); color: var(--${af.luck.tone});">
+                ${af.luck.label}
+              </span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">${af.luck.hint}</p>
+            ${S.meritShieldMonths > 0 ? `<div class="text-xs font-semibold" style="color: var(--success);">💛 Đang có Khiên Tích Đức (${S.meritShieldMonths} thg): giảm 50% thiệt hại năm Hạn!</div>` : ''}
+          </div>
+
+          <button type="button" onclick="consultOldScholar()" ${S.freeOracleUsed && S.cash < 500_000n ? 'disabled' : ''}
+                  class="btn-choice w-full py-2.5 px-3 rounded-xl text-xs font-bold cursor-pointer">
+            📜 Gieo quẻ Ông đồ phố cổ (${S.freeOracleUsed ? '500k' : 'Miễn phí lần đầu'})
+          </button>
+
+          ${S.oracleResult ? `
+            <div class="soft-box p-3 text-xs space-y-1 fade-slide">
+              <div class="font-bold">${S.oracleResult.source}:</div>
+              <div class="italic text-[var(--muted-foreground)]">${S.oracleResult.verse}</div>
+            </div>
+          ` : ''}
+
+          ${S.vipTrapOffer ? `
+            <div class="p-3 rounded-xl border space-y-2 fade-slide" style="border-color: var(--warning); background-color: color-mix(in srgb, var(--warning) 10%, var(--card));">
+              <div class="text-xs font-extrabold" style="color: var(--warning);">⚠️ Thầy Phong Thủy VIP gạ gói "Cúng Giải Hạn 25 tr"!</div>
+              <p class="text-xs text-[var(--muted-foreground)]">Thầy khăng khăng không cúng ngay sẽ tán gia bại sản. Bạn chọn tin hay kiểm chứng thực tế?</p>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="resolveVipTrap(true)" class="btn-choice py-1.5 rounded-lg text-xs font-bold cursor-pointer">Chi 25 tr giải hạn</button>
+                <button type="button" onclick="resolveVipTrap(false)" class="btn-primary py-1.5 rounded-lg text-xs font-bold cursor-pointer">Từ chối (+4 Liêm)</button>
+              </div>
+            </div>
+          ` : ''}
+
+          <button type="button" onclick="toggleLayer2('fate')"
+                  class="w-full py-2 px-3 rounded-xl text-xs font-bold border border-[var(--border)] flex items-center justify-between cursor-pointer hover:border-[var(--primary)]">
+            <span>${l2 ? '▴ Thu gọn Tử Vi 4 Cung & Hành động' : '▾ Đào sâu: Tử Vi 4 Cung, Thầy VIP & Thiện Nguyện (Layer 2)'}</span>
+            <span class="text-[var(--muted-foreground)]">Layer 2</span>
+          </button>
+
+          ${l2 ? `
+            <div class="space-y-3 pt-1 fade-slide">
+              <!-- 4-House Annual Chart -->
+              <div class="grid grid-cols-2 gap-2">
+                ${af.houses.map(hs => `
+                  <div class="soft-box p-2.5">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold">${hs.icon} ${hs.name}</span>
+                      <span class="text-xs font-bold" style="color: var(--primary);">${hs.status}</span>
+                    </div>
+                    <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-snug">${hs.detail}</p>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- 3 Deep Spiritual / Psychological Actions -->
+              <div class="space-y-2">
+                <button type="button" onclick="consultVipMaster()" ${S.cash < 6_000_000n ? 'disabled' : ''}
+                        class="btn-choice w-full p-2.5 rounded-xl text-left text-xs cursor-pointer">
+                  <div class="font-bold">🧿 Mời Thầy Phong Thủy VIP (-6 tr • +4 Sơn)</div>
+                  <div class="text-[var(--muted-foreground)]">Gặp giới nhà giàu Sơn Cư, nhưng 45% rủi ro gặp bẫy dọa "Giải hạn 25 tr"!</div>
+                </button>
+                <button type="button" onclick="tidyWorkspace()" ${(S.deskCooldown > 0 || S.cash < 1_500_000n) ? 'disabled' : ''}
+                        class="btn-choice w-full p-2.5 rounded-xl text-left text-xs cursor-pointer">
+                  <div class="font-bold">🪴 Bày trí bàn làm việc gọn gàng (-1,5 tr) ${S.deskCooldown > 0 ? `[Chờ ${S.deskCooldown} thg]` : ''}</div>
+                  <div class="text-[var(--muted-foreground)]">Hiệu ứng tâm lý lành mạnh: +6 Tinh thần, +2 Sức khỏe.</div>
+                </button>
+                <button type="button" onclick="doCharityMerit()" ${(S.charityCooldown > 0 || S.cash < 3_000_000n) ? 'disabled' : ''}
+                        class="btn-primary w-full p-2.5 rounded-xl text-left text-xs cursor-pointer">
+                  <div class="font-bold">💛 Gieo Duyên / Thiện Nguyện Minh Bạch (-3 tr) ${S.charityCooldown > 0 ? `[Chờ ${S.charityCooldown} thg]` : ''}</div>
+                  <div class="opacity-90">+8 Liêm chính, +8 Tinh thần, +6 Khuê & Ân, giảm 50% thiệt hại năm Hạn!</div>
+                </button>
+              </div>
+            </div>
+          ` : ''}
+        `;
+      }
+
+      // ---------- TAB 5: SỔ CÁI & WHAT-IF 5 NĂM ----------
+      else if (tab === 'ledger') {
+        const nw = netWorth(S);
+        const recent = S.history.slice(-6).reverse();
+        el.innerHTML = `
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="soft-box p-2.5"><div class="text-[var(--muted-foreground)]">Tài sản ròng</div><div class="text-sm font-extrabold mt-0.5">${fmtShort(nw)}</div></div>
+            <div class="soft-box p-2.5"><div class="text-[var(--muted-foreground)]">Điểm tín dụng CIC</div><div class="text-sm font-extrabold mt-0.5">${S.cic} / 850</div></div>
+            <div class="soft-box p-2.5"><div class="text-[var(--muted-foreground)]">Mục tiêu FIRE (25×/năm)</div><div class="text-sm font-extrabold mt-0.5">${fmtShort(monthlyLivingCost(S) * 240n)}</div></div>
+            <div class="soft-box p-2.5"><div class="text-[var(--muted-foreground)]">Cám dỗ / Mê tín</div><div class="text-sm font-extrabold mt-0.5">${S.temptation} / ${S.superstition}</div></div>
+          </div>
+
+          <div class="soft-box p-3 space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold">📈 Mô phỏng What-If 5 năm tới</span>
+              <span class="text-[var(--muted-foreground)]">Kỷ luật vs Trượt lối sống</span>
+            </div>
+            <canvas id="whatif-canvas" class="w-full block rounded-lg" style="height: 118px;"></canvas>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="text-xs font-bold">Lịch sử sổ cái gần nhất</div>
+            ${recent.length ? recent.map(h => `
+              <div class="flex items-center justify-between text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)]">
+                <span><strong>Thg ${h.month}</strong> • Net ${fmtShort(h.netSalary)}</span>
+                <span>Chi ${fmtShort(h.living)} • <strong>TS ${fmtShort(h.netWorth)}</strong></span>
+              </div>
+            `).join('') : '<div class="text-xs text-[var(--muted-foreground)]">Hoàn thành tháng đầu để xem lịch sử.</div>'}
+          </div>
+        `;
+        requestAnimationFrame(drawWhatIfChart);
+      }
+    }
+
+    function renderConsequenceFeed() {
+      const el = document.getElementById('consequence-feed');
+      document.getElementById('feed-count').textContent = `${S.consequences.length} dấu ấn`;
+      if (!S.consequences.length) return;
+      el.innerHTML = S.consequences.slice(0, 8).map(item => {
+        const borderCol = item.tone === 'good' ? 'var(--success)'
+          : item.tone === 'bad' ? 'var(--error)'
+            : item.tone === 'warn' ? 'var(--warning)' : 'var(--border)';
+        return `
+          <div class="p-2.5 rounded-xl border text-xs flex items-start gap-2 fade-slide"
+               style="border-left: 3px solid ${borderCol}; border-color: var(--border); border-left-color: ${borderCol}; background-color: color-mix(in srgb, var(--secondary) 35%, var(--card));">
+            <span class="shrink-0 text-sm leading-none mt-0.5">${item.icon}</span>
+            <div class="min-w-0 leading-snug">
+              <span class="font-bold text-[var(--muted-foreground)]">Thg ${item.month}:</span>
+              <span>${item.text}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 12. 2D ANIMATED CANVAS STAGE (6 BACKDROPS + COMPOUND PLANT + PORTRAIT)
+    // =========================================================================
+    let animId = null;
+    function getCssVar(name, fallback) {
+      const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return v || fallback;
+    }
+
+    function startCanvasLoop() {
+      if (animId) cancelAnimationFrame(animId);
+      let last = 0;
+      function frame(ts) {
+        if (!S) return;
+        if (ts - last > 42) { // ~24fps silky & battery-friendly
+          drawSceneFrame(ts);
+          last = ts;
+        }
+        animId = requestAnimationFrame(frame);
+      }
+      animId = requestAnimationFrame(frame);
+    }
+
+    function drawSceneFrame(ts) {
+      const canvas = document.getElementById('scene-canvas');
+      if (!canvas || !S) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.round(rect.width);
+      const h = Math.round(rect.height);
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      const t = ts / 1000;
+      const evScene = (S.currentEvent && S.currentEvent.scene) || getMacroPhase(S.month).scene;
+      const locLabels = {
+        rent_rain: '🌧️ Phòng trọ nhỏ ven sông',
+        lockdown: '😷 Phố vắng mùa phong tỏa',
+        cafe: '☕ Quán cà phê phố cổ',
+        son_hall: '🏔️ Trà thất Sơn Cư Hội',
+        hai_tower: '🌊 Tháp kính Hải Triều Minh',
+        freedom: '🌅 Đại lộ Long – Tiên rực sáng'
+      };
+      document.getElementById('scene-loc-badge').textContent = locLabels[evScene] || locLabels.cafe;
+
+      // Status pill (Partner or Lifestyle)
+      const statusPill = document.getElementById('scene-status-pill');
+      if (S.committedId) {
+        statusPill.textContent = `💍 Đồng hành cùng ${S.chars[S.committedId].name}`;
+        statusPill.classList.remove('hidden');
+      } else if (S.lifestyle === 'luxury') {
+        statusPill.textContent = '🥂 Phong thái Thượng lưu';
+        statusPill.classList.remove('hidden');
+      } else {
+        statusPill.classList.add('hidden');
+      }
+
+      // Sky gradient per scene
+      const palettes = {
+        rent_rain: ['#334155', '#475569', '#1e293b'],
+        lockdown:  ['#3f3f46', '#52525b', '#27272a'],
+        cafe:      ['#78350f', '#b45309', '#451a03'],
+        son_hall:  ['#14532d', '#166534', '#052e16'],
+        hai_tower: ['#0c4a6e', '#0369a1', '#082f49'],
+        freedom:   ['#9a3412', '#d97706', '#431407'],
+      };
+      const pal = palettes[evScene] || palettes.cafe;
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, pal[0]);
+      sky.addColorStop(0.68, pal[1]);
+      sky.addColorStop(1, pal[2]);
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+
+      // Stylized Mountains (Sơn) & Sea Waves (Hải) silhouettes in background
+      ctx.fillStyle = 'rgba(255,255,255,0.08)';
+      ctx.beginPath();
+      ctx.moveTo(0, h * 0.72);
+      ctx.lineTo(w * 0.16, h * 0.36);
+      ctx.lineTo(w * 0.34, h * 0.68);
+      ctx.lineTo(w * 0.52, h * 0.42);
+      ctx.lineTo(w * 0.72, h * 0.72);
+      ctx.closePath();
+      ctx.fill();
+
+      // Subtle animated sea wave ribbon
+      ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += 14) {
+        const y = h * 0.74 + Math.sin(x * 0.03 + t * 2) * 4;
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Floor / Desk foreground
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.38)';
+      ctx.fillRect(0, h * 0.76, w, h * 0.24);
+
+      // Rain particles for rent_rain / lockdown
+      if (evScene === 'rent_rain' || evScene === 'lockdown') {
+        ctx.strokeStyle = 'rgba(226, 232, 240, 0.35)';
+        ctx.lineWidth = 1.2;
+        for (let i = 0; i < 24; i++) {
+          const rx = ((i * 53 + t * 90) % (w + 40)) - 20;
+          const ry = ((i * 37 + t * 180) % h);
+          ctx.beginPath();
+          ctx.moveTo(rx, ry);
+          ctx.lineTo(rx - 4, ry + 11);
+          ctx.stroke();
+        }
+      } else {
+        // Warm floating light motes
+        ctx.fillStyle = 'rgba(254, 243, 199, 0.35)';
+        for (let i = 0; i < 12; i++) {
+          const mx = ((i * 79 + t * 14) % w);
+          const my = h * 0.2 + Math.sin(t + i) * 28 + (i % 3) * 26;
+          ctx.beginPath();
+          ctx.arc(mx, my, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // LEFT PROP 1: Glowing Emergency Fund Safe (size/glow scales with EF months)
+      const efM = efMonths(S);
+      const safeX = 48, safeY = h * 0.64;
+      ctx.fillStyle = efM >= 6 ? '#10b981' : efM >= 3 ? '#3b82f6' : '#64748b';
+      ctx.beginPath();
+      ctx.roundRect(safeX, safeY, 44, 38, 7);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(safeX + 22, safeY + 19, 8, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // LEFT PROP 2: Compound Interest Plant (grows taller with FIRE %)
+      const fireNorm = Math.min(1, fireProgressBps(S) / 10000);
+      const potX = 128, potY = h * 0.72;
+      ctx.fillStyle = '#c2410c';
+      ctx.beginPath();
+      ctx.roundRect(potX - 16, potY, 32, 22, 5);
+      ctx.fill();
+      const stemH = 22 + fireNorm * 72;
+      const sway = Math.sin(t * 2.1) * 4;
+      ctx.strokeStyle = '#4ade80';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(potX, potY);
+      ctx.quadraticCurveTo(potX + sway, potY - stemH * 0.5, potX + sway * 1.4, potY - stemH);
+      ctx.stroke();
+      // Leaves
+      const leafCount = 2 + Math.floor(fireNorm * 5);
+      ctx.fillStyle = '#22c55e';
+      for (let i = 0; i < leafCount; i++) {
+        const frac = (i + 1) / (leafCount + 0.5);
+        const lx = potX + sway * frac;
+        const ly = potY - stemH * frac;
+        const dir = i % 2 === 0 ? 1 : -1;
+        ctx.beginPath();
+        ctx.ellipse(lx + dir * 11, ly, 11, 5, dir * -0.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // RIGHT: Expressive Breathing & Blinking Character Portrait
+      const cx = w - 115;
+      const breath = Math.sin(t * 2.4) * 2.2;
+      const cy = h * 0.52 + breath;
+      const isHappy = S.wb >= 72 && S.hp >= 65;
+      const isStressed = S.wb < 45 || S.hp < 45 || S.ccDebt > 0n;
+
+      // Shoulders / Suit (upgrades visually with net worth!)
+      const nw = netWorth(S);
+      ctx.fillStyle = nw >= 200_000_000n ? '#1e3a8a' : nw >= 50_000_000n ? '#0f766e' : '#475569';
+      ctx.beginPath();
+      ctx.roundRect(cx - 38, cy + 28, 76, 56, 22);
+      ctx.fill();
+      // Collar / tie accent
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath();
+      ctx.moveTo(cx - 12, cy + 28);
+      ctx.lineTo(cx, cy + 46);
+      ctx.lineTo(cx + 12, cy + 28);
+      ctx.closePath();
+      ctx.fill();
+
+      // Head
+      ctx.fillStyle = '#fde68a';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 28, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Hair (Male vs Female)
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.arc(cx, cy - 6, 29, Math.PI * 1.05, Math.PI * 1.95);
+      ctx.fill();
+      if (S.gender === 'female') {
+        ctx.beginPath();
+        ctx.roundRect(cx - 30, cy - 6, 10, 34, 5);
+        ctx.roundRect(cx + 20, cy - 6, 10, 34, 5);
+        ctx.fill();
+      }
+
+      // Eyes (blinks naturally every ~4s)
+      const blink = (t % 4.1) > 3.96;
+      ctx.strokeStyle = '#0f172a';
+      ctx.fillStyle = '#0f172a';
+      ctx.lineWidth = 2;
+      if (blink) {
+        ctx.beginPath();
+        ctx.moveTo(cx - 14, cy - 2); ctx.lineTo(cx - 6, cy - 2);
+        ctx.moveTo(cx + 6, cy - 2); ctx.lineTo(cx + 14, cy - 2);
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.arc(cx - 10, cy - 2, 3, 0, Math.PI * 2);
+        ctx.arc(cx + 10, cy - 2, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Mouth expression
+      ctx.beginPath();
+      if (isStressed) {
+        ctx.arc(cx, cy + 15, 7, Math.PI * 1.15, Math.PI * 1.85);
+      } else if (isHappy) {
+        ctx.arc(cx, cy + 8, 8, Math.PI * 0.15, Math.PI * 0.85);
+      } else {
+        ctx.moveTo(cx - 7, cy + 11); ctx.lineTo(cx + 7, cy + 11);
+      }
+      ctx.stroke();
+
+      // Update nameplate overlay
+      const moodLabel = isStressed ? 'Căng thẳng' : isHappy ? 'Tự tin' : 'Điềm tĩnh';
+      document.getElementById('scene-char-name').textContent =
+        `${S.gender === 'male' ? 'Nam chính' : 'Nữ chính'} • ${S.horoscope.zodiac.icon} ${S.horoscope.zodiac.name}`;
+      document.getElementById('scene-char-mood').textContent = `${moodLabel} • ❤️ ${S.hp} • 🧠 ${S.wb}`;
+
+      ctx.restore();
+    }
+
+    function drawWhatIfChart() {
+      const canvas = document.getElementById('whatif-canvas');
+      if (!canvas || !S) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.round(rect.width);
+      const h = Math.round(rect.height);
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const nwStart = Math.max(5, Number(netWorth(S) / M));
+      const discPts = [];
+      const creepPts = [];
+      let dVal = nwStart, cVal = nwStart;
+      const monthlySave = Math.max(2, Number(maxB(0n, calcVn2026NetSalary(S.baseSalary, S.taxOptimized).net - monthlyLivingCost(S)) / M));
+      for (let yr = 0; yr <= 5; yr++) {
+        discPts.push(dVal);
+        creepPts.push(cVal);
+        dVal = dVal * 1.09 + monthlySave * 12;
+        cVal = cVal * 1.04 + Math.max(0.5, monthlySave * 0.35) * 12;
+      }
+      const maxV = Math.max(...discPts, 50);
+
+      ctx.clearRect(0, 0, w, h);
+      const padL = 12, padR = 14, padT = 14, padB = 22;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      // Grid line
+      ctx.strokeStyle = getCssVar('--border', '#cbd5e1');
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT + plotH); ctx.lineTo(w - padR, padT + plotH);
+      ctx.stroke();
+
+      function plotLine(pts, color) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        pts.forEach((v, i) => {
+          const x = padL + (i / 5) * plotW;
+          const y = padT + plotH - (v / maxV) * plotH;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      }
+      plotLine(creepPts, getCssVar('--warning', '#f59e0b'));
+      plotLine(discPts, getCssVar('--success', '#10b981'));
+
+      ctx.fillStyle = getCssVar('--muted-foreground', '#64748b');
+      ctx.font = '11px Inter, sans-serif';
+      ctx.fillText('Hiện tại', padL, h - 5);
+      ctx.fillText(`+5 năm: ~${Math.round(discPts[5])} tr`, w - 108, padT + 10);
+    }
+
+    // =========================================================================
+    // 13. KEYBOARD SHORTCUTS (LAPTOP ERGONOMICS) & THEME SYNC
+    // =========================================================================
+    window.addEventListener('keydown', (e) => {
+      if (!S || S.phase === 'ended') return;
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (S.phase === 'decision') {
+        if (e.key === '1') chooseOption(0);
+        else if (e.key === '2') chooseOption(1);
+        else if (e.key === '3') chooseOption(2);
+      } else if (S.phase === 'reaction') {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          advanceNextMonth();
+        }
+      }
+    });
+
+    window.addEventListener('themechange', () => {
+      if (S) {
+        drawSceneFrame(performance.now());
+        if (S.activeTab === 'ledger') drawWhatIfChart();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (S) {
+        drawSceneFrame(performance.now());
+        if (S.activeTab === 'ledger') drawWhatIfChart();
+      }
+    });
+
+    // Init setup screen
+    document.getElementById('dob-input').addEventListener('change', updateSetupPreview);
+    selectGender('male');
+    selectDifficulty('realistic');
+    updateSetupPreview();
+  </script>
+</body>
+</html>
