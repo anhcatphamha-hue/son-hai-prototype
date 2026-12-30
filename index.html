@@ -416,6 +416,61 @@
     }
     .shake-x { animation: shakeX 0.34s ease-in-out; }
     input[type="range"] { width: 100%; accent-color: var(--primary, #0f766e); height: 28px; }
+
+    /* 5-Second Quick Help (?) Badge & Overlay */
+    .help-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      border: 1.5px solid var(--primary, #0f766e);
+      background-color: #e6f4ef;
+      color: var(--primary, #0f766e);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .help-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background-color: rgba(15, 23, 42, 0.62);
+    }
+    .help-card {
+      width: 100%;
+      max-width: 390px;
+      background-color: var(--card, #ffffff);
+      border: 1.5px solid var(--primary, #0f766e);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.28);
+      animation: fadeIn 0.16s ease-out;
+    }
+    .quiz-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #f59e0b;
+      background-color: #fffbeb;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -433,10 +488,10 @@
     <div id="setup-screen" class="page-pad fade-in">
       <div class="info-card stack-md">
         <div class="stack-xs">
-          <div class="pill pill-primary">⛰️ SƠN – HẢI • 18+ • MOBILE v3.1</div>
+          <div class="pill pill-primary">⛰️ SƠN – HẢI • 18+ • MOBILE v3.2</div>
           <h1 class="text-xl font-extrabold" style="margin: 4px 0 0;">Sơn – Hải: Lộ Trình Tự Do</h1>
           <p class="text-xs muted" style="margin: 0;">
-            Từ hai bàn tay trắng vượt bão kinh tế, giữ vững trái tim và làm chủ cuộc đời trong 72 tháng.
+            Từ hai bàn tay trắng học cách quản tiền dễ hiểu, vượt bão kinh tế và làm chủ cuộc đời trong 72 tháng.
           </p>
         </div>
 
@@ -480,12 +535,12 @@
             <button type="button" id="diff-realistic" onclick="selectDifficulty('realistic')"
                     class="btn-action selected" style="flex-direction:column; align-items:flex-start; text-align:left; padding:10px;">
               <div class="row-between w-full"><span class="text-xs font-extrabold">⚖️ Đời Thực</span><span id="chk-realistic">✓</span></div>
-              <div class="text-xs muted" style="font-weight:500;">Bẫy ngọt không nhãn, có gợi ý nhẹ.</div>
+              <div class="text-xs muted" style="font-weight:500;">Dễ hiểu cho người mới, có nút (?) &amp; bài tập 15s.</div>
             </button>
             <button type="button" id="diff-hardcore" onclick="selectDifficulty('hardcore')"
                     class="btn-action" style="flex-direction:column; align-items:flex-start; text-align:left; padding:10px;">
               <div class="row-between w-full"><span class="text-xs font-extrabold">🔥 Khắc Nghiệt</span><span id="chk-hardcore" class="hidden">✓</span></div>
-              <div class="text-xs muted" style="font-weight:500;">Phong tỏa -45% lương, ẩn gợi ý.</div>
+              <div class="text-xs muted" style="font-weight:500;">Phong tỏa -45% lương, ẩn gợi ý trước khi chọn.</div>
             </button>
           </div>
         </div>
@@ -497,7 +552,7 @@
         </button>
 
         <p class="text-xs muted text-center" style="margin:0;">
-          Miễn phí 100% • Mô phỏng giáo dục tài chính hư cấu.
+          Miễn phí 100% • Dễ hiểu ngay cả khi chưa từng học tài chính.
         </p>
       </div>
     </div>
@@ -505,42 +560,52 @@
     <!-- ==================== 2. MAIN MOBILE GAME SCREEN ==================== -->
     <div id="game-screen" class="hidden flex-1 pb-dock" style="display:flex; flex-direction:column;">
 
-      <!-- STICKY COMPACT TOP BAR (ONLY 3 CORE KPIs) -->
+      <!-- STICKY COMPACT TOP BAR (ONLY 3 CORE KPIs — 100% PLAIN VIETNAMESE) -->
       <header class="top-bar stack-xs">
         <div class="row-between">
           <div class="row-center min-w-0">
             <span id="hdr-month" class="text-sm font-extrabold shrink-0">Thg 1/72</span>
             <span id="hdr-age" class="text-xs muted shrink-0">• 27t</span>
-            <span id="hdr-act" class="pill truncate" style="max-width:145px;">Hồi 1: Khởi Hành</span>
+            <span id="hdr-act" class="pill truncate" style="max-width:120px;">Hồi 1: Khởi Hành</span>
           </div>
-          <div class="row-center shrink-0" style="gap:6px;">
+          <div class="row-center shrink-0" style="gap:5px;">
+            <button type="button" onclick="openSheet('learn')" title="Bài tập 15 giây dễ hiểu"
+                    class="btn-action" style="min-height:36px; padding:4px 8px; border-color:#f59e0b; background:#fffbeb; color:#92400e;">
+              <span>🎓</span><span id="hdr-learn-badge">0/8</span>
+            </button>
             <button type="button" onclick="openSheet('feed')" title="Sổ Hậu Quả"
-                    class="btn-action" style="min-height:36px; padding:4px 9px;">
+                    class="btn-action" style="min-height:36px; padding:4px 8px;">
               <span>📜</span><span id="hdr-feed-badge">1</span>
             </button>
             <button type="button" id="sound-btn" onclick="toggleSound()" title="Âm thanh"
-                    class="btn-action" style="min-height:36px; width:36px; padding:0;">🔊</button>
+                    class="btn-action" style="min-height:36px; width:34px; padding:0;">🔊</button>
             <button type="button" onclick="confirmRestart()" title="Chơi lại"
-                    class="btn-action" style="min-height:36px; width:36px; padding:0;">↺</button>
+                    class="btn-action" style="min-height:36px; width:34px; padding:0;">↺</button>
           </div>
         </div>
 
-        <!-- ONLY 3 CORE KPIs -->
+        <!-- ONLY 3 CORE KPIs (Plain Vietnamese + 5s Help ?) -->
         <div class="grid-3">
           <div class="kpi-box">
             <div class="text-xs muted">Tiền mặt</div>
             <div id="kpi-cash" class="text-sm font-extrabold truncate" style="margin-top:2px;">4,5 tr</div>
           </div>
           <div class="kpi-box">
-            <div class="text-xs muted">Dự phòng</div>
+            <div class="row-between">
+              <span class="text-xs muted truncate">Phòng thân</span>
+              <button type="button" onclick="showHelp('ef')" class="help-dot" title="Quỹ Phòng Thân là gì?">?</button>
+            </div>
             <div id="kpi-ef" class="text-sm font-extrabold truncate" style="margin-top:2px;">0,3 thg</div>
           </div>
           <div class="kpi-box">
             <div class="row-between">
-              <span class="text-xs muted">Tự do</span>
-              <span id="kpi-fire" class="text-xs font-extrabold" style="color: var(--primary, #0f766e);">0,5%</span>
+              <span class="text-xs muted truncate">Tự nuôi mình</span>
+              <button type="button" onclick="showHelp('fire')" class="help-dot" title="Tự nuôi mình là gì?">?</button>
             </div>
-            <div class="bar-track"><div id="kpi-fire-bar" class="bar-fill" style="width:2%;"></div></div>
+            <div class="row-between" style="margin-top:2px;">
+              <span id="kpi-fire" class="text-xs font-extrabold" style="color: var(--primary, #0f766e);">0,5%</span>
+              <div class="bar-track" style="margin-top:0; width:56%;"><div id="kpi-fire-bar" class="bar-fill" style="width:2%;"></div></div>
+            </div>
           </div>
         </div>
       </header>
@@ -607,6 +672,11 @@
         </div>
         <div id="sheet-body" class="sheet-scroll stack-sm"></div>
       </div>
+    </div>
+
+    <!-- ==================== 3B. 5-SECOND QUICK EXPLAINER (?) OVERLAY ==================== -->
+    <div id="help-overlay" class="help-overlay hidden" onclick="if (event.target === this) closeHelp()">
+      <div id="help-card-body" class="help-card stack-sm"></div>
     </div>
 
     <!-- ==================== 4. GRAND ENDING SCREEN ==================== -->
@@ -1545,6 +1615,7 @@
         layer2Open: { budget: false, invest: false, social: false, fate: false },
         nudges: { budget: false, invest: false, social: false, fate: false },
         phase: 'decision', currentEvent: null, lastReaction: null,
+        completedQuizzes: {}, activeQuizId: null, quizFeedback: null,
         recentEventIds: [], history: [], consequences: [],
       };
       S.currentEvent = getStoryEvent(S);
@@ -1554,6 +1625,7 @@
       document.getElementById('ending-screen').classList.add('hidden');
       document.getElementById('game-screen').classList.remove('hidden');
       closeSheet();
+      closeHelp();
       renderAll();
       startCanvasLoop();
       try { window.scrollTo({ top: 0 }); } catch (_) {}
@@ -1564,10 +1636,264 @@
         if (!window.confirm('Quay lại màn hình tạo nhân vật để chơi ván mới?')) return;
       }
       closeSheet();
+      closeHelp();
       document.getElementById('game-screen').classList.add('hidden');
       document.getElementById('ending-screen').classList.add('hidden');
       document.getElementById('setup-screen').classList.remove('hidden');
       S = null;
+    }
+
+    // =========================================================================
+    // 6B. 5-SECOND PLAIN-VIETNAMESE GLOSSARY (?) & 8 MICRO-EXERCISES (15s)
+    // =========================================================================
+    const GLOSSARY = {
+      ef: {
+        title: '🛡️ Quỹ Phòng Thân là gì?',
+        term: 'Thuật ngữ tài chính: Quỹ Dự phòng (Emergency Fund)',
+        what: 'Là khoản tiền mặt cất riêng để dùng khi bất ngờ mất việc, giảm lương hay ốm đau.',
+        example: 'Nếu mỗi tháng bạn ăn ở hết 7 triệu, hãy cất đủ 21–42 triệu (3–6 tháng) trước khi đầu tư mạnh.',
+        trap: 'Không có Quỹ Phòng Thân → gặp sự cố sẽ bị ép quẹt thẻ tín dụng lãi 33%/năm hoặc bán tháo tài sản!'
+      },
+      fire: {
+        title: '🌱 % Tiền Tự Nuôi Mình là gì?',
+        term: 'Thuật ngữ tài chính: Tự do Tài chính (FIRE)',
+        what: 'Cho biết tiền lãi/tiền thuê từ tài sản đã đủ trả bao nhiêu % chi phí ăn ở hàng tháng của bạn.',
+        example: 'Chi phí sống 6 tr/thg — khi danh mục đầu tư tự sinh ra 6 tr/thg đều đặn là đạt 100% (không đi làm vẫn đủ sống!).',
+        trap: 'Lối sống càng phình to, số tiền cần tích lũy để tự nuôi mình càng bị đẩy xa gấp đôi!'
+      },
+      etf: {
+        title: '📊 Giỏ 30 Công Ty Lớn (ETF) là gì?',
+        term: 'Thuật ngữ tài chính: Quỹ Chỉ số ETF',
+        what: 'Thay vì bỏ hết tiền vào 1 công ty dễ gặp rủi ro, bạn mua 1 giỏ chứa sẵn 30 doanh nghiệp hàng đầu.',
+        example: 'Với 10 triệu, tiền của bạn tự chia đều vào 30 công ty lớn, dài hạn sinh lời trung bình ~9–10%/năm.',
+        trap: 'Ngắn hạn vẫn có lúc lên xuống — đừng hoảng loạn bán đúng đáy khi có khủng hoảng!'
+      },
+      bond: {
+        title: '🏛️ Gửi An Toàn (Trái phiếu) là gì?',
+        term: 'Thuật ngữ tài chính: Trái phiếu Chính phủ / An toàn',
+        what: 'Bạn cho Nhà nước hoặc tổ chức uy tín vay lại để nhận lãi đều đặn khoảng 6,5%/năm.',
+        example: 'Với 10 triệu, mỗi năm nhận đều ~650k, gần như không bị rơi mạnh khi thị trường bão tố.',
+        trap: 'Tăng chậm hơn cổ phiếu nên hợp làm "mỏ neo" giữ an toàn danh mục.'
+      },
+      gold: {
+        title: '🪙 Phí Chênh Mua – Bán Vàng (3,6%)',
+        term: 'Thuật ngữ tài chính: Spread (Chênh lệch giá mua/bán)',
+        what: 'Tiệm vàng luôn bán ra giá cao hơn giá họ mua lại từ bạn khoảng 3,6%.',
+        example: 'Mua 10 triệu vàng rồi đem bán lại ngay trong ngày bạn chỉ thu về khoảng 9,64 triệu (lỗ ngay 360k!).',
+        trap: 'Vàng hợp cất giữ lâu dài phòng bão kinh tế, KHÔNG hợp mua đi bán lại liên tục!'
+      },
+      margin: {
+        title: '⚡ Vay Mua Cổ Phiếu (×2) & Mức Báo Đỏ',
+        term: 'Thuật ngữ tài chính: Margin 1:2, LTV & Margin Call',
+        what: 'Bạn có 10 tr nhưng vay thêm 10 tr từ công ty chứng khoán (lãi 13%/năm) để mua gói 20 tr.',
+        example: 'Thị trường giảm -35% (gói 20 tr còn 13 tr), trừ 10 tr nợ bạn chỉ còn 3 tr — mất tới 70% tiền thật!',
+        trap: 'Khi nợ vượt Mức Báo Đỏ (>72% tài sản), hệ thống TỰ ĐỘNG bán tháo cổ phiếu của bạn đúng đáy để thu nợ!'
+      },
+      overtrade: {
+        title: '📉 Lướt Sóng Quá Tay là gì?',
+        term: 'Thuật ngữ tài chính: Overtrading (>3 lệnh/tháng)',
+        what: 'Cứ vài ngày lại mua ra bán vào liên tục theo cảm xúc vì sợ lỡ sóng.',
+        example: 'Mua bán 10 lần/tháng tốn phí giao dịch chồng chất, lại suốt ngày canh điện thoại làm giảm năng suất việc chính.',
+        trap: 'Quá 3 lệnh/tháng trong game sẽ làm bạn tụt Sức khỏe, Tinh thần và giảm 4% hiệu suất lương!'
+      },
+      ratchet: {
+        title: '🥂 Quen Sướng Khó Khổ là gì?',
+        term: 'Thuật ngữ tài chính: Lifestyle Ratchet / Lifestyle Creep',
+        what: 'Khi lương tăng bạn quen chi tiêu sang chảnh, đến lúc kinh tế khó khăn sẽ cực kỳ chật vật để cắt giảm.',
+        example: 'Đang sống Thượng lưu mà phải hạ về bình dân sẽ bị sốc tâm lý (-12 Tinh thần ngay lập tức).',
+        trap: 'Giữ lối sống gọn hơn mức lương tăng là bí quyết giàu bền vững nhất!'
+      },
+      cic: {
+        title: '🏦 Điểm Uy Tín Vay Ngân Hàng',
+        term: 'Thuật ngữ tài chính: Điểm tín dụng CIC (300–850)',
+        what: 'Giống "học bạ tài chính" ghi lại xem bạn có trả thẻ tín dụng và nợ vay đúng hạn hay không.',
+        example: 'Trả đủ thẻ tín dụng đúng hạn → điểm tăng, sau này vay mua nhà lãi rẻ. Nợ xấu → bị từ chối vay.',
+        trap: 'Nợ thẻ tín dụng 33%/năm hoặc bị ép bán tháo Margin sẽ làm tụt mạnh điểm uy tín này!'
+      },
+      tax: {
+        title: '📑 Thuế Đóng Từ Lương & Giảm Trừ',
+        term: 'Thuật ngữ tài chính: Thuế TNCN (Luật VN 2026)',
+        what: 'Thu nhập trên 15,5 tr/tháng (sau trừ bảo hiểm) mới bắt đầu đóng thuế từng bậc.',
+        example: 'Kê khai người phụ thuộc hoặc quỹ hưu trí tự nguyện hợp pháp giúp nâng mức miễn thuế lên 21,7 tr/tháng!',
+        trap: 'Trốn thuế là phạm pháp, còn tối ưu giảm trừ đúng luật giúp bạn giữ lại hàng chục triệu hợp pháp.'
+      }
+    };
+
+    const EXERCISES = [
+      {
+        id: 'ex1_pay_self', cat: 'budget', host: '📰 Minh Khuê đố nhanh',
+        title: 'Bài 1: Lương về 12 tr — Chia sao cho khỏi cháy túi?',
+        question: 'Lương về tay 12 triệu, tiền trọ + ăn uống tối thiểu hết 7 triệu (còn dư 5 triệu). Cách nào giúp bạn CHẮC CHẮN có tiền tiết kiệm?',
+        options: [
+          'Cứ tiêu thoải mái cả tháng, cuối tháng dư bao nhiêu thì cất.',
+          'Cất ngay 2–3 triệu sang Quỹ Phòng Thân ngay ngày nhận lương, chỉ tiêu phần còn lại.'
+        ],
+        correct: 1,
+        wrongHint: 'Thử nghĩ xem: nếu để tiền nằm sẵn trong ví chính cả tháng, cuối tháng có hay bị mua sắm hết sạch không?',
+        aha: 'Tiêu trước tiết kiệm sau thường còn 0 đồng! Hãy luôn "Trả cho tương lai của mình trước" ngay khi lương vừa về.',
+        rewardText: '+500k tiền mặt & +2 Liêm chính',
+        rewardFn: (st) => { st.cash += 500_000n; st.integrity = clamp(st.integrity + 2, 0, 100); }
+      },
+      {
+        id: 'ex2_ef_math', cat: 'budget', host: '🩺 Thiên Ân hỏi nhanh',
+        title: 'Bài 2: Mất việc 4 tháng cần cất sẵn bao nhiêu?',
+        question: 'Chi phí ăn ở tối thiểu của bạn là 7 triệu/tháng. Nếu dịch bệnh khiến bạn mất lương 4 tháng, Quỹ Phòng Thân cần ít nhất bao nhiêu để không phải vay nóng?',
+        options: [
+          '7 triệu (đủ 1 tháng rồi tính tiếp)',
+          '14 triệu (đủ 2 tháng)',
+          '28 triệu (7 triệu × 4 tháng)'
+        ],
+        correct: 2,
+        wrongHint: 'Mỗi tháng cần 7 triệu, vậy 4 tháng không có lương sẽ cần 7 × 4 = bao nhiêu triệu nhỉ?',
+        aha: 'Chuẩn vàng cho người đi làm là cất sẵn 3 đến 6 tháng chi phí tối thiểu vào Quỹ Phòng Thân trước khi đầu tư rủi ro!',
+        rewardText: '+500k vào Quỹ Phòng Thân',
+        rewardFn: (st) => { st.ef += 500_000n; }
+      },
+      {
+        id: 'ex3_compound', cat: 'invest', host: '📰 Minh Khuê minh họa',
+        title: 'Bài 3: Tô phở tăng giá & Phép màu Lãi Kép',
+        question: 'Bạn có 10 triệu. Để yên trong ví không lãi thì đồ ăn ngày càng đắt lên. Nếu bỏ vào Giỏ 30 Công Ty Lớn (ETF) sinh lời ~10%/năm và để lãi tự đẻ ra lãi, sau 10 năm thành khoảng bao nhiêu?',
+        options: [
+          'Khoảng 11 triệu (tăng không đáng kể)',
+          'Khoảng 26 triệu (gấp 2,6 lần vốn ban đầu!)',
+          'Khoảng 100 triệu (tăng gấp 10 lần)'
+        ],
+        correct: 1,
+        wrongHint: 'Mỗi năm tăng ~10% và năm sau lại tính lãi trên cả gốc lẫn lãi năm trước — lớn hơn 20 triệu nhưng không ảo tới 100 triệu!',
+        aha: 'Bỏ trứng vào giỏ 30 công ty lớn và kiên nhẫn để "lãi đẻ ra lãi" — người bắt đầu sớm luôn có lợi thế khổng lồ!',
+        rewardText: '+500k tặng thẳng vào Giỏ 30 Công Ty Lớn',
+        rewardFn: (st) => { st.assets.etf += 500_000n; }
+      },
+      {
+        id: 'ex4_cc_trap', cat: 'invest', host: '🌊 Gia Huy đố mẹo',
+        title: 'Bài 4: Cái bẫy 1 đồng của Thẻ Tín Dụng',
+        question: 'Tháng này bạn quẹt thẻ tín dụng mua đồ 10 triệu. Đến hạn bạn trả 9,5 triệu, chỉ thiếu đúng 500k. Ngân hàng sẽ tính lãi 33%/năm trên số tiền nào?',
+        options: [
+          'Chỉ tính lãi nhẹ trên 500k còn thiếu thôi.',
+          'Mất miễn lãi và tính lãi trên TOÀN BỘ 10 triệu!'
+        ],
+        correct: 1,
+        wrongHint: 'Ngân hàng chỉ miễn lãi 45 ngày khi bạn trả ĐỦ 100%. Nếu trả thiếu dù chỉ 1 đồng thì điều kiện miễn lãi bị hủy!',
+        aha: 'Thẻ tín dụng rất tiện nếu luôn trả ĐỦ 100% đúng hạn — còn trả thiếu dù chỉ chút xíu sẽ dính lãi suất cực cao (~33%/năm)!',
+        rewardText: '+20 Điểm Uy Tín Vay Ngân Hàng',
+        rewardFn: (st) => { st.cic = clamp(st.cic + 20, 300, 850); }
+      },
+      {
+        id: 'ex5_margin_drop', cat: 'invest', host: '🌊 Gia Huy cảnh báo',
+        title: 'Bài 5: Thử tính cú rơi khi Vay Mua Cổ Phiếu (×2)',
+        question: 'Bạn có 10 tr, vay thêm 10 tr để mua gói 20 tr cổ phiếu. Thị trường rơi -35% (gói 20 tr còn 13 tr). Trả xong 10 tr tiền vay, tiền thật của bạn còn lại bao nhiêu?',
+        options: [
+          'Còn 6,5 triệu (lỗ 35% như thị trường)',
+          'Chỉ còn 3 triệu (mất tới 70% tiền thật!)',
+          'Vẫn còn nguyên 10 triệu'
+        ],
+        correct: 1,
+        wrongHint: 'Lấy giá trị còn lại (13 triệu) trừ đi khoản nợ bắt buộc phải trả (10 triệu) xem còn bao nhiêu triệu tiền thật nhé!',
+        aha: 'Vay mua cổ phiếu nhân đôi lời nhưng cũng nhân đôi lỗ — và dễ bị công ty ép bán tháo đúng đáy khi chạm Mức Báo Đỏ!',
+        rewardText: '+3 Liêm chính & +5 Tinh thần',
+        rewardFn: (st) => { st.integrity = clamp(st.integrity + 3, 0, 100); st.wb = clamp(st.wb + 5, 0, 100); }
+      },
+      {
+        id: 'ex6_insurance', cat: 'budget', host: '🩺 Thiên Ân chia sẻ',
+        title: 'Bài 6: Đóng 400k/tháng Bảo hiểm có bị phí không?',
+        question: 'Bảo hiểm sức khỏe tốn 400k/thg (4,8 tr/năm). Nếu 1 lần nhập viện tốn 15 tr (không bảo hiểm) so với 3,7 tr (có bảo hiểm), mục đích đúng của bảo hiểm là gì?',
+        options: [
+          'Mua để mong bị bệnh cho lấy lại tiền.',
+          'Chiếc ô phòng bão — đổi khoản nhỏ chắc chắn để 1 trận ốm không xóa sạch 1 năm tích góp.'
+        ],
+        correct: 1,
+        wrongHint: 'Không ai muốn bị ốm cả — nhưng nếu xui xẻo xảy ra, cái gì giúp bạn không phải bán tháo tài sản?',
+        aha: 'Bảo hiểm không phải để kiếm lời — nó là lá chắn để một biến cố y tế không đánh sập toàn bộ kế hoạch tài chính của bạn!',
+        rewardText: '+5 Sức khỏe & +3 tim Thiên Ân',
+        rewardFn: (st) => { st.hp = clamp(st.hp + 5, 0, 100); st.chars.an.aff = clamp(st.chars.an.aff + 3, 0, 100); }
+      },
+      {
+        id: 'ex7_scam_spot', cat: 'invest', host: '📰 Minh Khuê rèn phản xạ',
+        title: 'Bài 7: Soi nhanh lời mời "Chắc thắng 28%/năm"',
+        question: 'Có 3 lời chào mời: (A) Gửi tiết kiệm ~5%/năm; (B) Giỏ 30 công ty lớn ~10%/năm có lên xuống; (C) "Cam kết chắc chắn 28%/năm, trả lãi ngay tuần đầu". Đâu là dấu hiệu kinh điển của bẫy tài chính?',
+        options: [
+          'Gói A (Tiết kiệm ngân hàng 5%/năm)',
+          'Gói B (Giỏ công ty lớn dài hạn có lên xuống)',
+          'Gói C (Lãi siêu cao lại còn "cam kết không rủi ro")'
+        ],
+        correct: 2,
+        wrongHint: 'Trong tài chính thật, lợi nhuận càng cao thì rủi ro càng lớn — không bao giờ có chuyện lãi gần 30%/năm mà "chắc thắng 100%"!',
+        aha: 'Bẫy lừa đảo đời thực hay trả 1–2 đợt "lãi mồi" rất uy tín để dụ bạn nạp số tiền lớn hơn rồi mới khóa rút!',
+        rewardText: '+4 Liêm chính & +3 tim Minh Khuê',
+        rewardFn: (st) => { st.integrity = clamp(st.integrity + 4, 0, 100); st.chars.khue.aff = clamp(st.chars.khue.aff + 3, 0, 100); }
+      },
+      {
+        id: 'ex8_freedom', cat: 'invest', host: '🏔️ Bảo Ngọc & 🌊 Gia Huy',
+        title: 'Bài 8: Bí mật để "Tiền Tự Nuôi Mình" nhanh gấp đôi',
+        question: 'Bạn cần 6 tr/tháng để sống thoải mái. Nếu bạn nâng lối sống sang chảnh lên 12 tr/tháng (gấp đôi), tổng tài sản đầu tư cần có để đạt 100% Tự Nuôi Mình sẽ thay đổi thế nào?',
+        options: [
+          'Không đổi, vẫn tích lũy chừng đó tiền.',
+          'Tăng lên GẤP ĐÔI — phải cày lâu gấp đôi mới tự do!'
+        ],
+        correct: 1,
+        wrongHint: 'Tiền lãi hàng tháng cần bằng đúng tiền bạn tiêu mỗi tháng. Nếu tiền tiêu tăng gấp đôi thì tài sản sinh lãi cũng phải tăng mấy lần?',
+        aha: 'Tự do tài chính = Tiền tự đẻ ra ≥ Tiền bạn tiêu. Vừa đầu tư đều, vừa giữ lối sống gọn gàng giúp bạn tự do nhanh gấp đôi!',
+        rewardText: '+1 tr vào Giỏ 30 Công Ty Lớn & +5 Tinh thần',
+        rewardFn: (st) => { st.assets.etf += 1_000_000n; st.wb = clamp(st.wb + 5, 0, 100); }
+      }
+    ];
+
+    function helpBtn(key) {
+      return `<button type="button" onclick="event.stopPropagation(); showHelp('${key}')" class="help-dot" title="Giải thích trong 5 giây">?</button>`;
+    }
+
+    function showHelp(key) {
+      const g = GLOSSARY[key];
+      if (!g) return;
+      playTone('click');
+      document.getElementById('help-card-body').innerHTML = `
+        <div class="row-between">
+          <div class="text-base font-extrabold">${g.title}</div>
+          <button type="button" onclick="closeHelp()" class="btn-action" style="min-height:34px; width:34px; padding:0;">✕</button>
+        </div>
+        <div class="text-xs muted" style="margin-top:-4px;">${g.term}</div>
+        <div class="info-soft stack-xs text-xs">
+          <div><strong>1. Hiểu đơn giản:</strong> ${g.what}</div>
+          <div><strong>2. Ví dụ 10 triệu:</strong> ${g.example}</div>
+          <div style="color:#b45309;"><strong>3. Bẫy hay gặp:</strong> ${g.trap}</div>
+        </div>
+        <button type="button" onclick="closeHelp()" class="btn-primary w-full">✓ Đã hiểu rõ!</button>
+      `;
+      document.getElementById('help-overlay').classList.remove('hidden');
+    }
+
+    function closeHelp() {
+      const el = document.getElementById('help-overlay');
+      if (el) el.classList.add('hidden');
+    }
+
+    function openExercise(exId) {
+      if (!S) return;
+      S.activeQuizId = exId;
+      S.quizFeedback = null;
+      openSheet('learn');
+    }
+
+    function answerExercise(exId, optIdx) {
+      if (!S) return;
+      const ex = EXERCISES.find(e => e.id === exId);
+      if (!ex) return;
+      if (optIdx === ex.correct) {
+        const firstTime = !S.completedQuizzes[ex.id];
+        if (firstTime) {
+          S.completedQuizzes[ex.id] = true;
+          ex.rewardFn(S);
+          playTone('unlock');
+          logConsequence(S, '🎓', `Hoàn thành "${ex.title}" → Nhận thưởng ${ex.rewardText}!`, 'good');
+        } else {
+          playTone('good');
+        }
+        S.quizFeedback = { ok: true, msg: ex.aha, firstTime, rewardText: ex.rewardText };
+      } else {
+        playTone('warn');
+        S.quizFeedback = { ok: false, msg: ex.wrongHint };
+      }
+      renderAll();
     }
 
     // =========================================================================
@@ -2054,6 +2380,8 @@
       document.getElementById('hdr-age').textContent = `• ${S.startAge + Math.floor((S.month - 1) / 12)}t`;
       document.getElementById('hdr-act').textContent = macro.act;
       document.getElementById('hdr-feed-badge').textContent = String(S.consequences.length);
+      const doneCount = Object.keys(S.completedQuizzes || {}).length;
+      document.getElementById('hdr-learn-badge').textContent = `${doneCount}/${EXERCISES.length}`;
       document.getElementById('kpi-cash').textContent = fmtShort(S.cash);
       document.getElementById('kpi-cash').style.color = S.cash < 2_000_000n ? '#d97706' : 'inherit';
       const efM = efMonths(S);
@@ -2069,13 +2397,13 @@
     }
     function renderCompass() {
       const el = document.getElementById('compass-text');
-      if (S.ccDebt > 0n) el.textContent = `⚠️ Nợ thẻ tín dụng ${fmtShort(S.ccDebt)} (33%/năm) — mở Đầu tư để trả ngay!`;
-      else if (S.marginDebt > 0n && (getMacroPhase(S.month).id === 'freeze' || getMacroPhase(S.month).id === 'lockdown')) el.textContent = `⚠️ Đang vay Margin ${fmtShort(S.marginDebt)} trong thị trường xấu — coi chừng Margin Call!`;
+      if (S.ccDebt > 0n) el.textContent = `⚠️ Nợ thẻ tín dụng ${fmtShort(S.ccDebt)} (lãi 33%/năm) — mở Đầu tư để trả ngay!`;
+      else if (S.marginDebt > 0n && (getMacroPhase(S.month).id === 'freeze' || getMacroPhase(S.month).id === 'lockdown')) el.textContent = `⚠️ Đang vay mua cổ phiếu ${fmtShort(S.marginDebt)} khi thị trường xấu — coi chừng bị ép bán tháo!`;
       else if (S.hp < 50) el.textContent = `❤️ Sức khỏe thấp (${S.hp}) — hãy nghỉ ngơi, nâng bậc sống hoặc nhờ Thiên Ân khám!`;
       else if (S.currentEvent && S.currentEvent.nudge && S.phase === 'decision') el.textContent = S.currentEvent.nudge;
-      else if (S.phase === 'reaction') el.textContent = 'Xem kết quả tháng vừa qua, có thể mở thanh dưới chỉnh chiến lược rồi đi tiếp.';
-      else if (efMonths(S) < 3) el.textContent = 'Ưu tiên xây Quỹ Dự phòng 3–6 tháng chi phí trước khi bão kinh tế tới.';
-      else el.textContent = 'Nền tảng đã vững — mở rộng tài sản sinh lời và giữ chữ Tín Sơn – Hải.';
+      else if (S.phase === 'reaction') el.textContent = 'Xem kết quả tháng vừa qua — chạm 🎓 ở góc trên nếu muốn làm bài tập 15s nhận thưởng nhé.';
+      else if (efMonths(S) < 3) el.textContent = 'Ưu tiên xây Quỹ Phòng Thân đủ 3–6 tháng tiền sống trước khi bão kinh tế tới.';
+      else el.textContent = 'Quỹ Phòng Thân đã vững — cho tiền tự đẻ ra tiền và giữ chữ Tín Sơn – Hải!';
     }
     function renderTicker() {
       const latest = S.consequences[0]; if (!latest) return;
@@ -2169,6 +2497,74 @@
       const titleEl = document.getElementById('sheet-title');
       const bodyEl = document.getElementById('sheet-body');
 
+      // ---------- SHEET: 🎓 BÀI TẬP 15 GIÂY (VỪA CHƠI VỪA HIỂU) ----------
+      if (id === 'learn') {
+        const doneCount = Object.keys(S.completedQuizzes || {}).length;
+        titleEl.textContent = `🎓 Thực Hành 15 Giây (${doneCount}/${EXERCISES.length})`;
+
+        if (S.activeQuizId) {
+          const ex = EXERCISES.find(e => e.id === S.activeQuizId);
+          if (ex) {
+            const fb = S.quizFeedback;
+            const nextUndone = EXERCISES.find(e => !S.completedQuizzes[e.id] && e.id !== ex.id);
+            bodyEl.innerHTML = `
+              <div class="row-between">
+                <button type="button" onclick="S.activeQuizId=null; S.quizFeedback=null; renderSheetBody();" class="btn-action" style="min-height:36px; padding:5px 10px;">← Danh sách</button>
+                <span class="pill pill-primary">${ex.host}</span>
+              </div>
+              <div class="info-soft stack-xs">
+                <div class="text-sm font-extrabold">${ex.title}</div>
+                <div class="text-xs muted">${ex.question}</div>
+              </div>
+              <div class="stack-xs">
+                ${ex.options.map((opt, idx) => `
+                  <button type="button" onclick="answerExercise('${ex.id}', ${idx})" class="btn-story-choice">
+                    <div class="text-xs font-bold">${String.fromCharCode(65 + idx)}. ${opt}</div>
+                    <span class="choice-arrow">›</span>
+                  </button>
+                `).join('')}
+              </div>
+              ${fb ? (fb.ok ? `
+                <div class="alert-box pill-success stack-xs fade-in">
+                  <div><strong>💡 À ha! Chính xác!</strong> ${fb.msg}</div>
+                  <div>${fb.firstTime ? `🎁 Đã cộng thưởng vào ván chơi: <strong>${fb.rewardText}</strong>` : '✓ Bạn đã hoàn thành bài này trước đó.'}</div>
+                  <div class="grid-2" style="padding-top:4px;">
+                    <button type="button" onclick="S.activeQuizId=null; S.quizFeedback=null; renderSheetBody();" class="btn-action">Về danh sách</button>
+                    ${nextUndone ? `<button type="button" onclick="openExercise('${nextUndone.id}')" class="btn-primary">Bài tiếp theo →</button>` : `<button type="button" onclick="closeSheet()" class="btn-primary">Quay lại chơi →</button>`}
+                  </div>
+                </div>
+              ` : `
+                <div class="alert-box pill-warn fade-in">
+                  <strong>💡 Chưa đúng lắm (không bị phạt đâu!):</strong> ${fb.msg}
+                </div>
+              `) : `<div class="text-xs muted text-center">Chọn sai không bị phạt — cứ thử thoải mái để hiểu bản chất!</div>`}
+            `;
+            return;
+          }
+        }
+
+        bodyEl.innerHTML = `
+          <div class="info-soft text-xs">
+            Mới làm quen quản lý tài chính? Làm nhanh mỗi bài <strong>15 giây</strong> bằng ví dụ đời thường — trả lời đúng nhận <strong>tiền &amp; chỉ số thưởng ngay</strong> trong game! (Đã rành có thể bỏ qua).
+          </div>
+          <div class="stack-xs">
+            ${EXERCISES.map(ex => {
+              const done = !!S.completedQuizzes[ex.id];
+              return `
+                <button type="button" onclick="openExercise('${ex.id}')" class="btn-action ${done ? 'selected' : ''} w-full" style="justify-content:space-between; text-align:left; padding:10px 12px;">
+                  <div class="min-w-0">
+                    <div class="text-xs font-extrabold">${done ? '✅ ' : '🎯 '}${ex.title}</div>
+                    <div class="text-xs muted" style="font-weight:500;">${ex.host} • Thưởng: ${ex.rewardText}</div>
+                  </div>
+                  <span class="choice-arrow">${done ? '✓' : '›'}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+        return;
+      }
+
       if (id === 'feed') {
         titleEl.textContent = '📜 Sổ Hậu Quả (Nhân → Quả)';
         bodyEl.innerHTML = S.consequences.map(item => {
@@ -2184,23 +2580,30 @@
         const salMul = (macro.id === 'lockdown' && S.difficulty === 'hardcore') ? 5500 : macro.salaryMulBps;
         const taxRes = calcVn2026NetSalary(pct(S.baseSalary, salMul), S.taxOptimized);
         const living = monthlyLivingCost(S), surplus = taxRes.net - living, l2 = S.layer2Open.budget;
+        const nextBudgetEx = EXERCISES.find(e => e.cat === 'budget' && !S.completedQuizzes[e.id]);
 
         bodyEl.innerHTML = `
+          ${nextBudgetEx ? `
+            <button type="button" onclick="openExercise('${nextBudgetEx.id}')" class="quiz-banner">
+              <span>🎓 Bài tập 15s: ${nextBudgetEx.title} (Nhận thưởng!)</span>
+              <span class="shrink-0">Thử ›</span>
+            </button>
+          ` : ''}
           <div class="info-soft stack-xs text-xs">
-            <div class="row-between"><span>Lương thực nhận (VN 2026):</span><strong>${fmtShort(taxRes.net)}</strong></div>
-            <div class="row-between"><span>Chi phí (${LIFESTYLES[S.lifestyle].name}${S.committedId ? ' • -20%' : ''}):</span><strong>${fmtShort(living)}</strong></div>
+            <div class="row-between"><span>Lương thực nhận (sau thuế &amp; BH):</span><strong>${fmtShort(taxRes.net)}</strong></div>
+            <div class="row-between"><span>Chi phí ăn ở (${LIFESTYLES[S.lifestyle].name}${S.committedId ? ' • -20%' : ''}):</span><strong>${fmtShort(living)}</strong></div>
             <div class="row-between" style="padding-top:6px; border-top:1px solid #cbd5e1;">
-              <span>Dư ròng dự kiến/thg:</span>
+              <span>Tiền dư dự kiến mỗi tháng:</span>
               <strong style="color:${surplus >= 0n ? '#059669' : '#dc2626'};">${surplus >= 0n ? '+' : ''}${fmtShort(surplus)}</strong>
             </div>
           </div>
           <div class="stack-xs">
-            <div class="text-xs font-bold">Gói tự trích phần dư (Layer 1)</div>
+            <div class="row-between"><span class="text-xs font-bold">Tự động cất phần dư mỗi tháng (Layer 1)</span>${helpBtn('ef')}</div>
             <div class="grid-3">
               ${Object.values(BUDGET_PRESETS).map(p => `
                 <button type="button" onclick="setBudgetPreset('${p.id}')" class="btn-action ${S.budgetPreset === p.id ? 'selected' : ''}" style="flex-direction:column; align-items:flex-start; padding:8px;">
                   <div class="text-xs font-extrabold">${p.name}</div>
-                  <div class="text-xs muted" style="font-weight:500;">DP ${p.efPct}% • ĐT ${p.invPct}%</div>
+                  <div class="text-xs muted" style="font-weight:500;">Phòng ${p.efPct}% • ĐT ${p.invPct}%</div>
                 </button>
               `).join('')}
             </div>
@@ -2210,6 +2613,7 @@
           </button>
           ${l2 ? `
             <div class="stack-sm fade-in">
+              <div class="row-between text-xs"><span class="font-bold">🏡 4 Bậc Lối Sống (Cẩn thận "Quen sướng khó khổ")</span>${helpBtn('ratchet')}</div>
               <div class="grid-2">
                 ${Object.values(LIFESTYLES).map(lf => `
                   <button type="button" onclick="setLifestyle('${lf.id}')" class="btn-action ${S.lifestyle === lf.id ? 'selected' : ''}" style="flex-direction:column; align-items:flex-start; text-align:left; padding:10px;">
@@ -2221,17 +2625,20 @@
               </div>
               <div class="info-soft stack-xs">
                 <div class="row-between text-xs"><span class="font-bold">🩺 Bảo hiểm Sức khỏe (+400k/thg)</span><strong style="color:${S.healthInsured ? '#059669' : '#d97706'};">${S.healthInsured ? 'ĐANG BẬT' : 'CHƯA MUA'}</strong></div>
-                <div class="text-xs muted">Giảm 75% hóa đơn viện phí đột xuất; không mua gánh gấp 2,5×!</div>
+                <div class="text-xs muted">Chiếc ô phòng bão: giảm 75% hóa đơn viện phí đột xuất; không mua gánh gấp 2,5×!</div>
                 <button type="button" onclick="toggleHealthInsurance()" class="btn-action w-full">${S.healthInsured ? 'Tắt bảo hiểm' : 'Mua bảo hiểm ngay (+400k/thg)'}</button>
               </div>
               <div class="info-soft stack-xs">
-                <div class="row-between text-xs"><span class="font-bold">📑 Tối ưu Thuế TNCN 2026</span><span>Thuế: <strong>${fmtShort(taxRes.pit)}/thg</strong></span></div>
-                <button type="button" onclick="activateTaxOptimizer()" ${S.taxOptimized ? 'disabled' : ''} class="btn-primary w-full">${S.taxOptimized ? '✓ Đã kích hoạt giảm trừ hợp pháp' : 'Kê khai giảm trừ hợp pháp (0 ₫)'}</button>
+                <div class="row-between text-xs">
+                  <span class="row-center font-bold">📑 Giảm Thuế Đóng Từ Lương ${helpBtn('tax')}</span>
+                  <span>Đang đóng: <strong>${fmtShort(taxRes.pit)}/thg</strong></span>
+                </div>
+                <button type="button" onclick="activateTaxOptimizer()" ${S.taxOptimized ? 'disabled' : ''} class="btn-primary w-full">${S.taxOptimized ? '✓ Đang hưởng giảm trừ hợp pháp' : 'Kê khai giảm trừ hợp pháp (0 ₫)'}</button>
               </div>
               <div class="info-soft stack-xs text-xs">
-                <div class="font-bold">🎚️ Chỉnh tay tỷ lệ tự trích (tổng ≤ 70%)</div>
-                <div><div class="row-between"><span>Quỹ Dự phòng:</span><strong>${S.efPct}%</strong></div><input type="range" min="0" max="55" value="${S.efPct}" oninput="updateCustomBudget('ef', this.value)" /></div>
-                <div><div class="row-between"><span>Đầu tư ETF tự động:</span><strong>${S.invPct}%</strong></div><input type="range" min="0" max="55" value="${S.invPct}" oninput="updateCustomBudget('inv', this.value)" /></div>
+                <div class="font-bold">🎚️ Chỉnh tay tỷ lệ tự cất (tổng ≤ 70%)</div>
+                <div><div class="row-between"><span>Quỹ Phòng Thân (đủ 6 thg tự chuyển sang đầu tư):</span><strong>${S.efPct}%</strong></div><input type="range" min="0" max="55" value="${S.efPct}" oninput="updateCustomBudget('ef', this.value)" /></div>
+                <div><div class="row-between"><span>Tự mua Giỏ 30 Công Ty Lớn:</span><strong>${S.invPct}%</strong></div><input type="range" min="0" max="55" value="${S.invPct}" oninput="updateCustomBudget('inv', this.value)" /></div>
               </div>
             </div>
           ` : ''}
@@ -2239,43 +2646,57 @@
       }
 
       else if (id === 'invest') {
-        titleEl.textContent = '📈 Đầu Tư, 5 Tài Sản & Margin';
+        titleEl.textContent = '📈 Cho Tiền Tự Đẻ Ra Tiền';
         const port = totalInvested(S), ltv = port > 0n ? Number(divRound(S.marginDebt * 100n, port)) : 0, l2 = S.layer2Open.invest;
+        const nextInvEx = EXERCISES.find(e => e.cat === 'invest' && !S.completedQuizzes[e.id]);
+
         bodyEl.innerHTML = `
+          ${nextInvEx ? `
+            <button type="button" onclick="openExercise('${nextInvEx.id}')" class="quiz-banner">
+              <span>🎓 Bài tập 15s: ${nextInvEx.title} (Có thưởng!)</span>
+              <span class="shrink-0">Thử ›</span>
+            </button>
+          ` : ''}
           <div class="info-soft stack-xs text-xs">
-            <div class="row-between"><span>Tổng danh mục đầu tư:</span><strong>${fmtShort(port)}</strong></div>
-            <div class="row-between"><span>Thu nhập thụ động ước tính:</span><strong style="color:#059669;">${fmtShort(monthlyPassiveIncome(S))}/thg</strong></div>
+            <div class="row-between"><span>Tổng tiền đang sinh lời:</span><strong>${fmtShort(port)}</strong></div>
+            <div class="row-between">
+              <span class="row-center">Tiền lãi tự nuôi mình mỗi tháng: ${helpBtn('fire')}</span>
+              <strong style="color:#059669;">${fmtShort(monthlyPassiveIncome(S))}/thg</strong>
+            </div>
             ${S.ccDebt > 0n ? `
               <div class="row-between" style="padding-top:6px; border-top:1px solid #cbd5e1;">
-                <span style="color:#dc2626; font-weight:700;">💳 Nợ thẻ (33%): ${fmtShort(S.ccDebt)}</span>
+                <span style="color:#dc2626; font-weight:700;">💳 Nợ thẻ (33%/năm): ${fmtShort(S.ccDebt)}</span>
                 <button type="button" onclick="payCreditCard()" class="btn-primary" style="min-height:36px; padding:6px 12px;">Trả ngay</button>
               </div>
             ` : ''}
           </div>
           <div class="grid-2">
-            <button type="button" onclick="quickTopUpEf(2000000)" ${S.cash < 2_000_000n ? 'disabled' : ''} class="btn-action">🛡️ +2 tr Dự phòng</button>
-            <button type="button" onclick="buyAsset('etf', 2000000)" ${S.cash < 2_000_000n ? 'disabled' : ''} class="btn-primary">📈 +2 tr Quỹ ETF</button>
+            <button type="button" onclick="quickTopUpEf(2000000)" ${S.cash < 2_000_000n ? 'disabled' : ''} class="btn-action">🛡️ +2 tr Phòng thân</button>
+            <button type="button" onclick="buyAsset('etf', 2000000)" ${S.cash < 2_000_000n ? 'disabled' : ''} class="btn-primary">📊 +2 tr Giỏ 30 Cty</button>
           </div>
-          ${S.cash >= 7_000_000n ? `<button type="button" onclick="investIdleCash()" class="btn-action selected w-full">⚡ Đầu tư nhanh tiền mặt dư (${fmtShort(S.cash - 5_000_000n)}) vào ETF</button>` : ''}
+          ${S.cash >= 7_000_000n ? `<button type="button" onclick="investIdleCash()" class="btn-action selected w-full">⚡ Bỏ nhanh tiền dư (${fmtShort(S.cash - 5_000_000n)}) vào Giỏ 30 Công Ty Lớn</button>` : ''}
           <button type="button" onclick="toggleLayer2('invest')" class="btn-expander">
-            <span>${l2 ? '▴ Thu gọn 5 Tài sản & Margin 1:2' : '▾ Đào sâu: 5 Lớp Tài Sản, Margin 1:2 & Tái Cân Bằng'}</span><span>Layer 2</span>
+            <span>${l2 ? '▴ Thu gọn 5 Kênh Đầu Tư & Vay Mua Cổ Phiếu' : '▾ Đào sâu: 5 Kênh Đầu Tư & Vay Mua Cổ Phiếu (×2)'}</span><span>Layer 2</span>
           </button>
           ${l2 ? `
             <div class="stack-sm fade-in">
               <div class="info-soft row-between text-xs" style="${S.tradesThisMonth >= 3 ? 'background:#fef3c7; border-color:#f59e0b;' : ''}">
-                <span>Nhịp lệnh tháng này: <strong>${S.tradesThisMonth}/3</strong></span>
-                <span class="muted">${S.tradesThisMonth >= 4 ? '⚠️ Overtrading!' : '>3 lệnh sẽ tụt HP & lương'}</span>
+                <span class="row-center">Số lần mua/bán tháng này: <strong>${S.tradesThisMonth}/3</strong> ${helpBtn('overtrade')}</span>
+                <span class="muted">${S.tradesThisMonth >= 4 ? '⚠️ Lướt sóng quá tay!' : '>3 lần sẽ tụt HP & lương'}</span>
               </div>
               ${[
-                { k: 'etf', name: '📊 Quỹ ETF Chỉ số', tag: 'Phí 0,15% • Bền bỉ', step: 3_000_000n },
-                { k: 'bond', name: '🏛️ Trái phiếu', tag: 'Ổn định 6,5%/năm', step: 3_000_000n },
-                { k: 'gold', name: '🪙 Vàng vật chất', tag: 'Trú ẩn • Spread 3,6%', step: 4_000_000n },
-                { k: 'sonRe', name: '🏔️ Địa ốc Sơn Cư', tag: '+2 Sơn • Bán gấp -15%', step: 5_000_000n },
-                { k: 'haiTech', name: '🌊 CP Hải Triều', tag: '+2 Hải • Sóng cực mạnh', step: 4_000_000n },
+                { k: 'etf', name: '📊 Giỏ 30 Công Ty Lớn (ETF)', help: 'etf', tag: 'Phí siêu rẻ 0,15% • Bền bỉ dài hạn', step: 3_000_000n },
+                { k: 'bond', name: '🏛️ Gửi An Toàn (Trái phiếu)', help: 'bond', tag: 'Lãi đều ~6,5%/năm • Ít rung lắc', step: 3_000_000n },
+                { k: 'gold', name: '🪙 Vàng vật chất', help: 'gold', tag: 'Trú ẩn • Phí chênh mua–bán 3,6%', step: 4_000_000n },
+                { k: 'sonRe', name: '🏔️ Địa ốc Sơn Cư', help: null, tag: '+2 Sơn • Cho thuê đều • Bán gấp -15%', step: 5_000_000n },
+                { k: 'haiTech', name: '🌊 Cổ phiếu Hải Triều', help: null, tag: '+2 Hải • Lên mạnh nhưng rớt cũng sâu', step: 4_000_000n },
               ].map(a => `
                 <div class="info-soft row-between">
                   <div class="min-w-0">
-                    <div class="text-xs font-bold">${a.name}: <span style="color:var(--primary,#0f766e);">${fmtShort(S.assets[a.k])}</span></div>
+                    <div class="row-center text-xs font-bold">
+                      <span class="truncate">${a.name}: <span style="color:var(--primary,#0f766e);">${fmtShort(S.assets[a.k])}</span></span>
+                      ${a.help ? helpBtn(a.help) : ''}
+                    </div>
                     <div class="text-xs muted">${a.tag}</div>
                   </div>
                   <div class="row-center shrink-0" style="gap:6px;">
@@ -2285,12 +2706,15 @@
                 </div>
               `).join('')}
               <div class="info-soft stack-xs">
-                <div class="row-between text-xs"><span class="font-bold">⚡ Margin 1:2 (13%/năm)</span><strong style="color:${ltv >= 55 ? '#dc2626' : '#475569'};">Nợ: ${fmtShort(S.marginDebt)} (LTV ${ltv}%)</strong></div>
-                <div class="text-xs muted">LTV &gt; 72% khi thị trường sụt sâu sẽ kích hoạt <strong>MARGIN CALL cưỡng bức</strong>!</div>
+                <div class="row-between text-xs">
+                  <span class="row-center font-bold">⚡ Vay Mua Cổ Phiếu (×2) ${helpBtn('margin')}</span>
+                  <strong style="color:${ltv >= 55 ? '#dc2626' : '#475569'};">Nợ: ${fmtShort(S.marginDebt)} (Báo đỏ ${ltv}%)</strong>
+                </div>
+                <div class="text-xs muted">Lãi vay 13%/năm. Vượt mức báo đỏ &gt;72% khi thị trường rơi sẽ bị <strong>ÉP BÁN THÁO ĐÚNG ĐÁY</strong>!</div>
                 <div class="grid-3">
                   <button type="button" onclick="borrowMargin(5000000)" ${port <= S.marginDebt ? 'disabled' : ''} class="btn-action">Vay +5 tr</button>
                   <button type="button" onclick="repayMargin(5000000)" ${S.marginDebt <= 0n || S.cash <= 0n ? 'disabled' : ''} class="btn-action">Trả nợ</button>
-                  <button type="button" onclick="rebalancePortfolio()" ${(S.assets.haiTech + S.assets.sonRe) < 4_000_000n ? 'disabled' : ''} class="btn-primary" style="padding:8px;">⚖️ Cân bằng</button>
+                  <button type="button" onclick="rebalancePortfolio()" ${(S.assets.haiTech + S.assets.sonRe) < 4_000_000n ? 'disabled' : ''} class="btn-primary" style="padding:8px;">⚖️ Chốt về két</button>
                 </div>
               </div>
             </div>
@@ -2410,22 +2834,22 @@
       }
 
       else if (id === 'ledger') {
-        titleEl.textContent = '📊 Sổ Cái & Mô Phỏng 5 Năm';
+        titleEl.textContent = '📊 Sổ Cái & Dự Báo 5 Năm';
         const nw = netWorth(S), recent = S.history.slice(-6).reverse();
         bodyEl.innerHTML = `
           <div class="grid-2 text-xs">
-            <div class="info-soft"><div class="muted">Tài sản ròng</div><div class="text-sm font-extrabold">${fmtShort(nw)}</div></div>
-            <div class="info-soft"><div class="muted">Điểm CIC</div><div class="text-sm font-extrabold">${S.cic} / 850</div></div>
-            <div class="info-soft"><div class="muted">Mục tiêu FIRE</div><div class="text-sm font-extrabold">${fmtShort(monthlyLivingCost(S) * 200n)}</div></div>
-            <div class="info-soft"><div class="muted">Cám dỗ / Mê tín</div><div class="text-sm font-extrabold">${S.temptation} / ${S.superstition}</div></div>
+            <div class="info-soft"><div class="muted">Tổng tài sản sạch nợ</div><div class="text-sm font-extrabold">${fmtShort(nw)}</div></div>
+            <div class="info-soft"><div class="row-between"><span class="muted">Uy tín vay NH</span>${helpBtn('cic')}</div><div class="text-sm font-extrabold">${S.cic} / 850</div></div>
+            <div class="info-soft"><div class="row-between"><span class="muted">Mục tiêu Tự nuôi mình</span>${helpBtn('fire')}</div><div class="text-sm font-extrabold">${fmtShort(monthlyLivingCost(S) * 200n)}</div></div>
+            <div class="info-soft"><div class="muted">Bài tập đã học</div><div class="text-sm font-extrabold">${Object.keys(S.completedQuizzes || {}).length} / ${EXERCISES.length} bài</div></div>
           </div>
           <div class="info-soft stack-xs">
-            <div class="row-between text-xs"><span class="font-bold">📈 What-If 5 năm tới</span><span class="muted">Kỷ luật vs Trượt lối sống</span></div>
+            <div class="row-between text-xs"><span class="font-bold">📈 Dự báo tài sản 5 năm tới</span><span class="muted">Kỷ luật vs Chi tiêu phung phí</span></div>
             <canvas id="whatif-canvas" style="width:100%; height:112px; display:block;"></canvas>
           </div>
           <div class="stack-xs">
-            <div class="text-xs font-bold">Lịch sử sổ cái gần nhất</div>
-            ${recent.map(h => `<div class="info-soft row-between text-xs"><span><strong>Thg ${h.month}</strong> • Net ${fmtShort(h.netSalary)}</span><span>TS <strong>${fmtShort(h.netWorth)}</strong></span></div>`).join('') || '<div class="text-xs muted">Chưa có dữ liệu tháng.</div>'}
+            <div class="text-xs font-bold">Lịch sử thu chi gần nhất</div>
+            ${recent.map(h => `<div class="info-soft row-between text-xs"><span><strong>Thg ${h.month}</strong> • Lương ${fmtShort(h.netSalary)}</span><span>TS <strong>${fmtShort(h.netWorth)}</strong></span></div>`).join('') || '<div class="text-xs muted">Chưa có dữ liệu tháng.</div>'}
           </div>
         `;
         requestAnimationFrame(drawWhatIfChart);
