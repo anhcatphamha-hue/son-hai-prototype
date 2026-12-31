@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Sơn – Hải: Lộ Trình Tự Do (Mobile v3.4)</title>
+  <title>Sơn – Hải: Lộ Trình Tự Do (Mobile v3.5)</title>
   <style>
     /* 100% Standalone CSS with Antigravity semantic var() + crisp external browser fallbacks */
     *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -522,51 +522,191 @@
       cursor: pointer;
     }
 
-    /* Interactive Beginner Tutorial (v3.4) */
+    /* Interactive Visual-Novel Storytelling Tutorial (v3.5) */
     .tut-header {
       position: sticky;
       top: 0;
       z-index: 25;
       background-color: var(--background, #f1f5f2);
-      padding: 10px 0 8px;
+      padding: 8px 0 7px;
       border-bottom: 1px solid var(--border, #dde5df);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .tut-progress-track {
       width: 100%;
-      height: 7px;
+      height: 6px;
       border-radius: 999px;
       background-color: #dbe5df;
       overflow: hidden;
-      margin-top: 7px;
+      margin-top: 6px;
     }
     .tut-progress-fill {
       height: 100%;
       border-radius: 999px;
       background: linear-gradient(90deg, #0f766e, #10b981);
-      transition: width 0.25s ease;
+      transition: width 0.3s ease;
     }
-    .tut-guide-box {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      padding: 11px 12px;
-      border-radius: 14px;
-      background-color: #ecfdf5;
-      border: 1.5px solid #a7f3d0;
+    .tut-vn-stage {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid #cbd5e1;
+      background-color: #0f172a;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+      margin-bottom: 10px;
     }
-    .tut-avatar {
-      width: 38px;
-      height: 38px;
+    .tut-vn-badge {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      padding: 4px 9px;
       border-radius: 999px;
-      background-color: #0f766e;
+      background-color: rgba(15, 23, 42, 0.72);
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .tut-vn-speaker {
+      position: absolute;
+      bottom: 9px;
+      left: 9px;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background-color: rgba(15, 118, 110, 0.92);
       color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+    }
+    .tut-vn-mood {
+      position: absolute;
+      bottom: 9px;
+      right: 9px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.88);
+      color: #0f172a;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .tut-dialogue-box {
+      position: relative;
+      padding: 13px 14px;
+      border-radius: 16px;
+      background-color: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #0f172a;
+    }
+    .tut-dialogue-box::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 28px;
+      width: 14px;
+      height: 14px;
+      background-color: #ffffff;
+      border-left: 1.5px solid #cbd5e1;
+      border-top: 1.5px solid #cbd5e1;
+      transform: rotate(45deg);
+    }
+    .tut-player-bubble {
+      align-self: flex-end;
+      max-width: 92%;
+      margin-left: auto;
+      padding: 10px 12px;
+      border-radius: 14px 14px 4px 14px;
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.22);
+    }
+    .tut-reply-box {
+      padding: 12px 13px;
+      border-radius: 14px 14px 14px 4px;
+      background-color: #ecfdf5;
+      border: 1.5px solid #86efac;
+      color: #064e3b;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .tut-reply-box.warn {
+      background-color: #fff7ed;
+      border-color: #fdba74;
+      color: #7c2d12;
+    }
+    .tut-sticky-note {
+      padding: 11px 13px;
+      border-radius: 13px;
+      background-color: #fefce8;
+      border: 1.5px dashed #eab308;
+      color: #713f12;
+      font-size: 12.5px;
+      line-height: 1.52;
+    }
+    .tut-choice-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 13px;
+      border: 1.5px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.42;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .tut-choice-btn:active { transform: scale(0.985); }
+    .tut-choice-btn.selected {
+      border-color: #0f766e;
+      background-color: #ecfdf5;
+      color: #065f46;
+    }
+    .tut-nick-row {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 19px;
-      flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .tut-nick-input {
+      flex: 1;
+      min-width: 105px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    .tut-chip {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tut-chip.active {
+      border-color: #0f766e;
+      background: #0f766e;
+      color: #ffffff;
     }
     .tut-term-card {
       padding: 12px;
@@ -574,17 +714,8 @@
       background-color: #ffffff;
       border: 1px solid var(--border, #dde5df);
     }
-    .tut-why-box {
-      padding: 10px 12px;
-      border-radius: 12px;
-      background-color: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #78350f;
-      font-size: 12.5px;
-      line-height: 1.5;
-    }
     .tut-sandbox {
-      padding: 12px;
+      padding: 11px 12px;
       border-radius: 14px;
       background-color: #f8faf9;
       border: 1.5px dashed #0f766e;
@@ -593,10 +724,10 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .tut-wallet-pill {
-      padding: 7px 8px;
+      padding: 7px 6px;
       border-radius: 10px;
       background-color: #ffffff;
       border: 1px solid #dde5df;
@@ -671,21 +802,29 @@
       • <strong>Android:</strong> Mở file bằng <strong>Chrome</strong>.
     </div>
 
-    <!-- ==================== 0. INTERACTIVE BEGINNER TUTORIAL (8 CHẶNG NHẬP MÔN) ==================== -->
+    <!-- ==================== 0. VISUAL-NOVEL ROLEPLAY TUTORIAL (8 CẢNH NHẬP MÔN) ==================== -->
     <div id="tutorial-screen" class="hidden page-pad fade-in">
       <div class="tut-header">
         <div class="row-between" style="gap:8px;">
           <div class="row-center" style="gap:6px;">
-            <span class="pill pill-primary">🎓 NHẬP MÔN TÀI CHÍNH</span>
-            <span id="tut-step-label" class="text-xs font-extrabold muted">Chặng 1/8</span>
+            <span class="pill pill-primary">☕ CHUYỆN ĐÊM TRƯỚC 72 THÁNG</span>
+            <span id="tut-step-label" class="text-xs font-extrabold muted">Cảnh 1/8</span>
           </div>
-          <button id="tut-skip-btn" type="button" onclick="finishTutorial(true)" class="btn-action" style="min-height:32px; padding:4px 10px; font-size:12px;">
+          <button id="tut-skip-btn" type="button" onclick="finishTutorial(true)" class="btn-action" style="min-height:30px; padding:4px 10px; font-size:12px;">
             Bỏ qua ›
           </button>
         </div>
         <div class="tut-progress-track">
           <div id="tut-progress-fill" class="tut-progress-fill" style="width:12.5%;"></div>
         </div>
+      </div>
+
+      <!-- Animated Pop-up Character Visual Novel Stage -->
+      <div id="tut-vn-stage" class="tut-vn-stage">
+        <canvas id="tut-scene-canvas" style="width:100%; height:168px; display:block;"></canvas>
+        <span id="tut-scene-badge" class="tut-vn-badge">☕ Quán cà phê ven sông</span>
+        <span id="tut-speaker-tag" class="tut-vn-speaker">📰 Minh Khuê</span>
+        <span id="tut-mood-tag" class="tut-vn-mood">Mỉm cười</span>
       </div>
 
       <div id="tut-wallet-wrap" class="tut-wallet-strip hidden"></div>
@@ -698,7 +837,7 @@
     <div id="setup-screen" class="page-pad fade-in">
       <div class="info-card stack-md">
         <div class="stack-xs">
-          <div class="pill pill-primary">⛰️ SƠN – HẢI • 18+ • MOBILE v3.4</div>
+          <div class="pill pill-primary">⛰️ SƠN – HẢI • 18+ • MOBILE v3.5</div>
           <h1 class="text-xl font-extrabold" style="margin: 4px 0 0;">Sơn – Hải: Lộ Trình Tự Do</h1>
           <p class="text-xs muted" style="margin: 0;">
             Từ hai bàn tay trắng học cách quản tiền dễ hiểu, vượt bão kinh tế và làm chủ cuộc đời trong 72 tháng.
@@ -708,8 +847,8 @@
         <!-- Beginner Tutorial Re-open Banner -->
         <button id="setup-tut-btn" type="button" onclick="openTutorial('setup')" class="tut-banner-btn">
           <div class="stack-xs" style="gap:2px;">
-            <div class="text-xs font-extrabold">🎓 Màn Hướng Dẫn Nhập Môn (8 bước • 3 phút)</div>
-            <div id="setup-tut-sub" class="text-xs" style="color:#0f766e;">Chưa từng học quản lý tài chính? Xem &amp; thử tay từng nguyên tắc trước khi chơi!</div>
+            <div class="text-xs font-extrabold">☕ Chơi Màn Nhập Môn Kể Chuyện (8 cảnh • 3 phút)</div>
+            <div id="setup-tut-sub" class="text-xs" style="color:#0f766e;">Trò chuyện cùng Minh Khuê &amp; Thiên Ân để tự soi thói quen tiền bạc trước khi chơi!</div>
           </div>
           <span class="text-base font-extrabold shrink-0">›</span>
         </button>
@@ -4096,21 +4235,33 @@
     }
 
     // =========================================================================
-    // 11. INTERACTIVE BEGINNER TUTORIAL (8 CHẶNG NHẬP MÔN TÀI CHÍNH CÁ NHÂN)
+    // 11. VISUAL-NOVEL STORYTELLING & SOCRATIC ROLEPLAY TUTORIAL (8 CẢNH • v3.5)
     // =========================================================================
-    const TUTORIAL_DONE_KEY = 'son_hai_mobile_v34_tut_done';
+    const TUTORIAL_DONE_KEY = 'son_hai_mobile_v35_tut_done';
     const TUT_TOTAL = 8;
     const tutState = {
       step: 0,
       returnTo: 'setup',
-      goal: null,
-      splitChoice: null,
-      efChoice: null,
+      nick: 'bạn',
+      // Self-reflection roleplay answers per scene (null = hasn't answered yet -> NO spoiler/lecture shown!)
+      answers: [null, null, null, null, null, null, null, 'ready'],
       investYears: 6,
       lifestyleMode: 'standard',
-      scamChoice: null,
-      motto: null,
+      // Visual-novel character pop-up animation state
+      popStartTs: 0,
+      activeChar: 'khue',
+      activeMood: 'warm',
+      rafId: 0,
     };
+
+    function escHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function tutName() {
+      const clean = String(tutState.nick || '').trim();
+      return escHtml(clean ? clean.slice(0, 16) : 'bạn');
+    }
 
     function isTutorialDone() {
       try { return window.localStorage.getItem(TUTORIAL_DONE_KEY) === '1'; } catch (_) { return false; }
@@ -4120,10 +4271,34 @@
       const sub = document.getElementById('setup-tut-sub');
       if (!sub) return;
       if (isTutorialDone()) {
-        sub.textContent = '✓ Đã hoàn thành nhập môn • Bấm nếu muốn ôn lại các thuật ngữ & cách chơi.';
+        sub.textContent = '✓ Đã trò chuyện xong • Bấm nếu muốn chơi lại màn kể chuyện nhập môn.';
       } else {
-        sub.textContent = 'Chưa từng học quản lý tài chính? Xem & thử tay từng nguyên tắc trước khi chơi!';
+        sub.textContent = 'Trò chuyện cùng Minh Khuê & Thiên Ân để tự soi thói quen tiền bạc trước khi chơi!';
       }
+    }
+
+    function stopTutCanvasLoop() {
+      if (tutState.rafId) {
+        try { cancelAnimationFrame(tutState.rafId); } catch (_) {}
+        tutState.rafId = 0;
+      }
+    }
+
+    function startTutCanvasLoop() {
+      stopTutCanvasLoop();
+      function tick(ts) {
+        const screen = document.getElementById('tutorial-screen');
+        if (!screen || screen.classList.contains('hidden')) { tutState.rafId = 0; return; }
+        drawTutorialStage(ts || (typeof performance !== 'undefined' ? performance.now() : Date.now()));
+        tutState.rafId = requestAnimationFrame(tick);
+      }
+      tutState.rafId = requestAnimationFrame(tick);
+    }
+
+    function triggerTutPop(charId, mood) {
+      tutState.activeChar = charId;
+      tutState.activeMood = mood;
+      tutState.popStartTs = (typeof performance !== 'undefined' ? performance.now() : Date.now());
     }
 
     function openTutorial(returnTo = 'setup', silent = false) {
@@ -4139,11 +4314,13 @@
       document.getElementById('game-screen').classList.add('hidden');
       document.getElementById('ending-screen').classList.add('hidden');
       document.getElementById('tutorial-screen').classList.remove('hidden');
-      renderTutorialStep();
+      renderTutorialStep(true);
+      startTutCanvasLoop();
       try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {}
     }
 
     function finishTutorial(skipped = false) {
+      stopTutCanvasLoop();
       try { window.localStorage.setItem(TUTORIAL_DONE_KEY, '1'); } catch (_) {}
       refreshSetupTutorialBadge();
       document.getElementById('tutorial-screen').classList.add('hidden');
@@ -4164,53 +4341,314 @@
       if (next >= TUT_TOTAL) { finishTutorial(false); return; }
       tutState.step = next;
       playTone('click');
-      renderTutorialStep();
+      renderTutorialStep(true);
       try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {}
     }
 
-    function tutPickGoal(id) { tutState.goal = id; playTone('good'); renderTutorialStep(); }
-    function tutPickSplit(id) { tutState.splitChoice = id; playTone(id === 'pay_self' ? 'coin' : 'warn'); renderTutorialStep(); }
-    function tutPickEf(id) { tutState.efChoice = id; playTone(id === 'ef' ? 'good' : 'warn'); renderTutorialStep(); }
-    function tutSetYears(y) { tutState.investYears = y; playTone('click'); renderTutorialStep(); }
-    function tutSetLifestyle(mode) { tutState.lifestyleMode = mode; playTone(mode === 'standard' ? 'good' : 'warn'); renderTutorialStep(); }
-    function tutPickScam(id) { tutState.scamChoice = id; playTone(id === 'safe' ? 'milestone' : 'warn'); renderTutorialStep(); }
-    function tutPickMotto(id) { tutState.motto = id; playTone('good'); renderTutorialStep(); }
+    function tutSetNick(val) {
+      tutState.nick = String(val || '').trim().slice(0, 16) || 'bạn';
+      // Refresh dialogue text cleanly without losing focus if typing from chip
+      renderTutorialStep(false);
+    }
 
-    function renderTutorialStep() {
+    function tutPickAnswer(stepIdx, choiceId, tone, reactChar, reactMood) {
+      tutState.answers[stepIdx] = choiceId;
+      if (stepIdx === 4 && choiceId === 'lux') tutState.lifestyleMode = 'luxury';
+      if (stepIdx === 4 && (choiceId === 'bal' || choiceId === 'same')) tutState.lifestyleMode = 'standard';
+      playTone(tone || 'good');
+      triggerTutPop(reactChar || tutState.activeChar, reactMood || 'warm');
+      renderTutorialStep(false);
+    }
+
+    function tutResetAnswer(stepIdx) {
+      tutState.answers[stepIdx] = null;
+      playTone('click');
+      renderTutorialStep(true);
+    }
+
+    function tutSetYears(y) { tutState.investYears = y; playTone('click'); renderTutorialStep(false); }
+    function tutSetLifestyle(mode) {
+      tutState.lifestyleMode = mode;
+      playTone(mode === 'standard' ? 'good' : 'warn');
+      triggerTutPop('khue', mode === 'standard' ? 'proud' : 'concerned');
+      renderTutorialStep(false);
+    }
+
+    function getTutSceneMeta(step) {
+      const ans = tutState.answers[step];
+      if (step === 0) return { bg: 'cafe', badge: '☕ Quán cà phê ven sông • 20:30', char: 'khue', speaker: '📰 Minh Khuê • Bạn thân', mood: ans ? 'warm' : 'curious', moodLabel: ans ? 'Đồng cảm' : 'Ghé sát hỏi chuyện' };
+      if (step === 1) {
+        const mood = !ans ? 'curious' : (ans === 'spend' || ans === 'extreme' ? 'concerned' : 'proud');
+        return { bg: 'payday', badge: '💸 Sáng mùng 5 • Tinh tinh có lương', char: 'khue', speaker: '📰 Minh Khuê', mood, moodLabel: !ans ? 'Tò mò' : mood === 'proud' ? 'Tán thưởng' : 'Mỉm cười nhắc nhẹ' };
+      }
+      if (step === 2) {
+        const mood = !ans ? 'concerned' : (ans === 'ef' ? 'proud' : 'warm');
+        return { bg: 'rain', badge: '🌧️ Đêm mưa 22:15 • Xe hỏng & cơn sốt', char: 'an', speaker: '🩺 Bác sĩ Thiên Ân', mood, moodLabel: !ans ? 'Vừa hết ca trực' : mood === 'proud' ? 'Nhẹ nhõm' : 'Chân thành chia sẻ' };
+      }
+      if (step === 3) {
+        const mood = !ans ? 'curious' : (ans === 'allin' || ans === 'cash' ? 'concerned' : 'proud');
+        return { bg: 'sunrise', badge: '🍜 Câu chuyện tô phở & quả cầu tuyết', char: 'khue', speaker: '📰 Minh Khuê', mood, moodLabel: !ans ? 'Đặt câu hỏi mở' : mood === 'proud' ? 'Rạng rỡ' : 'Kể chuyện đời thật' };
+      }
+      if (step === 4) {
+        const mood = !ans ? 'amused' : (ans === 'lux' ? 'concerned' : 'proud');
+        return { bg: 'party', badge: '🥂 Ngày tăng lương lên 25 triệu', char: 'khue', speaker: '📰 Minh Khuê', mood, moodLabel: !ans ? 'Cười tủm tỉm' : mood === 'proud' ? 'Gật gù khen' : 'Chỉ lên đồng hồ' };
+      }
+      if (step === 5) {
+        if (!ans) return { bg: 'call', badge: '📱 23:10 • Cuộc gọi lạ "Kèo thơm 28%"', char: 'broker', speaker: '🕶️ Gã môi giới lạ mặt', mood: 'smug', moodLabel: 'Rỉ tai ngọt ngào' };
+        return { bg: 'call_safe', badge: '🛡️ Minh Khuê chen ngang phân tích', char: 'khue', speaker: '📰 Minh Khuê', mood: ans === 'jump' ? 'concerned' : 'proud', moodLabel: ans === 'jump' ? 'Kéo tay kịp lúc!' : 'Giơ ngón cái!' };
+      }
+      if (step === 6) {
+        return { bg: 'dawn', badge: '🌤️ Bình minh trước phòng trực', char: 'an', speaker: '🩺 Bác sĩ Thiên Ân', mood: ans ? 'warm' : 'curious', moodLabel: ans ? 'Trân trọng' : 'Hỏi thật lòng' };
+      }
+      return { bg: 'gate', badge: '🌅 Cánh cổng 72 Tháng mở ra', char: 'both', speaker: '📰 Minh Khuê & 🩺 Thiên Ân', mood: 'celebrate', moodLabel: 'Chúc lên đường!' };
+    }
+
+    function drawTutCharacterFigure(ctx, charId, cx, baseY, mood, t) {
+      const bob = Math.sin(t * 0.0032) * 2.5;
+      const y = baseY + bob;
+
+      // Soft spotlight aura behind character
+      const auraColor = charId === 'broker' ? 'rgba(239,68,68,0.22)' : charId === 'an' ? 'rgba(56,189,248,0.24)' : 'rgba(16,185,129,0.24)';
+      const grad = ctx.createRadialGradient(cx, y - 58, 8, cx, y - 58, 66);
+      grad.addColorStop(0, auraColor);
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath(); ctx.arc(cx, y - 58, 66, 0, Math.PI * 2); ctx.fill();
+
+      // Torso / outfit
+      ctx.save();
+      if (charId === 'khue') {
+        // Teal journalist blazer + cream inner top
+        ctx.fillStyle = '#0f766e';
+        fillRoundRect(ctx, cx - 36, y - 48, 72, 62, 22);
+        ctx.fillStyle = '#fef3c7';
+        ctx.beginPath(); ctx.moveTo(cx - 12, y - 48); ctx.lineTo(cx + 12, y - 48); ctx.lineTo(cx, y - 16); ctx.closePath(); ctx.fill();
+        // Little press badge
+        ctx.fillStyle = '#f59e0b';
+        fillRoundRect(ctx, cx + 12, y - 34, 14, 9, 3);
+      } else if (charId === 'an') {
+        // Crisp white doctor coat + blue scrub + stethoscope
+        ctx.fillStyle = '#f8fafc';
+        fillRoundRect(ctx, cx - 38, y - 48, 76, 62, 22);
+        ctx.fillStyle = '#0284c7';
+        ctx.beginPath(); ctx.moveTo(cx - 13, y - 48); ctx.lineTo(cx + 13, y - 48); ctx.lineTo(cx, y - 14); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.arc(cx, y - 36, 17, 0.25, Math.PI - 0.25); ctx.stroke();
+        ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.arc(cx + 15, y - 24, 4.2, 0, Math.PI * 2); ctx.fill();
+      } else {
+        // Dark broker suit + flashy gold tie
+        ctx.fillStyle = '#1e293b';
+        fillRoundRect(ctx, cx - 38, y - 48, 76, 62, 20);
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath(); ctx.moveTo(cx - 11, y - 48); ctx.lineTo(cx + 11, y - 48); ctx.lineTo(cx, y - 18); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#eab308';
+        ctx.beginPath(); ctx.moveTo(cx, y - 44); ctx.lineTo(cx + 5, y - 22); ctx.lineTo(cx, y - 14); ctx.lineTo(cx - 5, y - 22); ctx.closePath(); ctx.fill();
+      }
+
+      // Neck
+      ctx.fillStyle = '#f5cba7';
+      fillRoundRect(ctx, cx - 8, y - 59, 16, 14, 5);
+
+      // Hair back (for Minh Khue bob)
+      if (charId === 'khue') {
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath(); ctx.arc(cx, y - 80, 29, 0, Math.PI * 2); ctx.fill();
+        fillRoundRect(ctx, cx - 29, y - 82, 58, 30, 12);
+      }
+
+      // Head
+      ctx.fillStyle = '#fde0c4';
+      ctx.beginPath(); ctx.arc(cx, y - 78, 24, 0, Math.PI * 2); ctx.fill();
+
+      // Hair front
+      ctx.fillStyle = charId === 'broker' ? '#0f172a' : charId === 'an' ? '#334155' : '#1e293b';
+      ctx.beginPath();
+      ctx.arc(cx, y - 84, 24, Math.PI * 1.05, Math.PI * 1.95);
+      ctx.fill();
+      if (charId === 'khue') {
+        ctx.beginPath(); ctx.moveTo(cx - 22, y - 88); ctx.quadraticCurveTo(cx - 6, y - 72, cx + 10, y - 92); ctx.fill();
+      }
+
+      // Blush cheeks for friendly moods
+      if (charId !== 'broker' && (mood === 'warm' || mood === 'proud' || mood === 'celebrate')) {
+        ctx.fillStyle = 'rgba(244, 114, 182, 0.28)';
+        ctx.beginPath(); ctx.ellipse(cx - 13, y - 72, 4.5, 2.5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(cx + 13, y - 72, 4.5, 2.5, 0, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Eyes / Sunglasses
+      if (charId === 'broker') {
+        ctx.fillStyle = '#0f172a';
+        fillRoundRect(ctx, cx - 19, y - 85, 16, 9, 3);
+        fillRoundRect(ctx, cx + 3, y - 85, 16, 9, 3);
+        ctx.strokeStyle = '#eab308'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(cx - 3, y - 81); ctx.lineTo(cx + 3, y - 81); ctx.stroke();
+      } else {
+        const blink = (Math.floor(t / 3200) !== Math.floor((t - 130) / 3200));
+        ctx.strokeStyle = '#0f172a'; ctx.fillStyle = '#0f172a'; ctx.lineWidth = 2;
+        if (mood === 'proud' || mood === 'celebrate' || blink) {
+          ctx.beginPath(); ctx.arc(cx - 9, y - 79, 4, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();
+          ctx.beginPath(); ctx.arc(cx + 9, y - 79, 4, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();
+        } else {
+          ctx.beginPath(); ctx.arc(cx - 9, y - 80, 2.6, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(cx + 9, y - 80, 2.6, 0, Math.PI * 2); ctx.fill();
+        }
+        // Eyebrows
+        ctx.lineWidth = 1.6;
+        if (mood === 'concerned') {
+          ctx.beginPath(); ctx.moveTo(cx - 14, y - 86); ctx.lineTo(cx - 5, y - 89); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(cx + 14, y - 86); ctx.lineTo(cx + 5, y - 89); ctx.stroke();
+        } else if (mood === 'curious') {
+          ctx.beginPath(); ctx.moveTo(cx - 14, y - 87); ctx.lineTo(cx - 5, y - 87); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(cx + 5, y - 89); ctx.lineTo(cx + 14, y - 86); ctx.stroke();
+        }
+      }
+
+      // Mouth based on mood
+      ctx.strokeStyle = '#7c2d12'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      if (mood === 'concerned') {
+        ctx.arc(cx, y - 64, 5, Math.PI * 1.15, Math.PI * 1.85);
+      } else if (mood === 'smug') {
+        ctx.moveTo(cx - 6, y - 67); ctx.quadraticCurveTo(cx + 3, y - 64, cx + 9, y - 70);
+      } else if (mood === 'proud' || mood === 'celebrate') {
+        ctx.arc(cx, y - 70, 7, 0.15, Math.PI - 0.15);
+      } else {
+        ctx.arc(cx, y - 70, 5.5, 0.2, Math.PI - 0.2);
+      }
+      ctx.stroke();
+
+      // Mood floating icon prop
+      const prop = mood === 'proud' ? '✨' : mood === 'celebrate' ? '🎉' : mood === 'concerned' ? '💭' : mood === 'smug' ? '💸' : mood === 'curious' ? '❓' : '☕';
+      ctx.font = '18px sans-serif';
+      ctx.fillText(prop, cx + 32, y - 92 + Math.sin(t * 0.005) * 3);
+      ctx.restore();
+    }
+
+    function drawTutorialStage(ts) {
+      const canvas = document.getElementById('tut-scene-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (!rect || rect.width === 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.round(rect.width), h = Math.round(rect.height || 168);
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr; canvas.height = h * dpr;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      const meta = getTutSceneMeta(tutState.step);
+      const t = ts || 1000;
+
+      // Scene backdrop gradient
+      const bgPalettes = {
+        cafe:      ['#1e293b', '#334155', '#451a03'],
+        payday:    ['#0f766e', '#14b8a6', '#ccfbf1'],
+        rain:      ['#0f172a', '#1e3a5f', '#1e293b'],
+        sunrise:   ['#0c4a6e', '#0ea5e9', '#fef3c7'],
+        party:     ['#312e81', '#6d28d9', '#f59e0b'],
+        call:      ['#450a0a', '#7f1d1d', '#1e293b'],
+        call_safe: ['#064e3b', '#0f766e', '#1e293b'],
+        dawn:      ['#1e3a8a', '#38bdf8', '#fde68a'],
+        gate:      ['#064e3b', '#10b981', '#fef08a'],
+      };
+      const pal = bgPalettes[meta.bg] || bgPalettes.cafe;
+      const g = ctx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, pal[0]); g.addColorStop(0.62, pal[1]); g.addColorStop(1, pal[2]);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+
+      // Ambient scene details (soft window lights, rain streaks, warm bokeh)
+      if (meta.bg === 'cafe' || meta.bg === 'party') {
+        for (let i = 0; i < 8; i++) {
+          const bx = ((i * 59 + t * 0.008) % (w + 40)) - 20;
+          const by = 26 + (i % 3) * 28;
+          ctx.fillStyle = 'rgba(253, 224, 71, 0.18)';
+          ctx.beginPath(); ctx.arc(bx, by, 10 + (i % 3) * 6, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      if (meta.bg === 'rain' || meta.bg === 'cafe') {
+        ctx.strokeStyle = 'rgba(226, 232, 240, 0.25)'; ctx.lineWidth = 1.2;
+        for (let i = 0; i < 18; i++) {
+          const rx = (i * 27 + (t * 0.05)) % w;
+          const ry = (i * 39 + (t * 0.14)) % h;
+          ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 4, ry + 11); ctx.stroke();
+        }
+      }
+      if (meta.bg === 'sunrise' || meta.bg === 'gate' || meta.bg === 'dawn') {
+        ctx.fillStyle = 'rgba(254, 240, 138, 0.32)';
+        ctx.beginPath(); ctx.arc(w * 0.78, h * 0.34, 34 + Math.sin(t * 0.002) * 3, 0, Math.PI * 2); ctx.fill();
+      }
+      if (meta.bg === 'call') {
+        const pulse = 0.12 + 0.1 * Math.abs(Math.sin(t * 0.006));
+        ctx.fillStyle = `rgba(239, 68, 68, ${pulse})`;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      // Soft table / foreground horizon bar
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
+      ctx.fillRect(0, h - 26, w, 26);
+
+      // Spring pop-up easing (0 -> 1 over 420ms with gentle overshoot)
+      const elapsed = Math.min(1, Math.max(0, (t - tutState.popStartTs) / 420));
+      const c1 = 1.70158, c3 = c1 + 1;
+      const easeBack = 1 + c3 * Math.pow(elapsed - 1, 3) + c1 * Math.pow(elapsed - 1, 2);
+      const slideOffset = (1 - easeBack) * 62;
+
+      const baseY = h + 4 + slideOffset;
+      if (meta.char === 'both') {
+        drawTutCharacterFigure(ctx, 'khue', w * 0.36, baseY, meta.mood, t);
+        drawTutCharacterFigure(ctx, 'an', w * 0.66, baseY, meta.mood, t + 400);
+      } else {
+        drawTutCharacterFigure(ctx, meta.char, w * 0.5, baseY, meta.mood, t);
+      }
+
+      ctx.restore();
+    }
+
+    function renderTutorialStep(withPop = false) {
       const step = tutState.step;
-      const pctDone = ((step + 1) / TUT_TOTAL) * 100;
-      document.getElementById('tut-step-label').textContent = `Chặng ${step + 1}/${TUT_TOTAL}`;
-      document.getElementById('tut-progress-fill').style.width = `${pctDone}%`;
+      const name = tutName();
+      const ans = tutState.answers[step];
+      const meta = getTutSceneMeta(step);
+
+      if (withPop) triggerTutPop(meta.char, meta.mood);
+
+      document.getElementById('tut-step-label').textContent = `Cảnh ${step + 1}/${TUT_TOTAL}`;
+      document.getElementById('tut-progress-fill').style.width = `${((step + 1) / TUT_TOTAL) * 100}%`;
+      document.getElementById('tut-scene-badge').textContent = meta.badge;
+      document.getElementById('tut-speaker-tag').textContent = meta.speaker;
+      document.getElementById('tut-mood-tag').textContent = meta.moodLabel;
       const skipBtn = document.getElementById('tut-skip-btn');
       if (skipBtn) skipBtn.textContent = tutState.returnTo === 'game' ? '✕ Về ván chơi' : 'Bỏ qua ›';
+
+      // Draw frame immediately so even non-RAF environments see updated canvas
+      drawTutorialStage(typeof performance !== 'undefined' ? performance.now() : 1000);
 
       const walletWrap = document.getElementById('tut-wallet-wrap');
       const bodyEl = document.getElementById('tut-stage-body');
       const navEl = document.getElementById('tut-nav-footer');
 
-      // Show live Sandbox Wallet strip on interactive money stages (steps 1..4)
-      if (step === 1 || step === 2) {
+      // Show Live Sandbox Wallet ONLY after the player responds on Scenes 2 & 3 (so they discover the consequence!)
+      if ((step === 1 || step === 2) && ans) {
         walletWrap.classList.remove('hidden');
         let wCash = '12,0 tr', wEf = '0 đ', wRightLabel = 'Đầu tư', wRightVal = '0 đ', wRightCol = '#0f766e';
         if (step === 1) {
-          if (tutState.splitChoice === 'spend_first') {
-            wCash = '0,4 tr'; wEf = '0 đ'; wRightVal = '0 đ'; wRightCol = '#dc2626';
-          } else if (tutState.splitChoice === 'pay_self') {
-            wCash = '7,0 tr'; wEf = '2,0 tr'; wRightVal = '3,0 tr'; wRightCol = '#059669';
-          }
+          if (ans === 'spend') { wCash = '0,4 tr'; wEf = '0 đ'; wRightVal = '0 đ'; wRightCol = '#dc2626'; }
+          else if (ans === 'reward') { wCash = '8,5 tr'; wEf = '1,5 tr'; wRightVal = '2,0 tr'; wRightCol = '#0f766e'; }
+          else if (ans === 'pay_self') { wCash = '7,0 tr'; wEf = '2,0 tr'; wRightVal = '3,0 tr'; wRightCol = '#059669'; }
+          else if (ans === 'extreme') { wCash = '2,0 tr'; wEf = '4,0 tr'; wRightVal = '6,0 tr (❤️ tụt!)'; wRightCol = '#d97706'; }
         } else if (step === 2) {
           wRightLabel = 'Nợ thẻ (33%)';
-          if (tutState.efChoice === 'ef') {
-            wCash = '2,0 tr'; wEf = '15,0 tr'; wRightVal = '0 đ'; wRightCol = '#059669';
-          } else if (tutState.efChoice === 'cc') {
-            wCash = '2,0 tr'; wEf = '0 đ'; wRightVal = '6,65 tr'; wRightCol = '#dc2626';
-          } else {
-            wCash = '2,0 tr'; wEf = '20,0 tr'; wRightVal = '0 đ'; wRightCol = '#475569';
-          }
+          if (ans === 'ef') { wCash = '2,0 tr'; wEf = '15,0 tr'; wRightVal = '0 đ'; wRightCol = '#059669'; }
+          else if (ans === 'borrow') { wCash = '2,0 tr'; wEf = '0 đ'; wRightLabel = 'Nợ nhờ vả'; wRightVal = '5,0 tr'; wRightCol = '#d97706'; }
+          else { wCash = '2,0 tr'; wEf = '0 đ'; wRightVal = '6,65 tr'; wRightCol = '#dc2626'; }
         }
         walletWrap.innerHTML = `
           <div class="tut-wallet-pill">
-            <div class="text-xs muted">Ví Tập Sự • Tiền mặt</div>
+            <div class="text-xs muted">Ví của ${name}</div>
             <div class="text-sm font-extrabold" style="margin-top:2px;">${wCash}</div>
           </div>
           <div class="tut-wallet-pill">
@@ -4228,356 +4666,409 @@
 
       let html = '';
 
+      // ---------------- SCENE 1: QUÁN CÀ PHÊ VEN SÔNG (REFLECTION + Ý NGHĨA & LỢI ÍCH GAME) ----------------
       if (step === 0) {
-        const goalReplies = {
-          save: 'Tuyệt vời! Chỉ sau 2 phút tới, bạn sẽ biết cách giữ lại tiền ngay ngày nhận lương mà không cần nhịn ăn cực khổ.',
-          invest: 'Quá chuẩn! Bạn sẽ hiểu rõ 3 giỏ đầu tư an toàn và thấy tiền tự sinh sôi nhờ Lãi kép mà không bị lừa.',
-          freedom: 'Mục tiêu rất đáng tự hào! Bạn sẽ nắm được công thức chạm mốc 100% Tự nuôi mình sau 72 tháng mô phỏng.'
+        const choices = [
+          { id: 'empty', icon: '😅', label: '"Ủa tiền đi đâu hết rồi ta? Mới đầu tháng còn đầy mà..."', tone: 'good' },
+          { id: 'idle', icon: '🤔', label: '"Cũng dư chút đỉnh, nhưng để im trong tài khoản mà chẳng biết làm gì với nó."', tone: 'good' },
+          { id: 'pressure', icon: '😮‍💨', label: '"Mình thấy khá áp lực — muốn tương lai bớt phải lo cơm áo từng tháng."', tone: 'good' },
+        ];
+        const replies = {
+          empty: `Haha, ${name} nói y chang Khuê 3 năm trước luôn! Hồi đó lương về ngày 5 mà ngày 20 Khuê đã phải mở app ngân hàng thở dài không hiểu tiền bay đi đâu.`,
+          idle: `Khuê hiểu cảm giác đó lắm ${name}! Có tiền dư mà chưa dám động vào vì sợ bị lừa hoặc sợ mất — cuối cùng để im mấy năm thấy đồ ăn gì cũng đắt lên.`,
+          pressure: `Khuê rất trân trọng sự thẳng thắn của ${name}. Ai đi làm cũng mong một ngày tiền không còn là nỗi lo đè nặng lên vai mỗi sáng thức dậy.`
         };
+        const chosenObj = choices.find(c => c.id === ans);
         html = `
-          <div class="tut-guide-box">
-            <div class="tut-avatar">📰</div>
-            <div class="stack-xs" style="gap:3px;">
-              <div class="text-xs font-extrabold" style="color:#065f46;">Minh Khuê • Người dẫn đường của bạn</div>
-              <div class="text-xs" style="color:#1e293b; line-height:1.5;">
-                Chào bạn! Nếu bạn <strong>chưa từng học về quản lý tài chính cá nhân</strong>, đừng lo — màn tập sự 3 phút này được làm riêng cho bạn để hiểu hết gốc rễ trước khi vào game chính.
-              </div>
-            </div>
+          <div class="tut-nick-row">
+            <span class="text-xs font-bold muted">Khuê gọi bạn là:</span>
+            <input id="tut-nick-input" type="text" value="${tutState.nick === 'bạn' ? '' : escHtml(tutState.nick)}" placeholder="bạn / tên của bạn"
+                   onchange="tutSetNick(this.value)" class="tut-nick-input" />
+            ${['bạn', 'anh', 'chị', 'mình'].map(p => `
+              <button type="button" onclick="tutSetNick('${p}')" class="tut-chip ${tutState.nick === p ? 'active' : ''}">${p}</button>
+            `).join('')}
           </div>
 
-          <div class="tut-term-card stack-sm">
-            <div>
-              <span class="pill pill-primary">🌟 Ý NGHĨA CỦA GAME</span>
-              <h2 class="text-base font-extrabold" style="margin:6px 0 4px;">Tại sao bạn nên chơi Sơn – Hải?</h2>
-              <p class="text-xs muted" style="margin:0; line-height:1.55;">
-                Ngoài đời thật, một quyết định tiền bạc sai (quẹt thẻ trả góp, tin lời đầu tư lãi khủng, không có tiền dự phòng khi ốm đau) có thể khiến bạn mất <strong>3–5 năm làm việc vất vả</strong>.<br /><br />
-                Game này giống như <strong>"buồng lái tập bay" cho cuộc đời tài chính</strong>: bạn đi từ hai bàn tay trắng qua <strong>6 năm (72 tháng)</strong> — được quyền thử, sai và rút bài học thật mà <strong>không mất một đồng tiền thật nào</strong>!
-              </p>
-            </div>
-
-            <div class="tut-why-box">
-              <strong>🎁 4 lợi ích thật bạn nhận được sau khi chơi:</strong>
-              <ul style="margin:6px 0 0; padding-left:16px; display:flex; flex-direction:column; gap:4px;">
-                <li><strong>Hết cháy túi cuối tháng:</strong> biết cách chia lương khoa học ngay ngày nhận tiền.</li>
-                <li><strong>Có áo giáp chống rủi ro:</strong> không hoảng loạn khi ốm đau, hỏng xe hay bị giảm lương.</li>
-                <li><strong>Hiểu cách tiền đẻ ra tiền:</strong> phân biệt đầu tư an toàn, lạm phát và sức mạnh lãi kép.</li>
-                <li><strong>Miễn nhiễm bẫy nợ &amp; lừa đảo:</strong> nhìn thấu thẻ tín dụng 33%/năm, vay quá sức và bẫy lãi ảo.</li>
-              </ul>
-            </div>
+          <div class="tut-dialogue-box">
+            "Ê <strong>${name}</strong>, ngồi xuống làm ly trà nóng tránh mưa đi! Trước khi mình nói chuyện gì cao siêu, Khuê hỏi thật <strong>${name}</strong> một câu nha:<br /><br />
+            <strong>Mỗi lần cuối tháng mở app ngân hàng lên, câu đầu tiên hay hiện ra trong đầu ${name} là gì?</strong>"
           </div>
 
-          <div class="tut-sandbox stack-xs">
-            <div class="text-xs font-extrabold" style="color:#0f766e;">🎯 Thử chạm 1 câu: Điều bạn muốn làm được nhất lúc này là gì?</div>
-            <button type="button" onclick="tutPickGoal('save')" class="btn-action ${tutState.goal === 'save' ? 'selected' : ''} w-full" style="justify-content:flex-start; text-align:left;">
-              <span>💸</span><span>Hết cảnh lương về đầu tháng, cuối tháng về 0đ</span>
-            </button>
-            <button type="button" onclick="tutPickGoal('invest')" class="btn-action ${tutState.goal === 'invest' ? 'selected' : ''} w-full" style="justify-content:flex-start; text-align:left;">
-              <span>📈</span><span>Biết cách đầu tư an toàn để tiền không mất giá</span>
-            </button>
-            <button type="button" onclick="tutPickGoal('freedom')" class="btn-action ${tutState.goal === 'freedom' ? 'selected' : ''} w-full" style="justify-content:flex-start; text-align:left;">
-              <span>🕊️</span><span>Hiểu lộ trình Tự nuôi mình, bớt áp lực đồng tiền</span>
-            </button>
-            ${tutState.goal ? `<div class="alert-box pill-success fade-in"><strong>💬 Minh Khuê:</strong> ${goalReplies[tutState.goal]}</div>` : ''}
-          </div>
+          ${!ans ? `
+            <div class="stack-xs">
+              ${choices.map(c => `
+                <button type="button" onclick="tutPickAnswer(0,'${c.id}','${c.tone}','khue','warm')" class="tut-choice-btn">
+                  <span>${c.icon}</span><span>${c.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="tut-player-bubble fade-in">${chosenObj.icon} ${chosenObj.label}</div>
+            <div class="tut-reply-box fade-in">
+              <strong>📰 Minh Khuê:</strong> "${replies[ans]}<br /><br />
+              Đó chính là lý do Khuê mang tới trò chơi <strong>Sơn – Hải</strong> cho ${name} tối nay. Ngoài đời, một quyết định tiền bạc sai có thể lấy mất của mình 3–5 năm làm lụng. Còn ở đây giống như <strong>buồng lái tập bay 6 năm (72 tháng)</strong> — ${name} được tự do thử nghiệm, tự soi lại thói quen sống của chính mình và rút ra bài học thật mà <strong>không mất một đồng tiền thật nào</strong>!"
+            </div>
+            <div class="tut-sticky-note fade-in">
+              <strong>📝 Điều ${name} sẽ mang về sau 72 tháng:</strong><br />
+              • Hết cảnh cháy túi cuối tháng • Biết xây áo giáp chống biến cố • Hiểu cách để tiền đẻ ra tiền • Nhìn thấu bẫy nợ &amp; lãi ảo.
+            </div>
+            <button type="button" onclick="tutResetAnswer(0)" class="text-xs font-bold muted" style="border:none; background:transparent; cursor:pointer; text-align:right; padding:2px 0;">🔄 Chọn câu trả lời khác</button>
+          `}
         `;
-      } else if (step === 1) {
+      }
+
+      // ---------------- SCENE 2: NGÀY MÙNG 5 NHẬN LƯƠNG (DÒNG TIỀN & TRẢ CHO BẢN THÂN TRƯỚC) ----------------
+      else if (step === 1) {
+        const choices = [
+          { id: 'spend', icon: '🛍️', label: '"Cứ để nguyên 12 triệu trong 1 tài khoản — tiêu thoải mái rồi cuối tháng dư nhiêu cất nhiêu."', tone: 'warn', mood: 'concerned' },
+          { id: 'reward', icon: '🧋', label: '"Trả tiền trọ xong mình tự thưởng 1–2 triệu cho đỡ áp lực, phần dư còn lại mới đem cất."', tone: 'good', mood: 'warm' },
+          { id: 'pay_self', icon: '📦', label: '"Vừa nhận lương là mình tách ngay 2 tr Phòng thân + 3 tr Đầu tư ra riêng, sống gọn trong 7 tr."', tone: 'coin', mood: 'proud' },
+          { id: 'extreme', icon: '🍜', label: '"Cất gần hết 10 triệu luôn, ăn mì gói cả tháng cho nhanh giàu!"', tone: 'warn', mood: 'concerned' },
+        ];
+        const replies = {
+          spend: `Nhìn Ví Tập Sự của ${name} ở trên kìa — trà sữa, sale cuối tuần, tiệc bạn bè… đến ngày 25 chỉ còn đúng <strong>0,4 tr</strong>! Không phải vì ${name} tiêu hoang đâu, mà vì <em>bộ não con người hễ thấy số dư to là tự nghĩ ra lý do để tiêu</em>. Hồi trước Khuê y hệt vậy đó!`,
+          reward: `Cách này <strong>rất thực tế và bền</strong> nha ${name}! Không phải lúc nào cũng phải ép mình quá mức — miễn là ${name} ấn định sẵn hạn mức tự thưởng (ví dụ 10–15% lương) và tách khoản cất riêng <strong>ngay đầu tháng</strong> để không bị lố tay là vẫn giữ được 3,5 tr đều đặn!`,
+          pay_self: `Quá bản lĩnh luôn ${name}! Nhìn ví ở trên tách gọn 3 ngăn đẹp chưa kìa! ${name} vừa làm chuẩn <strong>nguyên tắc vàng đầu tiên</strong> mà không cần nhịn ăn cực khổ.`,
+          extreme: `Ui, ý chí giữ tiền của ${name} đỉnh thật — cất được tận 10 tr! Nhưng Khuê nói nhỏ nha: sống quá khắc khổ thường chỉ trụ được 2–3 tháng là cơ thể kiệt sức hoặc tâm lý "xả láng" bù lại đấy. Giữ tiền là cuộc chạy đường dài chứ không phải chạy nước rút!`
+        };
+        const chosenObj = choices.find(c => c.id === ans);
         html = `
-          <div class="tut-term-card stack-sm">
-            <div>
-              <span class="pill pill-primary">💼 THUẬT NGỮ 1 • DÒNG TIỀN &amp; NGÂN SÁCH</span>
-              <h2 class="text-base font-extrabold" style="margin:6px 0 4px;">Nguyên tắc "Trả Cho Bản Thân Trước"</h2>
-              <p class="text-xs muted" style="margin:0; line-height:1.55;">
-                <strong>• Dòng tiền (Cashflow):</strong> là số tiền <em>chảy vào</em> (lương, lãi đầu tư) trừ đi tiền <em>chảy ra</em> (tiền nhà, ăn uống, mua sắm) mỗi tháng.<br />
-                <strong>• Chia giỏ ngay khi có lương:</strong> vừa nhận lương là lập tức tách ra 3 giỏ riêng: <strong>Ăn ở thiết yếu</strong> • <strong>Quỹ Phòng Thân</strong> • <strong>Đầu tư tương lai</strong>.
-              </p>
-            </div>
-            <div class="tut-why-box">
-              <strong>💡 TẠI SAO lại có nguyên tắc này?</strong><br />
-              Bộ não con người có thói quen <em>"thấy còn tiền trong tài khoản là sẽ nghĩ ra thứ để mua"</em>. Nếu bạn để chung 1 ví và bảo <em>"cuối tháng dư bao nhiêu mới tiết kiệm"</em>, gần như chắc chắn ngày 25 sẽ sạch ví! Cất cho tương lai <strong>trước khi tiêu</strong> là cách duy nhất giữ được tiền.
-            </div>
+          <div class="tut-dialogue-box">
+            "Nào, thử đặt chính <strong>${name}</strong> vào sáng mùng 5 nha! Điện thoại báo <em>ting ting</em> nhận <strong>12 triệu</strong> tiền lương (tiền trọ &amp; ăn uống tối thiểu hết 7 triệu).<br /><br />
+            <strong>Thật lòng nha ${name}, ngoài đời bình thường ${name} hay làm gì đầu tiên với cục tiền 12 triệu đó?</strong>"
           </div>
 
-          <div class="tut-sandbox stack-xs">
-            <div class="text-xs font-extrabold" style="color:#0f766e;">🧪 Thực hành ngay: Lương vừa về 12 triệu (tiền trọ &amp; ăn hết 7 tr). Bạn làm gì?</div>
-            <button type="button" onclick="tutPickSplit('spend_first')" class="btn-action ${tutState.splitChoice === 'spend_first' ? 'selected' : ''} w-full" style="justify-content:flex-start; text-align:left;">
-              <span>A.</span><span>Để nguyên 12 tr trong ví, cuối tháng dư bao nhiêu cất bấy nhiêu</span>
-            </button>
-            <button type="button" onclick="tutPickSplit('pay_self')" class="btn-action ${tutState.splitChoice === 'pay_self' ? 'selected' : ''} w-full" style="justify-content:flex-start; text-align:left;">
-              <span>B.</span><span>Cất ngay 2 tr Phòng thân + 3 tr Đầu tư, sống gọn trong 7 tr còn lại</span>
-            </button>
-            ${tutState.splitChoice === 'spend_first' ? `
-              <div class="alert-box pill-warn fade-in">
-                <strong>😅 Nhìn Ví Tập Sự ở trên kìa!</strong> Trà sữa, sale cuối tuần, tiệc sinh nhật… cuối tháng ví chỉ còn <strong>0,4 tr</strong>, Phòng thân và Đầu tư vẫn là <strong>0 đ</strong>! Hãy bấm thử <strong>phương án B</strong> xem khác thế nào nhé.
-              </div>
-            ` : ''}
-            ${tutState.splitChoice === 'pay_self' ? `
-              <div class="alert-box pill-success fade-in">
-                <strong>🎉 Chuẩn bài!</strong> Nhìn Ví Tập Sự phía trên: bạn vừa sống đủ trong <strong>7 tr</strong>, vừa có ngay <strong>2 tr Phòng thân</strong> và <strong>3 tr Đầu tư</strong>! Trong game chính, từ Tháng 2 bạn sẽ chỉnh tỷ lệ này trong nút <strong>💼 Ví &amp; Chi tiêu</strong>.
-              </div>
-            ` : ''}
-          </div>
+          ${!ans ? `
+            <div class="stack-xs">
+              ${choices.map(c => `
+                <button type="button" onclick="tutPickAnswer(1,'${c.id}','${c.tone}','khue','${c.mood}')" class="tut-choice-btn">
+                  <span>${c.icon}</span><span>${c.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="tut-player-bubble fade-in">${chosenObj.icon} ${chosenObj.label}</div>
+            <div class="tut-reply-box ${ans === 'spend' || ans === 'extreme' ? 'warn' : ''} fade-in">
+              <strong>📰 Minh Khuê:</strong> "${replies[ans]}"
+            </div>
+            <div class="tut-sticky-note fade-in">
+              <strong>📝 Sổ tay của ${name} — Dòng tiền &amp; "Trả Cho Bản Thân Trước":</strong><br />
+              • <strong>Dòng tiền</strong> = Tiền chảy vào − Tiền chảy ra mỗi tháng.<br />
+              • <strong>Tại sao có nguyên tắc Chia Giỏ ngay khi có lương?</strong> Vì đợi tiêu xong mới cất thì hầu như chẳng còn gì. ${name} có thể chọn cách nghiêm ngặt (tách ngay) hoặc chừa 1 phần nhỏ tự thưởng — miễn là <strong>phần tương lai được tách ra trước</strong>!
+            </div>
+            <button type="button" onclick="tutResetAnswer(1)" class="text-xs font-bold muted" style="border:none; background:transparent; cursor:pointer; text-align:right; padding:2px 0;">🔄 Thử nhìn kết quả của thói quen khác</button>
+          `}
         `;
-      } else if (step === 2) {
+      }
+
+      // ---------------- SCENE 3: ĐÊM MƯA HỎNG XE & CƠN SỐT (QUỸ PHÒNG THÂN) ----------------
+      else if (step === 2) {
+        const choices = [
+          { id: 'cc', icon: '💳', label: '"Chắc mình quẹt tạm thẻ tín dụng 5 triệu cho qua đêm nay, tháng sau trả dần."', tone: 'warn', mood: 'warm' },
+          { id: 'borrow', icon: '📞', label: '"Mình gọi vay tạm bạn bè/gia đình, hoặc bán vội khoản đầu tư đang có."', tone: 'click', mood: 'warm' },
+          { id: 'ef', icon: '🛡️', label: '"Mình rút từ khoản tiền dự phòng cất riêng để trả gọn ngay tối nay."', tone: 'good', mood: 'proud' },
+        ];
+        const replies = {
+          cc: `Ân hiểu mà ${name}, lúc cấp bách ai cũng hay quẹt thẻ cho xong chuyện. Nhưng nhìn ô Nợ thẻ ở trên kìa: lãi thẻ tín dụng trả chậm lên tới <strong>33%/năm</strong> — món 5 triệu thành <strong>6,65 triệu</strong> rất nhanh, lại còn làm tụt <strong>Điểm Uy Tín Ngân Hàng</strong> sau này muốn vay mua nhà sẽ khó lắm!`,
+          borrow: `Đúng là vay người thân thì đỡ bị lãi cắt cổ 33%, còn bán tài sản thì có tiền ngay — nhưng cảm giác phải mở lời mượn tiền hay phải <strong>bán tháo cổ phiếu đúng lúc đang lỗ</strong> thực sự rất xót, đúng không ${name}?`,
+          ef: `Nghe ${name} nói mà Ân nhẹ cả lòng! Trả xong 5 triệu gọn ơ, <strong>0 đồng nợ lãi</strong>, không phải bán lỗ bất cứ tài sản nào, đêm về kê cao gối ngủ mà dưỡng bệnh!`
+        };
+        const chosenObj = choices.find(c => c.id === ans);
         html = `
-          <div class="tut-term-card stack-sm">
-            <div>
-              <span class="pill pill-primary">🛡️ THUẬT NGỮ 2 • QUỸ PHÒNG THÂN</span>
-              <h2 class="text-base font-extrabold" style="margin:6px 0 4px;">Áo Giáp 3–6 Tháng Chi Tiêu (Quỹ Dự Phòng)</h2>
-              <p class="text-xs muted" style="margin:0; line-height:1.55;">
-                <strong>• Quỹ Phòng Thân là gì?</strong> Là khoản tiền mặt cất riêng (gửi tiết kiệm rút nhanh được), <strong>chỉ dùng khi gặp biến cố bất ngờ</strong> như ốm đau, hỏng xe, mất việc hoặc công ty cắt giảm lương.<br />
-                <strong>• Bao nhiêu là đủ?</strong> Nếu mỗi tháng bạn ăn ở hết 7 triệu → <strong>3 tháng = 21 tr</strong> (tối thiểu), <strong>6 tháng = 42 tr</strong> (vững như bàn thạch!).
-              </p>
-            </div>
-            <div class="tut-why-box">
-              <strong>💡 TẠI SAO phải xây Quỹ Phòng Thân TRƯỚC khi đầu tư mạnh?</strong><br />
-              Biến cố không bao giờ hẹn trước. Nếu bạn bỏ hết tiền vào cổ phiếu/đất mà không giữ Quỹ Phòng Thân, lúc cần gấp tiền viện phí bạn sẽ bị ép vào 2 đường cùng: <strong>(1) Quẹt thẻ tín dụng chịu lãi cắt cổ 33%/năm</strong>, hoặc <strong>(2) Bán tháo tài sản đúng lúc thị trường đang lỗ nặng</strong>!
-            </div>
+          <div class="tut-dialogue-box">
+            "Ủa hai đứa vẫn ngồi đây à? Ân vừa hết ca trực — tối nay gặp một cậu trạc tuổi <strong>${name}</strong>, vừa hỏng xe giữa mưa vừa sốt cao tốn gấp <strong>5 triệu</strong> mà trong ví còn đúng 2 triệu.<br /><br />
+            <strong>Nếu tối nay chính ${name} gặp tình huống bất ngờ đó, phản xạ đầu tiên của ${name} sẽ là gì?</strong>"
           </div>
 
-          <div class="tut-sandbox stack-xs">
-            <div class="text-xs font-extrabold" style="color:#0f766e;">🧪 Tình huống thực tế: Trời mưa hỏng xe + sốt siêu vi tốn gấp 5 triệu!</div>
-            <div class="text-xs muted">Tiền mặt trong ví hiện chỉ còn 2 tr. Hãy bấm thử cả 2 cách để thấy sự khác biệt:</div>
-            <button type="button" onclick="tutPickEf('ef')" class="btn-action ${tutState.efChoice === 'ef' ? 'selected' : ''} w-full" style="justify-content:flex-start; text-align:left;">
-              <span>🛡️</span><span>Rút 5 tr từ Quỹ Phòng Thân (đang có 20 tr) trả gọn</span>
-            </button>
-            <button type="button" onclick="tutPickEf('cc')" class="btn-action ${tutState.efChoice === 'cc' ? 'selected' : ''} w-full" style="justify-content:flex-start; text-align:left;">
-              <span>💳</span><span>Không có Phòng thân → Quẹt thẻ tín dụng 5 tr rồi trả dần sau</span>
-            </button>
-            ${tutState.efChoice === 'ef' ? `
-              <div class="alert-box pill-success fade-in">
-                <strong>✅ Bình an vượt bão!</strong> Bạn trả xong 5 tr ngay lập tức, <strong>0đ nợ lãi</strong>, không phải bán lỗ khoản đầu tư nào, tháng sau lại từ từ bù đầy Quỹ Phòng Thân.
-              </div>
-            ` : ''}
-            ${tutState.efChoice === 'cc' ? `
-              <div class="alert-box pill-error fade-in">
-                <strong>🚨 Thấy Nợ thẻ ở trên nhảy lên 6,65 tr chưa?</strong> Với lãi thẻ tín dụng <strong>33%/năm</strong> (lãi mẹ đẻ lãi con), món nợ 5 tr phình rất nhanh và còn làm tụt <strong>Điểm Uy Tín Ngân Hàng</strong> của bạn! Hãy bấm thử cách <strong>🛡️ Dùng Phòng Thân</strong> để so sánh.
-              </div>
-            ` : ''}
-          </div>
+          ${!ans ? `
+            <div class="stack-xs">
+              ${choices.map(c => `
+                <button type="button" onclick="tutPickAnswer(2,'${c.id}','${c.tone}','an','${c.mood}')" class="tut-choice-btn">
+                  <span>${c.icon}</span><span>${c.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="tut-player-bubble fade-in">${chosenObj.icon} ${chosenObj.label}</div>
+            <div class="tut-reply-box ${ans === 'cc' ? 'warn' : ''} fade-in">
+              <strong>🩺 Bác sĩ Thiên Ân:</strong> "${replies[ans]}"
+            </div>
+            <div class="tut-sticky-note fade-in">
+              <strong>📝 Sổ tay của ${name} — Quỹ Phòng Thân (Quỹ Dự Phòng):</strong><br />
+              • Là khoản tiền mặt gửi linh hoạt bằng <strong>3–6 tháng tiền ăn ở</strong> (ăn ở 7 tr/thg → cần 21–42 tr).<br />
+              • <strong>Tại sao phải xây cái này TRƯỚC khi đầu tư mạnh?</strong> Vì biến cố không bao giờ hẹn trước — có chiếc áo giáp này, ${name} sẽ không bao giờ bị ép quẹt thẻ 33% hay bán tháo tài sản đúng đáy!
+            </div>
+            <button type="button" onclick="tutResetAnswer(2)" class="text-xs font-bold muted" style="border:none; background:transparent; cursor:pointer; text-align:right; padding:2px 0;">🔄 Thử xem chuyện gì xảy ra nếu chọn cách khác</button>
+          `}
         `;
-      } else if (step === 3) {
+      }
+
+      // ---------------- SCENE 4: TÔ PHỞ 35 NGHÌN & QUẢ CẦU TUYẾT (LẠM PHÁT, ĐẦU TƯ & LÃI KÉP) ----------------
+      else if (step === 3) {
         const y = tutState.investYears;
         const cashReal = Math.round(50 * Math.pow(0.96, y));
         const bondVal = Math.round(50 * Math.pow(1.065, y));
         const etfVal = Math.round(50 * Math.pow(1.10, y));
         const maxV = 95;
+        const choices = [
+          { id: 'cash', icon: '💵', label: '"Cứ để im trong tài khoản thanh toán / cất tủ cho chắc ăn, không sợ mất gốc."', tone: 'warn', mood: 'concerned' },
+          { id: 'bond', icon: '🏛️', label: '"Gửi tiết kiệm / Gửi An Toàn (~6,5%/năm) — chậm mà chắc, tối về ngủ ngon."', tone: 'good', mood: 'proud' },
+          { id: 'mix', icon: '🧺', label: '"Chia ra nhiều giỏ: một phần Gửi An Toàn, một phần Giỏ 30 Công Ty Lớn, ít Vàng giữ lâu."', tone: 'coin', mood: 'proud' },
+          { id: 'allin', icon: '🎢', label: '"Dồn hết vào 1 mã đang tăng nóng hoặc mua đi bán lại Vàng ăn chênh lệch!"', tone: 'warn', mood: 'concerned' },
+        ];
+        const replies = {
+          cash: `Hồi mới ra trường Khuê cũng nghĩ y hệt ${name}! Cho đến khi Khuê nhận ra tô phở đầu ngõ hồi xưa 35k nay lên 50k rồi. Tiền để im không giảm con số, nhưng sức mua cứ tự teo đi mỗi năm — đó gọi là <strong>Lạm phát</strong> đó ${name}!`,
+          bond: `Đây là hướng đi <strong>rất đáng tin cậy</strong> cho người thích sự bình yên nha ${name}! Tiền của ${name} vừa thắng được lạm phát, vừa ngủ ngon khi thị trường bão tố. Khi nào tự tin hơn, ${name} có thể pha thêm 1 chút Giỏ 30 Công Ty Lớn để tăng tốc nhẹ.`,
+          mix: `Chuẩn gu đầu tư đường dài luôn ${name}! Chia trứng nhiều giỏ (<strong>Đa dạng hóa</strong>) giúp ${name} vừa hưởng sức mạnh tăng trưởng dài hạn, vừa có lớp đệm an toàn khi kinh tế rung lắc!`,
+          allin: `Khuê hiểu cảm giác muốn tiền tăng nhanh! Nhưng dồn 100% vào 1 mã giống đi dây không có lưới bảo hiểm; còn Vàng thì tiệm luôn thu <strong>phí chênh mua–bán 3,6%</strong> nên cứ mua ra bán vào là lỗ phí ngay — Vàng hợp cất giữ lâu dài phòng bão hơn!`
+        };
+        const chosenObj = choices.find(c => c.id === ans);
         html = `
-          <div class="tut-term-card stack-sm">
-            <div>
-              <span class="pill pill-primary">📈 THUẬT NGỮ 3 • LẠM PHÁT, ĐẦU TƯ &amp; LÃI KÉP</span>
-              <h2 class="text-base font-extrabold" style="margin:6px 0 4px;">Để Tiền Tự Đi Làm Kiếm Tiền Thay Bạn</h2>
-              <p class="text-xs muted" style="margin:0; line-height:1.55;">
-                <strong>• Lạm phát:</strong> Giá cả mỗi năm đều tăng (~4%/năm). 50 triệu để im trong tủ vài năm sau vẫn ghi 50 triệu, nhưng mua được ít đồ hơn hẳn.<br />
-                <strong>• Lãi kép (Quả cầu tuyết):</strong> Tiền gốc sinh ra lãi → năm sau <strong>cả gốc + lãi cùng sinh ra lãi mới</strong>. Càng bắt đầu sớm, quả cầu tuyết càng lớn!<br />
-                <strong>• 3 giỏ đầu tư cơ bản trong game:</strong><br />
-                &nbsp;&nbsp;🏛️ <strong>Gửi An Toàn (Trái phiếu):</strong> ~6,5%/năm — ổn định, giữ giá khi bão.<br />
-                &nbsp;&nbsp;📊 <strong>Giỏ 30 Công Ty Lớn (Quỹ chỉ số):</strong> ~9–10%/năm — chia đều vào 30 doanh nghiệp đầu ngành, đường dài tăng mạnh.<br />
-                &nbsp;&nbsp;🪙 <strong>Vàng:</strong> giữ giá khi khủng hoảng, nhưng có <strong>phí chênh mua–bán 3,6%</strong> nên chỉ giữ lâu dài, không lướt sóng.
-              </p>
-            </div>
-            <div class="tut-why-box">
-              <strong>💡 TẠI SAO không nên bỏ hết trứng vào 1 giỏ?</strong><br />
-              Nếu dồn 100% tiền vào 1 cổ phiếu nóng rồi công ty đó lao dốc, bạn mất sạch tinh thần lẫn vốn. Chia đều vào nhiều giỏ (Gửi An Toàn + Giỏ 30 Công Ty + ít Vàng) giúp danh mục <strong>vừa tăng trưởng vừa chống sốc</strong>.
-            </div>
+          <div class="tut-dialogue-box">
+            "Giờ giả sử ${name} đã có Quỹ Phòng Thân ổn áp rồi, và tích góp thêm được <strong>50 triệu tiền dư</strong>.<br /><br />
+            <strong>Nếu ngoài đời ngay lúc này cầm 50 triệu nhàn rỗi đó, ${name} thấy yên tâm nhất khi để nó ở đâu?</strong>"
           </div>
 
-          <div class="tut-sandbox stack-xs">
-            <div class="text-xs font-extrabold" style="color:#0f766e;">🧪 Bấm chọn thời gian để thấy phép màu Lãi Kép với 50 triệu ban đầu:</div>
-            <div class="grid-3" style="gap:6px;">
-              ${[1, 3, 6].map(yr => `
-                <button type="button" onclick="tutSetYears(${yr})" class="btn-action ${y === yr ? 'selected' : ''}" style="min-height:36px; padding:6px;">
-                  Sau ${yr} năm
+          ${!ans ? `
+            <div class="stack-xs">
+              ${choices.map(c => `
+                <button type="button" onclick="tutPickAnswer(3,'${c.id}','${c.tone}','khue','${c.mood}')" class="tut-choice-btn">
+                  <span>${c.icon}</span><span>${c.label}</span>
                 </button>
               `).join('')}
             </div>
-            <div class="tut-bar-row">
-              <div class="row-between text-xs"><span>💵 Để im tiền mặt (bị lạm phát bào mòn)</span><strong style="color:#dc2626;">~${cashReal} tr sức mua</strong></div>
-              <div class="bar-track" style="margin-top:0;"><div class="bar-fill" style="width:${Math.round(cashReal / maxV * 100)}%; background:#ef4444;"></div></div>
+          ` : `
+            <div class="tut-player-bubble fade-in">${chosenObj.icon} ${chosenObj.label}</div>
+            <div class="tut-reply-box ${ans === 'cash' || ans === 'allin' ? 'warn' : ''} fade-in">
+              <strong>📰 Minh Khuê:</strong> "${replies[ans]}"
             </div>
-            <div class="tut-bar-row">
-              <div class="row-between text-xs"><span>🏛️ Gửi An Toàn (~6,5%/năm)</span><strong style="color:#0f766e;">~${bondVal} tr</strong></div>
-              <div class="bar-track" style="margin-top:0;"><div class="bar-fill" style="width:${Math.round(bondVal / maxV * 100)}%; background:#0f766e;"></div></div>
+            <div class="tut-sandbox stack-xs fade-in">
+              <div class="text-xs font-extrabold" style="color:#0f766e;">⏳ Khuê đặt chiếc đồng hồ thời gian lên bàn — bấm xem 50 tr biến hóa nhờ Lãi Kép:</div>
+              <div class="grid-3" style="gap:6px;">
+                ${[1, 3, 6].map(yr => `
+                  <button type="button" onclick="tutSetYears(${yr})" class="btn-action ${y === yr ? 'selected' : ''}" style="min-height:34px; padding:5px;">
+                    Sau ${yr} năm
+                  </button>
+                `).join('')}
+              </div>
+              <div class="tut-bar-row">
+                <div class="row-between text-xs"><span>💵 Để im tiền mặt (Lạm phát bào mòn)</span><strong style="color:#dc2626;">~${cashReal} tr sức mua</strong></div>
+                <div class="bar-track" style="margin-top:0;"><div class="bar-fill" style="width:${Math.round(cashReal / maxV * 100)}%; background:#ef4444;"></div></div>
+              </div>
+              <div class="tut-bar-row">
+                <div class="row-between text-xs"><span>🏛️ Gửi An Toàn (~6,5%/năm)</span><strong style="color:#0f766e;">~${bondVal} tr</strong></div>
+                <div class="bar-track" style="margin-top:0;"><div class="bar-fill" style="width:${Math.round(bondVal / maxV * 100)}%; background:#0f766e;"></div></div>
+              </div>
+              <div class="tut-bar-row">
+                <div class="row-between text-xs"><span>📊 Giỏ 30 Công Ty Lớn (~10%/năm)</span><strong style="color:#059669;">~${etfVal} tr</strong></div>
+                <div class="bar-track" style="margin-top:0;"><div class="bar-fill" style="width:${Math.min(100, Math.round(etfVal / maxV * 100))}%; background:#10b981;"></div></div>
+              </div>
             </div>
-            <div class="tut-bar-row">
-              <div class="row-between text-xs"><span>📊 Giỏ 30 Công Ty Lớn (~10%/năm)</span><strong style="color:#059669;">~${etfVal} tr</strong></div>
-              <div class="bar-track" style="margin-top:0;"><div class="bar-fill" style="width:${Math.min(100, Math.round(etfVal / maxV * 100))}%; background:#10b981;"></div></div>
+            <div class="tut-sticky-note fade-in">
+              <strong>📝 Sổ tay của ${name} — Lạm phát, Lãi kép &amp; 3 Giỏ Đầu Tư:</strong><br />
+              • <strong>Lãi kép</strong> = tiền lãi năm nay tự đẻ thêm lãi năm sau (quả cầu tuyết).<br />
+              • Không có 1 công thức duy nhất: người chuộng an toàn giữ nhiều <strong>Gửi An Toàn</strong>, người muốn tăng nhanh chọn thêm <strong>Giỏ 30 Công Ty Lớn</strong>, kèm ít <strong>Vàng</strong> giữ lâu dài!
             </div>
-            <div class="text-xs muted">→ Chênh lệch sau <strong>${y} năm</strong> giữa đầu tư đều và để tiền nằm im lên tới <strong>+${etfVal - cashReal} triệu</strong>!</div>
-          </div>
+            <button type="button" onclick="tutResetAnswer(3)" class="text-xs font-bold muted" style="border:none; background:transparent; cursor:pointer; text-align:right; padding:2px 0;">🔄 Nghe góc nhìn khác</button>
+          `}
         `;
-      } else if (step === 4) {
+      }
+
+      // ---------------- SCENE 5: NGÀY TĂNG LƯƠNG GẤP ĐÔI (% TỰ NUÔI MÌNH & PHÌNH LỐI SỐNG) ----------------
+      else if (step === 4) {
         const isLux = tutState.lifestyleMode === 'luxury';
         const living = isLux ? 16 : 8;
         const pctFire = Math.round((4 / living) * 100);
+        const choices = [
+          { id: 'lux', icon: '🥂', label: '"Đổi ngay căn hộ xịn, mua sắm thoải mái — cày cực khổ bao lâu giờ phải hưởng chứ!"', tone: 'warn', mood: 'concerned' },
+          { id: 'bal', icon: '🌿', label: '"Tăng chất lượng sống thêm 2–3 tr cho khỏe người, còn 7–8 tr tăng thêm dồn vào tài sản."', tone: 'good', mood: 'proud' },
+          { id: 'same', icon: '🚀', label: '"Giữ nguyên mức sống cũ, dồn trọn 10 triệu tăng thêm vào đầu tư để tự do sớm nhất!"', tone: 'coin', mood: 'proud' },
+        ];
+        const replies = {
+          lux: `Khuê có ông anh lương mới lên 35 triệu cũng nâng mức sống ngay lập tức giống vậy — rồi tuần trước vẫn than sắp cháy túi! ${name} bấm thử công tắc bên dưới sẽ thấy lý do cực sốc luôn nè:`,
+          bal: `Cực kỳ cân bằng và thông minh luôn ${name}! Vừa thưởng cho bản thân sống khỏe hơn để có sức đi đường dài, vừa giữ chi phí thấp hơn nhiều so với lương — đây là cách rất nhiều người đạt tự do tài chính bền vững!`,
+          same: `Tốc độ tên lửa luôn ${name}! Khi lương tăng mà chi phí đứng yên, khoảng cách tới mốc <strong>100% Tự nuôi mình</strong> rút ngắn đi một nửa — chỉ nhớ đừng ép mình quá kham khổ là tuyệt vời!`
+        };
+        const chosenObj = choices.find(c => c.id === ans);
         html = `
-          <div class="tut-term-card stack-sm">
-            <div>
-              <span class="pill pill-primary">🌱 THUẬT NGỮ 4 • TỰ NUÔI MÌNH &amp; PHÌNH LỐI SỐNG</span>
-              <h2 class="text-base font-extrabold" style="margin:6px 0 4px;">Đích Đến "100% Tự Nuôi Mình" Là Gì?</h2>
-              <p class="text-xs muted" style="margin:0; line-height:1.55;">
-                <strong>• Thu nhập thụ động:</strong> tiền lãi/tiền thuê tự chảy về hàng tháng từ tài sản đầu tư, kể cả lúc bạn đi ngủ.<br />
-                <strong>• % Tự nuôi mình (Tự do tài chính):</strong> = <em>(Tiền lãi tài sản mỗi tháng) ÷ (Chi phí ăn ở mỗi tháng)</em>. Khi chạm <strong>100%</strong>, bạn không còn phải bán sức khỏe vì đồng lương nữa!<br />
-                <strong>• Bẫy "Quen sướng khó khổ" (Phình lối sống):</strong> lương vừa tăng đã vội nâng chi tiêu lên kịch trần; khi gặp khó phải hạ xuống sẽ bị sốc tâm lý nặng.
-              </p>
-            </div>
-            <div class="tut-why-box">
-              <strong>💡 TẠI SAO nhiều người lương 30–40 tr vẫn kẹt tiền cả đời?</strong><br />
-              Vì họ nâng chi phí ăn ở lên ngang với lương! Chi tiêu càng phình to, số tài sản cần tích lũy để đạt <strong>100% Tự nuôi mình</strong> càng bị đẩy xa gấp đôi. Giữ lối sống gọn hơn mức lương tăng là bí quyết giàu bền nhất.
-            </div>
+          <div class="tut-dialogue-box">
+            "Chúc mừng! Giả sử năm sau sếp tăng lương cho <strong>${name}</strong> từ 15 triệu lên <strong>25 triệu/tháng</strong> (+10 triệu luôn!).<br /><br />
+            <strong>Thật lòng nha ${name}, tháng đầu tiên nhận cục lương mới to hơn hẳn đó, phản xạ tự nhiên của ${name} sẽ là gì?</strong>"
           </div>
 
-          <div class="tut-sandbox stack-xs">
-            <div class="text-xs font-extrabold" style="color:#0f766e;">🧪 Thử bấm đổi lối sống khi tài sản đang sinh lãi đều 4 triệu/tháng:</div>
-            <div class="grid-2" style="gap:6px;">
-              <button type="button" onclick="tutSetLifestyle('standard')" class="btn-action ${!isLux ? 'selected' : ''}" style="flex-direction:column; padding:8px;">
-                <span class="text-xs font-extrabold">⚖️ Kỷ luật chuẩn</span>
-                <span class="text-xs muted">Ăn ở: 8 tr/tháng</span>
-              </button>
-              <button type="button" onclick="tutSetLifestyle('luxury')" class="btn-action ${isLux ? 'selected' : ''}" style="flex-direction:column; padding:8px;">
-                <span class="text-xs font-extrabold">🥂 Thượng lưu</span>
-                <span class="text-xs muted">Ăn ở: 16 tr/tháng</span>
-              </button>
-            </div>
-            <div class="tut-bar-row">
-              <div class="row-between text-xs">
-                <span>🌱 Thanh <strong>% Tự nuôi mình</strong> hiện tại:</span>
-                <strong style="color:${isLux ? '#d97706' : '#059669'}; font-size:14px;">${pctFire}%</strong>
-              </div>
-              <div class="bar-track" style="margin-top:0; height:9px;">
-                <div class="bar-fill" style="width:${pctFire}%; background:${isLux ? '#f59e0b' : '#059669'};"></div>
-              </div>
-              <div class="text-xs muted">
-                ${isLux
-                  ? '⚠️ Cùng số tài sản y hệt, chỉ vì tiêu gấp đôi mà bạn tụt từ 50% xuống còn 25% — chặng đường tự do bị kéo dài gấp đôi!'
-                  : '✅ Bạn đã đi được NỬA ĐƯỜNG tới tự do tài chính! Chỉ cần thêm 4 tr/tháng lãi nữa là đạt 100% Tự nuôi mình.'}
-              </div>
-            </div>
-          </div>
-        `;
-      } else if (step === 5) {
-        html = `
-          <div class="tut-term-card stack-sm">
-            <div>
-              <span class="pill pill-error">🚨 THUẬT NGỮ 5 • 3 RANH GIỚI ĐỎ CẦN TRÁNH</span>
-              <h2 class="text-base font-extrabold" style="margin:6px 0 4px;">Nợ Xấu, Vay Mua Cổ Phiếu &amp; Bẫy Lãi Khủng</h2>
-              <p class="text-xs muted" style="margin:0; line-height:1.55;">
-                <strong>1. Nợ thẻ tín dụng (33%/năm) &amp; Điểm Uy Tín Ngân Hàng:</strong> Trả chậm sẽ bị tính lãi cắt cổ, tụt điểm uy tín vay sau này. Trong game, nợ thẻ &gt;45 tr sẽ bị <strong>thu giữ tài sản</strong>, &gt;80 tr khi hết tài sản là <strong>Phá sản</strong>!<br />
-                <strong>2. Vay mua cổ phiếu (×2) &amp; Mức Báo Đỏ:</strong> Vay thêm tiền để đầu tư giúp lời nhanh lúc thị trường lên, nhưng khi thị trường sập <strong>-35%</strong>, bạn mất tới <strong>70% vốn thật</strong> và bị hệ thống <strong>ép bán tháo đúng đáy</strong>!<br />
-                <strong>3. Lướt sóng quá tay (&gt;3 lệnh/tháng):</strong> Mua bán liên tục vừa tốn phí vừa mất tập trung công việc chính.<br />
-                <strong>4. Bẫy cam kết "lãi 28–30%/năm chắc chắn":</strong> Ngoài đời cũng như trong game — lãi càng hứa cao bất thường, nguy cơ mất trắng càng gần 100%!
-              </p>
-            </div>
-            <div class="tut-why-box">
-              <strong>💡 TẠI SAO nguyên tắc vàng lại là "Giữ tiền trước khi kiếm tiền"?</strong><br />
-              Nếu bạn lỗ <strong>-50%</strong> tài sản (100 tr còn 50 tr), bạn phải lời lại tới <strong>+100%</strong> mới hòa vốn! Vì vậy tránh được 1 cú sập nợ hay 1 cú lừa đáng giá bằng nhiều năm cày cuốc.
-            </div>
-          </div>
-
-          <div class="tut-sandbox stack-xs">
-            <div class="text-xs font-extrabold" style="color:#0f766e;">🧪 Kiểm tra bản lĩnh: Người quen rỉ tai "Góp 18 tr suất nội bộ, cam kết lãi 28%/năm chắc chắn không lỗ!"</div>
-            <button type="button" onclick="tutPickScam('trap')" class="btn-action ${tutState.scamChoice === 'trap' ? 'selected' : ''} w-full" style="justify-content:flex-start; text-align:left;">
-              <span>🤑</span><span>Góp ngay kẻo lỡ cơ hội giàu nhanh!</span>
-            </button>
-            <button type="button" onclick="tutPickScam('safe')" class="btn-action ${tutState.scamChoice === 'safe' ? 'selected' : ''} w-full" style="justify-content:flex-start; text-align:left;">
-              <span>🛡️</span><span>Từ chối thẳng — không có kênh nào hợp pháp cam kết lãi 28%/năm không rủi ro</span>
-            </button>
-            ${tutState.scamChoice === 'trap' ? `
-              <div class="alert-box pill-error fade-in">
-                <strong>💥 Dính bẫy rồi!</strong> Vài tháng sau chủ dự án "bốc hơi", bạn mất gần sạch số tiền tích góp. Trong game có rất nhiều bẫy y hệt thế này — hãy chọn lại phương án tỉnh táo nhé!
-              </div>
-            ` : ''}
-            ${tutState.scamChoice === 'safe' ? `
-              <div class="alert-box pill-success fade-in">
-                <strong>🏆 Xuất sắc! Bạn nhận Huy hiệu Tĩnh Tâm Trước Cám Dỗ!</strong> Giữ được cái đầu lạnh này, bạn đã vượt qua 80% cạm bẫy trong game lẫn ngoài đời.
-              </div>
-            ` : ''}
-          </div>
-        `;
-      } else if (step === 6) {
-        html = `
-          <div class="tut-guide-box">
-            <div class="tut-avatar" style="background:#0284c7;">🩺</div>
-            <div class="stack-xs" style="gap:3px;">
-              <div class="text-xs font-extrabold" style="color:#0369a1;">Bác sĩ Thiên Ân • Đồng hành Sức khỏe &amp; Cân bằng</div>
-              <div class="text-xs" style="color:#1e293b; line-height:1.5;">
-                Tiền là công cụ để sống tốt hơn — không phải để bạn vắt kiệt sức khỏe hay đánh đổi sự thanh thản!
-              </div>
-            </div>
-          </div>
-
-          <div class="tut-term-card stack-sm">
-            <div>
-              <span class="pill pill-primary">⚖️ THUẬT NGỮ 6 • 3 THANH SỐNG CÒN &amp; THẾ GIỚI SƠN – HẢI</span>
-              <h2 class="text-base font-extrabold" style="margin:6px 0 4px;">Giàu Bền Vững = Tiền + Sức Khỏe + Bàn Tay Sạch</h2>
-              <p class="text-xs muted" style="margin:0; line-height:1.55;">
-                <strong>• ❤️ Sức khỏe &amp; 🧠 Tinh thần:</strong> Nếu ép bản thân sống quá khắc khổ hoặc làm việc kiệt sức để 1 trong 2 thanh tụt xuống <strong>≤ 10</strong> → bạn sẽ phải <strong>nhập viện cấp cứu</strong> (mất 50% lương + 8 tr viện phí!).<br />
-                <strong>• ⚖️ Liêm chính &amp; Hồ sơ đen:</strong> Thế giới trong game có 2 thế lực: <strong>🏔️ Sơn Cư (Địa ốc truyền thống)</strong> và <strong>🌊 Hải Triều (Công nghệ tăng trưởng)</strong>. Nhận <em>kèo ngầm</em> có tiền nhanh nhưng dính <strong>Hồ sơ đen</strong> — cuối game sẽ bị tống tiền rất nặng!<br />
-                <strong>• 💕 Bạn đồng hành:</strong> Hẹn hò &amp; minh bạch tài chính cùng người hợp lối sống giúp <strong>giảm 20% chi phí ăn ở</strong> và tiếp sức khi gặp bão.
-              </p>
-            </div>
-            <div class="tut-why-box">
-              <strong>💡 TẠI SAO game chấm điểm cả 3 yếu tố này?</strong><br />
-              Vì ngoài đời, nhiều người kiếm rất nhiều tiền nhưng cuối cùng phải bán tài sản đi chữa bệnh, hoặc mất ngủ vì tiền không minh bạch. Mục tiêu đẹp nhất là <strong>Tự do tài chính sạch nợ và bình an</strong>!
-            </div>
-          </div>
-
-          <div class="tut-sandbox stack-xs">
-            <div class="text-xs font-extrabold" style="color:#0f766e;">🧭 Chọn châm ngôn sống bạn sẽ mang vào hành trình 72 tháng:</div>
-            <button type="button" onclick="tutPickMotto('steady')" class="btn-action ${tutState.motto === 'steady' ? 'selected' : ''} w-full" style="justify-content:flex-start; text-align:left;">
-              <span>🛡️</span><span>Chậm mà chắc — xây Phòng thân dày rồi mới đầu tư</span>
-            </button>
-            <button type="button" onclick="tutPickMotto('growth')" class="btn-action ${tutState.motto === 'growth' ? 'selected' : ''} w-full" style="justify-content:flex-start; text-align:left;">
-              <span>📈</span><span>Tăng trưởng kỷ luật — tận dụng Lãi kép để tự do sớm</span>
-            </button>
-            <button type="button" onclick="tutPickMotto('balance')" class="btn-action ${tutState.motto === 'balance' ? 'selected' : ''} w-full" style="justify-content:flex-start; text-align:left;">
-              <span>🌿</span><span>Cân bằng vẹn toàn — giữ Sức khỏe, Tình cảm và Bàn tay sạch</span>
-            </button>
-            ${tutState.motto ? `<div class="alert-box pill-success fade-in"><strong>✨ Ghi nhận!</strong> Chỉ còn 1 bước cuối xem sơ đồ nút bấm là bạn vào game chính tự tin 100%!</div>` : ''}
-          </div>
-        `;
-      } else {
-        html = `
-          <div class="tut-term-card stack-sm" style="border: 1.5px solid #059669; background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 42%);">
-            <div class="text-center stack-xs">
-              <div style="font-size:32px;">🎓</div>
-              <span class="pill pill-success" style="margin:0 auto;">HOÀN THÀNH NHẬP MÔN TÀI CHÍNH</span>
-              <h2 class="text-lg font-extrabold" style="margin:4px 0 0;">Bản Đồ Cách Chơi (4 Bước Mỗi Tháng)</h2>
-              <p class="text-xs muted" style="margin:0;">Vào game chính bạn chỉ cần làm đúng 4 bước đơn giản này:</p>
-            </div>
-
+          ${!ans ? `
             <div class="stack-xs">
-              <div class="tut-map-step">
-                <div class="tut-step-num">1</div>
-                <div class="text-xs">
-                  <strong>Nhìn 3 ô số trên cùng màn hình:</strong><br />
-                  <span class="muted"><strong>Tiền mặt</strong> (tiêu ngay) • <strong>Phòng thân</strong> (cố gắng nuôi lên 3–6 thg) • <strong>Tự nuôi mình</strong> (đích đến 100%).</span>
+              ${choices.map(c => `
+                <button type="button" onclick="tutPickAnswer(4,'${c.id}','${c.tone}','khue','${c.mood}')" class="tut-choice-btn">
+                  <span>${c.icon}</span><span>${c.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="tut-player-bubble fade-in">${chosenObj.icon} ${chosenObj.label}</div>
+            <div class="tut-reply-box ${ans === 'lux' ? 'warn' : ''} fade-in">
+              <strong>📰 Minh Khuê:</strong> "${replies[ans]}"
+            </div>
+            <div class="tut-sandbox stack-xs fade-in">
+              <div class="text-xs font-extrabold" style="color:#0f766e;">🎛️ Thử tự bấm đổi lối sống khi tài sản đang sinh lãi đều 4 triệu/tháng:</div>
+              <div class="grid-2" style="gap:6px;">
+                <button type="button" onclick="tutSetLifestyle('standard')" class="btn-action ${!isLux ? 'selected' : ''}" style="flex-direction:column; padding:8px;">
+                  <span class="text-xs font-extrabold">⚖️ Kỷ luật chuẩn</span>
+                  <span class="text-xs muted">Ăn ở: 8 tr/tháng</span>
+                </button>
+                <button type="button" onclick="tutSetLifestyle('luxury')" class="btn-action ${isLux ? 'selected' : ''}" style="flex-direction:column; padding:8px;">
+                  <span class="text-xs font-extrabold">🥂 Thượng lưu</span>
+                  <span class="text-xs muted">Ăn ở: 16 tr/tháng</span>
+                </button>
+              </div>
+              <div class="tut-bar-row">
+                <div class="row-between text-xs">
+                  <span>🌱 Thanh <strong>% Tự nuôi mình</strong>:</span>
+                  <strong style="color:${isLux ? '#d97706' : '#059669'}; font-size:14px;">${pctFire}%</strong>
+                </div>
+                <div class="bar-track" style="margin-top:0; height:9px;">
+                  <div class="bar-fill" style="width:${pctFire}%; background:${isLux ? '#f59e0b' : '#059669'};"></div>
+                </div>
+                <div class="text-xs muted">
+                  ${isLux
+                    ? '⚠️ Cùng số tài sản y hệt, chỉ vì tiêu gấp đôi mà vạch đích tự do tụt từ 50% xuống còn 25%!'
+                    : '✅ Đã đi được nửa đường tới tự do! Chỉ cần lãi lên 8 tr/thg là chạm 100% Tự nuôi mình.'}
                 </div>
               </div>
-              <div class="tut-map-step">
-                <div class="tut-step-num">2</div>
-                <div class="text-xs">
-                  <strong>Đọc tình huống ở giữa &amp; chọn 1 phương án:</strong><br />
-                  <span class="muted">Mỗi lựa chọn đều để lại hậu quả thật lưu trong nút <strong>📜 Sổ Hậu Quả</strong>. Sau đó bấm <strong>Sang tháng mới</strong> (hoặc bật <strong>⚡</strong> để tua nhanh từ Tháng 6).</span>
-                </div>
+            </div>
+            <div class="tut-sticky-note fade-in">
+              <strong>📝 Sổ tay của ${name} — "% Tự Nuôi Mình" &amp; Bẫy "Quen Sướng Khó Khổ":</strong><br />
+              • <strong>100% Tự nuôi mình (Tự do tài chính)</strong> = Tiền lãi hàng tháng từ tài sản ≥ Tiền ăn ở hàng tháng.<br />
+              • <strong>Tại sao tránh Phình lối sống?</strong> Tiêu càng sang, vạch đích càng chạy xa — mà khi kinh tế khó khăn buộc phải hạ bậc sống, tâm lý sẽ bị sốc nặng!
+            </div>
+            <button type="button" onclick="tutResetAnswer(4)" class="text-xs font-bold muted" style="border:none; background:transparent; cursor:pointer; text-align:right; padding:2px 0;">🔄 Nghe góc nhìn khác</button>
+          `}
+        `;
+      }
+
+      // ---------------- SCENE 6: CUỘC GỌI ĐÊM KHUYA (3 RANH GIỚI ĐỎ) ----------------
+      else if (step === 5) {
+        const choices = [
+          { id: 'jump', icon: '🤑', label: '"Nghe hấp dẫn quá, chắc mình góp thử một ít xem sao!"', tone: 'warn', mood: 'concerned' },
+          { id: 'verify', icon: '🔎', label: '"Nghe cũng ham, nhưng cho em xem pháp lý và tiền lãi 28% đến từ hoạt động kinh doanh nào đã?"', tone: 'good', mood: 'proud' },
+          { id: 'refuse', icon: '🛡️', label: '"Thôi anh ơi, lãi cao bất thường mà lại cam kết không lỗ thì chắc chắn là bẫy — em xin kiếu!"', tone: 'milestone', mood: 'proud' },
+        ];
+        const replies = {
+          jump: `Khoan đã ${name}, Khuê kéo tay cậu lại kịp lúc! Ngoài đời ai nghe "28% chắc chắn" cũng dễ rung động lắm — nhưng cứ nhớ con số sinh tử này: <strong>nếu lỗ -50%, bạn phải lời lại tới +100% mới hòa vốn!</strong> Còn <strong>vay mua cổ phiếu ×2</strong> khi thị trường giảm -35% sẽ thổi bay <strong>70% tiền thật</strong> và bị ép bán tháo đúng đáy!`,
+          verify: `Đỉnh quá ${name}! Đây là tư duy cực kỳ sắc bén: không vội tin cũng không cần mù quáng — cứ hỏi thẳng <em>"tiền lời 28% lấy từ đâu ra?"</em> là 99% kèo ảo sẽ tự lộ đuôi ngay!`,
+          refuse: `Cái đầu lạnh quá chuẩn luôn ${name}! Tránh được một cú sập nợ hay một cú lừa đáng giá bằng cả mấy năm cày cuốc đó!`
+        };
+        const chosenObj = choices.find(c => c.id === ans);
+        html = `
+          <div class="tut-dialogue-box" style="${!ans ? 'border-color:#fca5a5; background:#fff5f5;' : ''}">
+            ${!ans ? `
+              "Alo <strong>${name}</strong> hả? Anh có suất nội bộ Đô Thị Vệ Tinh <strong>cam kết lãi 28%/năm chắc chắn không lỗ</strong>, bên anh còn cho <strong>vay thêm ×2 mua cổ phiếu</strong> cho giàu nhanh gấp đôi!<br /><br />
+              <strong>Tối nay góp 18 triệu kẻo hết suất nhé — ${name} quyết sao?</strong>"
+            ` : `
+              "<em>(Minh Khuê vội bước tới vỗ vai ${name} sau khi gã môi giới cúp máy…)</em>"
+            `}
+          </div>
+
+          ${!ans ? `
+            <div class="stack-xs">
+              ${choices.map(c => `
+                <button type="button" onclick="tutPickAnswer(5,'${c.id}','${c.tone}','khue','${c.mood}')" class="tut-choice-btn">
+                  <span>${c.icon}</span><span>${c.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="tut-player-bubble fade-in">${chosenObj.icon} ${chosenObj.label}</div>
+            <div class="tut-reply-box ${ans === 'jump' ? 'warn' : ''} fade-in">
+              <strong>📰 Minh Khuê:</strong> "${replies[ans]}"
+            </div>
+            <div class="tut-sticky-note fade-in">
+              <strong>📝 Sổ tay của ${name} — 3 Ranh Giới Đỏ Cần Nhớ:</strong><br />
+              1. <strong>Nợ thẻ 33%/năm &amp; Điểm Uy Tín Ngân Hàng:</strong> vượt 45 tr bị thu giữ tài sản, vượt 80 tr khi hết tài sản là <strong>Phá sản</strong>.<br />
+              2. <strong>Vay mua cổ phiếu (×2) &amp; Mức Báo Đỏ:</strong> thị trường sập là bị ép bán tháo đúng đáy.<br />
+              3. <strong>Lướt sóng quá tay (&gt;3 lệnh/tháng)</strong> &amp; <strong>bẫy lãi 28% cam kết:</strong> mất phí, mất tập trung việc chính và dễ mất trắng!
+            </div>
+            <button type="button" onclick="tutResetAnswer(5)" class="text-xs font-bold muted" style="border:none; background:transparent; cursor:pointer; text-align:right; padding:2px 0;">🔄 Thử đáp lại gã môi giới theo cách khác</button>
+          `}
+        `;
+      }
+
+      // ---------------- SCENE 7: BÌNH MINH TRƯỚC PHÒNG TRỰC (3 THANH SỐNG CÒN & SƠN – HẢI) ----------------
+      else if (step === 6) {
+        const choices = [
+          { id: 'peace', icon: '🕊️', label: '"Sạch nợ, đủ Quỹ Phòng Thân, tiền lãi tự nuôi đủ sống giản dị và tối về ngủ thật ngon."', tone: 'good' },
+          { id: 'career', icon: '🏔️', label: '"Tài sản vững mạnh, có tiếng nói trong giới Sơn Cư hoặc Hải Triều nhưng vẫn giữ bàn tay sạch."', tone: 'good' },
+          { id: 'love', icon: '💕', label: '"Tài chính ổn định, sức khỏe dồi dào, và có một người bạn đồng hành cùng chia sẻ cuộc sống."', tone: 'good' },
+        ];
+        const replies = {
+          peace: `Một ước mơ cực kỳ đáng quý ${name} ạ! Trong game, con đường <strong>Tự Do Thanh Thản</strong> sinh ra dành riêng cho người chọn sự bình an và kỷ luật giống ${name} đấy.`,
+          career: `Khí chất quá ${name}! Hai thế lực <strong>🏔️ Sơn Cư (Địa ốc)</strong> và <strong>🌊 Hải Triều (Công nghệ)</strong> đều đang chờ người tài — miễn là ${name} đi bằng <strong>Bàn Tròn Minh Bạch</strong> chứ không dính kèo ngầm!`,
+          love: `Ân thích câu trả lời này nhất luôn! Tìm được người hợp lối sống và minh bạch tài chính còn giúp <strong>chia sẻ -20% chi phí ăn ở</strong> và tiếp sức cho nhau mỗi khi gặp sóng gió.`
+        };
+        const chosenObj = choices.find(c => c.id === ans);
+        html = `
+          <div class="tut-dialogue-box">
+            "Trời sắp sáng rồi nè <strong>${name}</strong>. Trước khi vào game chính, Ân hỏi ${name} một câu thật lòng nha:<br /><br />
+            <strong>Với riêng ${name}, hình ảnh cuộc sống 'giàu có &amp; tự do' sau 6 năm nữa trông giống điều nào nhất?</strong> <em>(Không có đáp án nào đúng hơn đáp án nào cả!)</em>"
+          </div>
+
+          ${!ans ? `
+            <div class="stack-xs">
+              ${choices.map(c => `
+                <button type="button" onclick="tutPickAnswer(6,'${c.id}','${c.tone}','an','warm')" class="tut-choice-btn">
+                  <span>${c.icon}</span><span>${c.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="tut-player-bubble fade-in">${chosenObj.icon} ${chosenObj.label}</div>
+            <div class="tut-reply-box fade-in">
+              <strong>🩺 Bác sĩ Thiên Ân:</strong> "${replies[ans]}<br /><br />
+              Dù ${name} chọn con đường nào, nhớ giữ 3 thanh sống còn nhé: đừng để <strong>❤️ Sức khỏe</strong> hay <strong>🧠 Tinh thần</strong> tụt ≤ 10 kẻo phải <strong>nhập viện cấp cứu mất nửa tháng lương</strong>, và giữ <strong>⚖️ Liêm chính</strong> để không dính <strong>Hồ sơ đen</strong> bị tống tiền về cuối game!"
+            </div>
+            <div class="tut-sticky-note fade-in">
+              <strong>📝 Sổ tay của ${name} — 3 Thanh Sống Còn:</strong><br />
+              ❤️ Sức khỏe • 🧠 Tinh thần • ⚖️ Liêm chính — Giàu bền vững là khi tiền bạc đi cùng sức khỏe, tình cảm và giấc ngủ ngon!
+            </div>
+            <button type="button" onclick="tutResetAnswer(6)" class="text-xs font-bold muted" style="border:none; background:transparent; cursor:pointer; text-align:right; padding:2px 0;">🔄 Chọn hình ảnh khác</button>
+          `}
+        `;
+      }
+
+      // ---------------- SCENE 8: CÁNH CỔNG 72 THÁNG (BẢN ĐỒ 4 BƯỚC VÀO GAME CHÍNH) ----------------
+      else {
+        html = `
+          <div class="tut-dialogue-box">
+            "Ly trà đã cạn và <strong>${name}</strong> đã nắm trọn gốc rễ tài chính cá nhân rồi đó! Vào game chính ${name} <strong>không cần nhớ hết mọi thứ ngay</strong> — chỉ làm đúng 4 bước nhẹ nhàng này mỗi tháng:"
+          </div>
+
+          <div class="tut-term-card stack-xs">
+            <div class="tut-map-step">
+              <div class="tut-step-num">1</div>
+              <div class="text-xs">
+                <strong>Liếc 3 ô số trên cùng:</strong><br />
+                <span class="muted"><strong>Tiền mặt</strong> (tiêu ngay) • <strong>Phòng thân</strong> (nuôi lên 3–6 thg) • <strong>Tự nuôi mình</strong> (đích 100%).</span>
               </div>
-              <div class="tut-map-step">
-                <div class="tut-step-num">3</div>
-                <div class="text-xs">
-                  <strong>4 công cụ ở thanh đáy sẽ tự mở dần (không cần nhớ ngay!):</strong><br />
-                  <span class="muted">
-                    • <strong>Tháng 1:</strong> Chỉ đọc &amp; chọn cho quen nhịp.<br />
-                    • <strong>Tháng 2:</strong> Mở <strong>💼 Ví</strong> (chia lương, mua Bảo hiểm, chọn lối sống).<br />
-                    • <strong>Tháng 3:</strong> Mở <strong>📈 Đầu tư</strong> (mua bán Giỏ 30 Công Ty, Gửi An Toàn, Vàng...).<br />
-                    • <strong>Tháng 4–5:</strong> Mở <strong>👥 Quan hệ</strong> &amp; <strong>☯️ Vận mệnh</strong>.
-                  </span>
-                </div>
+            </div>
+            <div class="tut-map-step">
+              <div class="tut-step-num">2</div>
+              <div class="text-xs">
+                <strong>Đọc câu chuyện ở giữa &amp; chọn 1 bước đi:</strong><br />
+                <span class="muted">Mọi quyết định đều có hậu quả thật lưu trong <strong>📜 Sổ Hậu Quả</strong>. Sau đó bấm <strong>Sang tháng mới</strong> (từ Tháng 6 có thể bật <strong>⚡</strong> để đi nhanh).</span>
               </div>
-              <div class="tut-map-step">
-                <div class="tut-step-num">4</div>
-                <div class="text-xs">
-                  <strong>Quên thuật ngữ? Bấm dấu <code>?</code> hoặc 🎓 bất cứ lúc nào!</strong><br />
-                  <span class="muted">Cạnh mỗi khái niệm đều có dấu <strong>?</strong> giải thích trong 5 giây, và nút <strong>🎓</strong> mở bài tập 15 giây kiếm tiền thưởng (lại có thể mở lại màn hướng dẫn này bất kỳ lúc nào!).</span>
-                </div>
+            </div>
+            <div class="tut-map-step">
+              <div class="tut-step-num">3</div>
+              <div class="text-xs">
+                <strong>4 công cụ ở thanh đáy sẽ tự mở dần từng tháng:</strong><br />
+                <span class="muted"><strong>T1:</strong> Chỉ đọc &amp; chọn • <strong>T2:</strong> Mở <strong>💼 Ví</strong> • <strong>T3:</strong> Mở <strong>📈 Đầu tư</strong> • <strong>T4–5:</strong> Mở <strong>👥 Quan hệ</strong> &amp; <strong>☯️ Vận mệnh</strong>.</span>
+              </div>
+            </div>
+            <div class="tut-map-step">
+              <div class="tut-step-num">4</div>
+              <div class="text-xs">
+                <strong>Quên khái niệm nào?</strong><br />
+                <span class="muted">Chạm dấu <strong>?</strong> cạnh từ đó để xem giải thích 5 giây, hoặc chạm <strong>🎓</strong> để làm bài tập 15 giây kiếm thưởng!</span>
               </div>
             </div>
           </div>
@@ -4586,17 +5077,19 @@
 
       bodyEl.innerHTML = html;
 
-      // Sticky bottom nav buttons
+      // Sticky bottom nav bar
       const prevBtn = step > 0
-        ? `<button type="button" onclick="tutGo(-1)" class="btn-action" style="min-width:96px;">← Trước</button>`
+        ? `<button type="button" onclick="tutGo(-1)" class="btn-action" style="min-width:92px;">← Trước</button>`
         : '';
-      const nextLabel = step === TUT_TOTAL - 1
-        ? (tutState.returnTo === 'game' ? '↩️ Quay lại ván đang chơi' : '🚀 Lập Hồ Sơ & Vào Game →')
-        : 'Tiếp theo →';
-      const nextAction = step === TUT_TOTAL - 1 ? 'finishTutorial(false)' : 'tutGo(1)';
+      const isLast = step === TUT_TOTAL - 1;
+      const nextLabel = isLast
+        ? (tutState.returnTo === 'game' ? '↩️ Quay lại ván đang chơi' : `🚀 Cảm ơn Khuê & Ân — Vào Lập Hồ Sơ →`)
+        : (ans ? 'Sang cảnh tiếp theo →' : 'Bỏ qua câu hỏi, đi tiếp ›');
+      const nextClass = (isLast || ans) ? 'btn-primary flex-1' : 'btn-action flex-1';
+      const nextAction = isLast ? 'finishTutorial(false)' : 'tutGo(1)';
       navEl.innerHTML = `
         ${prevBtn}
-        <button type="button" onclick="${nextAction}" class="btn-primary flex-1">
+        <button type="button" onclick="${nextAction}" class="${nextClass}">
           <span>${nextLabel}</span>
         </button>
       `;
@@ -4620,15 +5113,21 @@
       }
     });
 
-    window.addEventListener('themechange', () => { if (S) { drawSceneFrame(performance.now()); if (S.openSheetId === 'ledger') drawWhatIfChart(); } });
-    window.addEventListener('resize', () => { if (S) { drawSceneFrame(performance.now()); if (S.openSheetId === 'ledger') drawWhatIfChart(); } });
+    window.addEventListener('themechange', () => {
+      if (S) { drawSceneFrame(performance.now()); if (S.openSheetId === 'ledger') drawWhatIfChart(); }
+      if (!document.getElementById('tutorial-screen').classList.contains('hidden')) drawTutorialStage(performance.now());
+    });
+    window.addEventListener('resize', () => {
+      if (S) { drawSceneFrame(performance.now()); if (S.openSheetId === 'ledger') drawWhatIfChart(); }
+      if (!document.getElementById('tutorial-screen').classList.contains('hidden')) drawTutorialStage(performance.now());
+    });
 
     document.getElementById('dob-input').addEventListener('change', updateSetupPreview);
     document.getElementById('dob-input').addEventListener('input', updateSetupPreview);
     updateSetupPreview();
     refreshSetupTutorialBadge();
 
-    // Auto-open Beginner Tutorial on very first visit (when no saved game & tutorial not yet completed)
+    // Auto-open Storytelling Tutorial on first visit (when no saved game & tutorial not yet completed)
     if (!isTutorialDone() && !loadSavedGameRaw()) {
       openTutorial('setup', true);
     }
