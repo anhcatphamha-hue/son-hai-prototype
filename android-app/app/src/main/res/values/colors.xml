@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fire_bg">#f1f5f2</color>
+    <color name="fire_teal">#0f766e</color>
+    <color name="fire_icon_bg">#0b383e</color>
+</resources>
