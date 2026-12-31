@@ -168,8 +168,8 @@
               <span id="preview-age" class="text-xs font-bold px-2.5 py-0.5 rounded-full"
                     style="background-color: color-mix(in srgb, var(--success) 15%, var(--card)); color: var(--success);">27 tuổi • Đủ 18+</span>
             </div>
-            <div id="preview-zodiac-title" class="text-lg font-extrabold mt-1">♌ Sư Tử • Mệnh Thổ</div>
-            <div id="preview-star" class="text-sm font-semibold mt-0.5" style="color: var(--primary);">★ Sao chiếu mệnh: Thái Dương</div>
+            <div id="preview-zodiac-title" class="text-lg font-extrabold mt-1">♌ Sư Tử • Kỷ Mão • Mệnh Thổ</div>
+            <div id="preview-star" class="text-sm font-semibold mt-0.5" style="color: var(--primary);">☯️ Thành Đầu Thổ • ★ Sao chiếu mệnh: Thái Dương</div>
             <p id="preview-desc" class="text-xs text-[var(--muted-foreground)] mt-2 leading-relaxed">
               Lá số chỉ tạo sắc thái vận niên tinh tế — kỷ luật tài chính và lựa chọn của bạn mới quyết định kết cục.
             </p>
@@ -517,7 +517,32 @@
       { name: 'Bọ Cạp', icon: '♏', m1: 10, d1: 23, m2: 11, d2: 21, trait: 'Sắc sảo, đọc vị mưu đồ ngầm' },
       { name: 'Nhân Mã', icon: '♐', m1: 11, d1: 22, m2: 12, d2: 21, trait: 'Ưa tự do, nhìn xa trông rộng' },
     ];
-    const ELEMENTS = ['Kim', 'Mộc', 'Thủy', 'Hỏa', 'Thổ'];
+    // Bảng ngày mùng 1 Tết Nguyên Đán chuẩn lịch Âm Việt Nam (UTC+7, 1940–2030)
+    const VN_TET_DATES = {
+      1940:208,1941:127,1942:215,1943:205,1944:125,1945:213,1946:202,1947:122,1948:210,1949:129,
+      1950:217,1951:206,1952:127,1953:214,1954:204,1955:124,1956:212,1957:131,1958:218,1959:208,
+      1960:128,1961:215,1962:205,1963:125,1964:213,1965:202,1966:121,1967:209,1968:129,1969:217,
+      1970:206,1971:127,1972:215,1973:203,1974:123,1975:211,1976:131,1977:218,1978:207,1979:128,
+      1980:216,1981:205,1982:125,1983:213,1984:202,1985:121,1986:209,1987:129,1988:217,1989:206,
+      1990:127,1991:215,1992:204,1993:123,1994:210,1995:131,1996:219,1997:207,1998:128,1999:216,
+      2000:205,2001:124,2002:212,2003:201,2004:122,2005:209,2006:129,2007:217,2008:207,2009:126,
+      2010:214,2011:203,2012:123,2013:210,2014:131,2015:219,2016:208,2017:128,2018:216,2019:205,
+      2020:125,2021:212,2022:201,2023:122,2024:210,2025:129,2026:217,2027:207,2028:126,2029:213,2030:202
+    };
+    const VN_CAN = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'];
+    const VN_CHI = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
+    const VN_NAP_AM = [
+      ['Hải Trung Kim', 'Kim'],     ['Lư Trung Hỏa', 'Hỏa'],     ['Đại Lâm Mộc', 'Mộc'],
+      ['Lộ Bàng Thổ', 'Thổ'],       ['Kiếm Phong Kim', 'Kim'],   ['Sơn Đầu Hỏa', 'Hỏa'],
+      ['Giản Hạ Thủy', 'Thủy'],     ['Thành Đầu Thổ', 'Thổ'],    ['Bạch Lạp Kim', 'Kim'],
+      ['Dương Liễu Mộc', 'Mộc'],    ['Tuyền Trung Thủy', 'Thủy'],['Ốc Thượng Thổ', 'Thổ'],
+      ['Tích Lịch Hỏa', 'Hỏa'],     ['Tùng Bách Mộc', 'Mộc'],    ['Trường Lưu Thủy', 'Thủy'],
+      ['Sa Trung Kim', 'Kim'],      ['Sơn Hạ Hỏa', 'Hỏa'],       ['Bình Địa Mộc', 'Mộc'],
+      ['Bích Thượng Thổ', 'Thổ'],   ['Kim Bạch Kim', 'Kim'],     ['Phúc Đăng Hỏa', 'Hỏa'],
+      ['Thiên Hà Thủy', 'Thủy'],    ['Đại Trạch Thổ', 'Thổ'],    ['Thoa Xuyến Kim', 'Kim'],
+      ['Tang Đố Mộc', 'Mộc'],       ['Đại Khê Thủy', 'Thủy'],    ['Sa Trung Thổ', 'Thổ'],
+      ['Thiên Thượng Hỏa', 'Hỏa'],  ['Thạch Lựu Mộc', 'Mộc'],    ['Đại Hải Thủy', 'Thủy'],
+    ];
     const STARS = [
       { name: 'Tử Vi', note: 'Uy tín lãnh đạo, thuận hòa giải Sơn – Hải' },
       { name: 'Thiên Cơ', note: 'Mưu trí xoay chuyển, hợp đầu tư chu kỳ' },
@@ -530,12 +555,13 @@
     function computeHoroscope(dobStr) {
       const d = new Date(dobStr + 'T00:00:00');
       if (isNaN(d.getTime())) return null;
-      const today = new Date('2026-12-30T00:00:00');
+      const today = new Date();
       let age = today.getFullYear() - d.getFullYear();
       const md = (today.getMonth() + 1) * 100 + today.getDate();
       const bmd = (d.getMonth() + 1) * 100 + d.getDate();
       if (md < bmd) age--;
 
+      const yr = d.getFullYear();
       const mo = d.getMonth() + 1;
       const da = d.getDate();
       let zodiac = ZODIACS[0];
@@ -546,10 +572,15 @@
           zodiac = z; break;
         }
       }
-      const element = ELEMENTS[(d.getFullYear() + mo) % ELEMENTS.length];
-      const star = STARS[(d.getFullYear() + da) % STARS.length];
-      const seed = (d.getFullYear() * 10000 + mo * 100 + da) ^ 0x5A3C91;
-      return { age, zodiac, element, star, seed };
+      // Tính chính xác Năm Âm Lịch (trước mùng 1 Tết VN thuộc năm Âm lịch trước), Can Chi & Ngũ Hành Nạp Âm (60 Hoa Giáp)
+      const tetMd = VN_TET_DATES[yr] || 204;
+      const lunarYear = (mo * 100 + da) < tetMd ? yr - 1 : yr;
+      const idx60 = ((lunarYear - 4) % 60 + 60) % 60;
+      const canChi = `${VN_CAN[idx60 % 10]} ${VN_CHI[idx60 % 12]}`;
+      const [napAm, element] = VN_NAP_AM[Math.floor(idx60 / 2)];
+      const star = STARS[(lunarYear + da) % STARS.length];
+      const seed = (yr * 10000 + mo * 100 + da) ^ 0x5A3C91;
+      return { age, lunarYear, canChi, napAm, zodiac, element, star, seed };
     }
 
     function computeAnnualFortune(yearIdx, horoscope) {
@@ -1353,8 +1384,8 @@
       startBtn.disabled = false;
       document.getElementById('preview-age').textContent = `${h.age} tuổi • Đủ 18+`;
       document.getElementById('preview-age').style.color = 'var(--success)';
-      document.getElementById('preview-zodiac-title').textContent = `${h.zodiac.icon} ${h.zodiac.name} • Mệnh ${h.element}`;
-      document.getElementById('preview-star').textContent = `★ Sao chiếu mệnh: ${h.star.name}`;
+      document.getElementById('preview-zodiac-title').textContent = `${h.zodiac.icon} ${h.zodiac.name} • ${h.canChi} • Mệnh ${h.element}`;
+      document.getElementById('preview-star').textContent = `☯️ ${h.napAm} • ★ Sao chiếu mệnh: ${h.star.name}`;
       document.getElementById('preview-desc').textContent = `${h.zodiac.trait}. ${h.star.note}.`;
     }
 
@@ -1428,7 +1459,7 @@
       };
 
       S.currentEvent = getStoryEvent(S);
-      logConsequence(S, '🌅', `Khởi hành từ hai bàn tay trắng (${h.zodiac.name} • Mệnh ${h.element}).`, 'neutral');
+      logConsequence(S, '🌅', `Khởi hành từ hai bàn tay trắng (${h.zodiac.name} • ${h.canChi} • Mệnh ${h.element} (${h.napAm})).`, 'neutral');
 
       document.getElementById('setup-screen').classList.add('hidden');
       document.getElementById('ending-screen').classList.add('hidden');
@@ -2369,7 +2400,7 @@
         toolsBox.classList.add('hidden');
         const h = S.horoscope;
         document.getElementById('m1-horoscope-box').innerHTML = `
-          <div class="font-bold">${h.zodiac.icon} ${h.zodiac.name} • Mệnh ${h.element} • ★ ${h.star.name}</div>
+          <div class="font-bold">${h.zodiac.icon} ${h.zodiac.name} • ${h.canChi ? `${h.canChi} • ` : ''}Mệnh ${h.element}${h.napAm ? ` (${h.napAm})` : ''} • ★ ${h.star.name}</div>
           <div class="text-[var(--muted-foreground)]">${h.zodiac.trait}. ${h.star.note}.</div>
         `;
         return;
@@ -2718,7 +2749,7 @@
           <!-- LAYER 1: 1-Line Horoscope + Fast Scholar Button -->
           <div class="soft-box p-3 space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-extrabold">${h.zodiac.icon} ${h.zodiac.name} • Mệnh ${h.element} • ★ ${h.star.name}</span>
+              <span class="text-xs font-extrabold">${h.zodiac.icon} ${h.zodiac.name} • ${h.canChi ? `${h.canChi} • ` : ''}Mệnh ${h.element}${h.napAm ? ` (${h.napAm})` : ''} • ★ ${h.star.name}</span>
               <span class="text-xs font-bold px-2 py-0.5 rounded-full"
                     style="background-color: color-mix(in srgb, var(--${af.luck.tone}) 16%, var(--card)); color: var(--${af.luck.tone});">
                 ${af.luck.label}
